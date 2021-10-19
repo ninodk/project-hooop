@@ -48,3 +48,47 @@ a, .btn-link {
         right: 0.75rem;
         top: 0.5rem;
     }
+
+h1 {
+    color: #353840;
+    font-weight: bold;
+    font-family: 'Poppins';
+    font-size: 40px;
+}
+
+h2 {
+    color: #353840;
+    font-family: 'Poppins';
+    font-size: 26px;
+}
+
+h3 {
+    color: #645244;
+    font-family: 'Poppins';
+    font-size: 20px;
+}
+
+
+.black {
+    background-color: #353840;
+}
+
+
+.orange {
+    background-color: #E2856E;
+}
+
+.carousel-inner {
+    color: white;
+}
+
+
+.live {
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+    border-radius: 8px;
+}
+
+
+
