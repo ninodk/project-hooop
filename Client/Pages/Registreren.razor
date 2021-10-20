@@ -1,0 +1,57 @@
+﻿@page "/registreren"
+
+<div class="w-full bg-grey-lightest" style="padding-top: 1rem;">
+    <div class="container mx-auto py-8">
+        <div class="w-5/6 lg:w-1/2 mx-auto bg-white rounded shadow">
+            <div class="py-4 px-8 text-black text-xl">Registreren</div>
+            <div class="py-4 px-8 text-black text-xs">Al een account? Login</div>
+            <div class="py-4 px-8">
+                <div class="align-content-center">
+                    <label class="block text-grey-darker text-sm font-bold mb-2" for="voornaam">Accounttype</label>
+                    <button class="bg-transparent w-full hover:border-b-4 hover:border-yellow-800 text-yellow-900 font-semibold py-2 border border-yellow-900 hover:border-transparent rounded">
+                        KOPER
+                    </button>
+                    <button class="bg-yellow-900 w-full hover:border-b-4 hover:border-yellow-800 text-white font-bold py-2 px-4 border border-yellow-900 rounded">
+                        KUNSTENAAR
+                    </button>
+                </div>
+
+
+
+                <div class="flex mb-4">
+                    <div class="w-1/2 mr-1">
+                        <label class="block text-grey-darker text-sm font-bold mb-2" for="voornaam">Voornaam</label>
+                        <input class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" id="voornaam" type="text" placeholder="Uw voornaam">
+                    </div>
+                    <div class="w-1/2 ml-1">
+                        <label class="block text-grey-darker text-sm font-bold mb-2" for="naam">Naam</label>
+                        <input class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" id="last_name" type="text" placeholder="Uw naam">
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-grey-darker text-sm font-bold mb-2" for="email">Email</label>
+                    <input class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" id="email" type="email" placeholder="Uw email">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-grey-darker text-sm font-bold mb-2" for="wachtwoord">Wachtwoord</label>
+                    <input class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" id="wachtwoord" type="password" placeholder="Uw wachtwoord">
+                </div>
+                <div class="flex items-center justify-between mt-8">
+                    <button class="bg-blue hover:bg-blue-dark text-white font-bold py-2 px-4 rounded-full" type="submit">
+                        Sign Up
+                    </button>
+                </div>
+            </div>
+        </div>
+        <p class="text-center my-4">
+            <button class="bg-white hover:bg-gray-100 text-gray-800 font-semibold py-2 px-4 border border-gray-400 rounded shadow">
+                Registreren
+            </button>
+        </p>
+    </div>
+</div>
+
+
+@code {
+
+}
