@@ -1,0 +1,43 @@
+﻿@page "/kopersprofielgeboden"
+    <!-- Profiel top -->
+<div class="shadow-lg bg-yellow-900 min-w-full h-44 p-3">
+    <div class="h-auto grid place-items-center">
+        <img class="rounded-full shadow-lg antialiased w-20" src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" />
+        <div class="p-6 text-3xl text-white leading-tight">Sarah Williot</div>
+    </div>
+</div>
+<!-- Einde profiel top -->
+<!-- Navbar -->
+<div class="grid place-items-center w-full p-5">
+    <ul class="flex">
+        <li class="mr-6">
+            <NavLink class="nav-link" href="kopersprofiel">
+                <span class="text-bold" aria-hidden="true"></span> Favorieten
+            </NavLink>
+        </li>
+        <li class="mr-6">
+            <NavLink class="nav-link font-bold" href="kopersprofielgeboden">
+                <span class="" aria-hidden="true"></span> Geboden
+            </NavLink>
+        </li>
+        <li class="mr-6">
+            <NavLink class="nav-link" href="kopersprofielgekocht">
+                <span class="" aria-hidden="true"></span> Gekocht
+            </NavLink>
+        </li>
+    </ul>
+</div>
+<!-- Einde Navbar -->
+
+<div class="flex">
+    <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
+        <img src="/images/tourtafel.jpg" alt="de tourtafel">
+        <h2 class="m-3 text-center font-bold">De Tourtafel</h2>
+        <h3 class="m-3 text-center font-medium">Door Jean-Marie Waelkens</h3>
+        <h5 class="m-3 text-center font-medium">Openstaand bod</h5>
+        <h4 class="m-3 text-center font-medium">€5000,00</h4>
+    </div>
+</div>
+@code {
+
+}
