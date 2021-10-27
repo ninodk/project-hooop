@@ -6,10 +6,6 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using System.Linq;
-using Hooop.Domain.Repo;
-using Hooop.Server.Data;
-using Hooop.Server.Data.Repositories;
-using Microsoft.EntityFrameworkCore;
 
 namespace Hooop.Server
 {
@@ -27,52 +23,37 @@ namespace Hooop.Server
         public void ConfigureServices(IServiceCollection services)
         {
 
-            // services.AddControllersWithViews();  // do i need views for backend?
-            // services.AddRazorPages();  // same
-            services.AddControllers();
-            services.AddDbContext<HooopContext>(options => 
-                options.UseSqlServer(Configuration.GetConnectionString("HoopContext")));
-
-            services.AddScoped<HooopDataInitializer>();
-            // repo registered
-            services.AddScoped<IUserRepository, UserRepository>();
-            services.AddScoped<IArtisticObjRepository, ArtisticObjRepository>();
-            // Register the Swagger services
-            services.AddOpenApiDocument(c =>
-            {
-                c.DocumentName = "apidocs";
-                c.Title = "Hoop API";
-                c.Version = "v1";
-                c.Description = "The Hoop API documentation description.";
-            }); //for OpenAPI 3.0 else AddSwaggerDocument();
-
-            services.AddCors(options => options.AddPolicy("AllowAllOrigins", builder => builder.AllowAnyOrigin()));
+            services.AddControllersWithViews();
+            services.AddRazorPages();
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
-        public void Configure(IApplicationBuilder app, IWebHostEnvironment env, HooopDataInitializer woopDataInitializer)
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
-            if(env.IsDevelopment())
+            if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();
+                app.UseWebAssemblyDebugging();
+            }
+            else
+            {
+                app.UseExceptionHandler("/Error");
+                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+                app.UseHsts();
             }
 
             app.UseHttpsRedirection();
-
-            // Register the Swagger generator and the Swagger UI middlewares
-            app.UseOpenApi();
-            app.UseSwaggerUi3();
+            app.UseBlazorFrameworkFiles();
+            app.UseStaticFiles();
 
             app.UseRouting();
 
-            app.UseAuthorization();
-
             app.UseEndpoints(endpoints =>
             {
+                endpoints.MapRazorPages();
                 endpoints.MapControllers();
+                endpoints.MapFallbackToFile("index.html");
             });
-
-            woopDataInitializer.InitializeData(); // can be used for testing/dev purpose, in production might be removed
         }
     }
 }
