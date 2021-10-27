@@ -17,20 +17,13 @@ namespace Hooop.Shared.DTOs
 
         public string Phone { get; set; }
 
-        public List<ArtisticObjDTO> ArtisticObjList { get; set; }
+        public IList<ArtisticObjDTO> ArtisticObjList { get; set; }
         #endregion
 
         #region Contructors
         public UserDTO() { }
 
-        public UserDTO(User user) : this()
-        {
-            Id = user.Id;
-            UserId = user.UserId;
-            FirstName = user.FirstName;
-            LastName = user.LastName;
-            Phone = user.Phone;
-        }
+
         #endregion
     }
 }

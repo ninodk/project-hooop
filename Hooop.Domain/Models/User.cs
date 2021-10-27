@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Hooop.Shared.DTOs;
 
 
 namespace Hooop.Domain

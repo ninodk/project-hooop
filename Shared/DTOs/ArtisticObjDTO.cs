@@ -22,14 +22,7 @@ namespace Hooop.Shared.DTOs
         #region Contructors
         public ArtisticObjDTO() { }
 
-        public ArtisticObjDTO(ArtisticObj artisticObj) : this()
-        {
-            Id = artisticObj.Id;
-            ArtisticObjId = artisticObj.ArtisticObjId;
-            Category = artisticObj.Category;
-            Description = artisticObj.Description;
-            PhotoFileName = artisticObj.PhotoFileName;
-        }
+
         #endregion
     }
 }

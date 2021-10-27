@@ -1,7 +1,5 @@
-﻿using System.Linq;
-using Microsoft.AspNetCore.Hosting;
+﻿using System.Collections.Generic;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration;
 using Hooop.Domain;
 using Hooop.Shared.DTOs;
 using Hooop.Domain.Repo;
@@ -14,23 +12,41 @@ namespace Hooop.Server.Controllers
     [ApiController]
     public class ArtisticObjController : ControllerBase
     {
-
+        #region Properties
         private readonly IArtisticObjRepository _artisticObjRepository;
+        #endregion
 
+        #region Contructors
         public ArtisticObjController(IArtisticObjRepository context)
         {
             _artisticObjRepository = context;
         }
+        #endregion
 
+        #region Methods
         // GET: api/artisticObj
         /// <summary>
         /// Get all ArtisticObjects
         /// </summary>
         /// <returns>array of ArtisticObjects</returns>
         [HttpGet]
-        public JsonResult Get()
+        public IEnumerable<ArtisticObj> Get()
         {
-            return new JsonResult(_artisticObjRepository.GetAll());
+            return _artisticObjRepository.GetAll();
+        }
+
+        // GET: api/artisticObj/5
+        /// <summary>
+        /// Get the ArtisticObject with given id
+        /// </summary>
+        /// <param name="id">the id of the artisticObject</param>
+        /// <returns>The artisticObject</returns>
+        [HttpGet("{id}")]
+        public ActionResult<ArtisticObj> GetArtisticObj(int id)
+        {
+            ArtisticObj arb = _artisticObjRepository.GetBy(id);
+            if(arb == null) return NotFound();
+            return arb;
         }
 
         // POST: api/artisticObj
@@ -39,26 +55,32 @@ namespace Hooop.Server.Controllers
         /// </summary>
         /// <param name="artisticObj">the new artisticObj</param>
         [HttpPost]
-        public JsonResult Post(ArtisticObjDTO bo)
+        public ActionResult<ArtisticObj> Post(ArtisticObjDTO bo)
         {
 
-            bo.ArtisticObjId = _artisticObjRepository.GetAll().Count();
             ArtisticObj arb = new ArtisticObj(bo);
             _artisticObjRepository.Add(arb);
             _artisticObjRepository.SaveChanges();
-            JsonResult jr = new JsonResult(arb);
 
-            return jr;
+            return CreatedAtAction(nameof(GetArtisticObj), new { id = arb.Id }, arb);
         }
-        // PUT: api/artisticObj
+        // PUT: api/artisticObj/5
         /// <summary>
         /// Modifies a artisticObj
         /// </summary>
+        /// <param name="id">id of the artisticObj to be modified</param>
         /// <param name="artisticObj">the modified artisticObj</param>
-        [HttpPut]
-        public JsonResult Put(ArtisticObjDTO bo)
+        [HttpPut( "{id}")]
+        public IActionResult Put(int id, ArtisticObjDTO bo)
         {
-            return new JsonResult(artisticObjRepository.EditOne(new ArtisticObj(bo)));
+            ArtisticObj arb = new ArtisticObj(bo);
+            if(id != arb.Id)
+            {
+                return BadRequest();
+            }
+            _artisticObjRepository.Update(arb);
+            _artisticObjRepository.SaveChanges();
+            return NoContent();
         }
 
         // DELETE: api/artisticObj/5
@@ -67,9 +89,16 @@ namespace Hooop.Server.Controllers
         /// </summary>
         /// <param name="id">the id of the artisticObj to be deleted</param>
         [HttpDelete("{id}")]
-        public JsonResult Delete(int id)
+        public IActionResult Delete(int id)
         {
-            return new JsonResult(artisticObjRepository.DeleteOne(id));
+            ArtisticObj arb = _artisticObjRepository.GetBy(id);
+            if(arb == null)
+            {
+                return NotFound();
+            }
+            _artisticObjRepository.Delete(arb);
+            _artisticObjRepository.SaveChanges();
+            return NoContent();
         }
 
 
@@ -81,20 +110,10 @@ namespace Hooop.Server.Controllers
         [HttpPost]
         public JsonResult SaveFile()
         {
-            return new JsonResult(artisticObjRepository.SaveFile(Request));
+            // work in progress
+            return new JsonResult("Not implemented yet");
         }
-
-        // GET: api/artisticObj/5
-        /// <summary>
-        /// Get the artisticObj with given id
-        /// </summary>
-        /// <param name="id">the id of the artisticObj</param>
-        /// <returns>The artisticObj</returns>
-        [HttpGet("{id}")]
-        public JsonResult GetArtisticObj(int id)
-        {
-            return new JsonResult(artisticObjRepository.GetById(id));
-        }
+        #endregion
 
 
 

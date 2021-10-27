@@ -1,17 +1,8 @@
-﻿using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Http;
+﻿using System.Collections.Generic;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Configuration;
-using MongoDB.Driver;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Threading.Tasks;
-using Backend_API.Data.Repositories;
-using Backend_API.DTOs;
-using Backend_API.Models;
-using MongoDB.Bson;
+using Hooop.Domain;
+using Hooop.Domain.Repo;
+using Hooop.Shared.DTOs;
 
 namespace Hooop.Server.Controllers
 {
@@ -22,46 +13,71 @@ namespace Hooop.Server.Controllers
     public class UserController : ControllerBase
     {
 
-        private readonly UserRepository userRepository;
+        private readonly IUserRepository _userRepository;
 
-        public UserController(IConfiguration configuration, IWebHostEnvironment env)
+        public UserController(IUserRepository context)
         {
-            userRepository = new UserRepository(configuration, env);
+            _userRepository = context;
         }
 
+        #region Methods
         // GET: api/user
         /// <summary>
         /// Get all users
         /// </summary>
-        /// <returns>array of users</returns>
+        /// <returns>array of Users</returns>
         [HttpGet]
-        public JsonResult Get()
+        public IEnumerable<User> Get()
         {
-            return new JsonResult(userRepository.GetAll());
+            return _userRepository.GetAll();
+        }
+
+        // GET: api/user/5
+        /// <summary>
+        /// Get the User with given id
+        /// </summary>
+        /// <param name="id">the id of the user</param>
+        /// <returns>The user</returns>
+        [HttpGet("{id}")]
+        public ActionResult<User> GetUser(int id)
+        {
+            User urs = _userRepository.GetBy(id);
+            if(urs == null) return NotFound();
+            return urs;
         }
 
         // POST: api/user
         /// <summary>
-        /// Adds a new user
+        /// Adds a new User
         /// </summary>
-        /// <param name="user">the new user</param>
+        /// <param name="user">the new artisticObj</param>
         [HttpPost]
-        public JsonResult Post(UserDTO bo)
+        public ActionResult<User> Post(UserDTO bo)
         {
-            
-            bo.UserId = userRepository.Count() + 1;
 
-            return new JsonResult(userRepository.InsertOne(new User(bo)));
+            User usr = new User(bo);
+            _userRepository.Add(usr);
+            _userRepository.SaveChanges();
+
+            return CreatedAtAction(nameof(GetUser), new { id = usr.Id }, usr);
         }
-        // PUT: api/user
+        // PUT: api/user/5
         /// <summary>
         /// Modifies a user
         /// </summary>
+        /// <param name="id">id of the user to be modified</param>
         /// <param name="user">the modified user</param>
-        [HttpPut]
-        public JsonResult Put(UserDTO bo)
+        [HttpPut("{id}")]
+        public IActionResult Put(int id, UserDTO bo)
         {
-            return new JsonResult(userRepository.EditOne(new User(bo)));
+            User usr = new User(bo);
+            if(id != usr.Id)
+            {
+                return BadRequest();
+            }
+            _userRepository.Update(usr);
+            _userRepository.SaveChanges();
+            return NoContent();
         }
 
         // DELETE: api/user/5
@@ -70,23 +86,18 @@ namespace Hooop.Server.Controllers
         /// </summary>
         /// <param name="id">the id of the user to be deleted</param>
         [HttpDelete("{id}")]
-        public JsonResult Delete(int id)
+        public IActionResult Delete(int id)
         {
-            return new JsonResult(userRepository.DeleteOne(id));
+            User usr = _userRepository.GetBy(id);
+            if(usr == null)
+            {
+                return NotFound();
+            }
+            _userRepository.Delete(usr);
+            _userRepository.SaveChanges();
+            return NoContent();
         }
-
-
-        // GET: api/user/5
-        /// <summary>
-        /// Get the user with given id
-        /// </summary>
-        /// <param name="id">the id of the user</param>
-        /// <returns>The user</returns>
-        [HttpGet("{id}")]
-        public JsonResult GetUser(int id)
-        {
-            return new JsonResult(userRepository.GetById(id));
-        }
+        #endregion
 
 
 
