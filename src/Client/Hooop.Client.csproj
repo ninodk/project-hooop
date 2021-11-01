@@ -13,6 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Shared\Hooop.Shared.csproj" />
+    <ProjectReference Include="..\Hooop.Domain\Hooop.Domain.csproj" />
   </ItemGroup>
 
 </Project>
