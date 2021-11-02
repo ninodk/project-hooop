@@ -9,7 +9,7 @@ namespace Hooop.Domain.Gallery
 {
     public class Collection
     {
-        public List<Artwork> Artworks { get; set; }
+        public IList<Artwork> Artworks = new List<Artwork>();
         public string Name { get; set; }
         public string Description { get; set; }
         public Image FeatureImage { get; set; }

@@ -8,7 +8,7 @@ namespace Hooop.Domain.Users
 {
     public class Artist : User
     {
-        public List<string> PersonalLinks = new();
+        public IList<string> PersonalLinks = new List<string>();
         public string Bio { get; set; }
         public bool Verified { get; set; }
 

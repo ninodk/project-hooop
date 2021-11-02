@@ -9,7 +9,7 @@ namespace Hooop.Domain.Gallery
 {
     public class Artwork
     {
-        public List<Property> Properties = new(); 
+        public IList<Property> Properties = new List<Property>();
         public string Name { get; set; }
         public string Description { get; set; }
         public AuctionStatus AuctionStatus { get; set; }

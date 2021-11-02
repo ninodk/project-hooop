@@ -8,5 +8,6 @@ namespace Hooop.Domain.Common
 {
     public class Image
     {
+
     }
 }
