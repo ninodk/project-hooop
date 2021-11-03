@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Hooop.Domain.Common;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,6 +9,10 @@ namespace Hooop.Domain.Users
 {
     public class Buyer : User
     {
-        
+        public Buyer(Username name, Address address, string email, string phonenumber, DateTime dateOfBirth)
+            : base(name, address, email, phonenumber, dateOfBirth)
+        {
+
+        }
     }
 }

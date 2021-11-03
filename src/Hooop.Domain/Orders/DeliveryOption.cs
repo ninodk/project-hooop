@@ -4,10 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Hooop.Domain.Common
+namespace Hooop.Domain.Orders
 {
-    public class Image
+    public enum DeliveryOption
     {
-
+        Collect = 0,
+        Ship = 1
     }
 }
