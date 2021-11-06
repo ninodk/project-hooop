@@ -17,5 +17,10 @@ namespace Hooop.Shared.Artwork
             public Category Category { get; set; }
             public Auction Auction { get; set; }
         }
+
+        public class Detail : Index
+        {
+            //Latere uitwerking indien nodig
+        }
     }
 }
