@@ -17,7 +17,7 @@ namespace Hooop.Domain.Gallery
         public Category(string name, string description, string featureImage )
         {
             Name = Guard.Against.Null(name, nameof(name));
-            Description = Guard.Against.Null(name, nameof(name));
+            Description = Guard.Against.Null(description, nameof(description));
             FeatureImage = featureImage;
         }
     }
