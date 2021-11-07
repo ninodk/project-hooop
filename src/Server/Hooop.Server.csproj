@@ -6,10 +6,12 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="5.0.10" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.2.3" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Client\Hooop.Client.csproj" />
+    <ProjectReference Include="..\Hooop.Services\Hooop.Services.csproj" />
     <ProjectReference Include="..\Shared\Hooop.Shared.csproj" />
   </ItemGroup>
 
