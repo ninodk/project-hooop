@@ -31,7 +31,7 @@ namespace Hooop.Server
             services.AddSwaggerGen(c =>
             {
                 //c.CustomSchemaIds(x => $"{x.DeclaringType.Name}.{x.Name}");
-                c.SwaggerDoc("v1", new OpenApiInfo { Title = "Api", Version = "v1" });
+                c.SwaggerDoc("v1", new OpenApiInfo { Title = "Hooop Gallery API", Version = "v0.1", Description = "An API for the Hooop Gallery" });
             });
         }
 
