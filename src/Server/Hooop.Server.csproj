@@ -10,7 +10,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Client\Hooop.Client.csproj" />
     <ProjectReference Include="..\Hooop.Services\Hooop.Services.csproj" />
     <ProjectReference Include="..\Shared\Hooop.Shared.csproj" />
   </ItemGroup>
