@@ -9,6 +9,6 @@ namespace Hooop.Shared.Artwork
     public interface IArtworkService
     {
         Task<IEnumerable<ArtworkDTO.Index>> GetIndexAsync();
-        Task<ArtworkDTO.Index> GetDetailAsync(string artworkName);
+        Task<ArtworkDTO.Detail> GetDetailAsync(int id);
     }
 }

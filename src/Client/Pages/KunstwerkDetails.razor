@@ -1,4 +1,4 @@
-﻿@page "/kunstwerken/{artName?}"
+﻿@page "/kunstwerken/{id:int}"
 @using Hooop.Shared.Artwork
 @inject IArtworkService ArtService
 
@@ -53,12 +53,12 @@ else
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    <h5 class="text-lg">Verkoop eindigt over <b>@artwork.Auction.EndDate (aantal dagen)</b> (23 oktober 2021 om 16:00 CEST)</h5>
+                    <h5 class="text-lg">Verkoop eindigt over <b>@artwork.Auction? (aantal dagen)</b> (23 oktober 2021 om 16:00 CEST)</h5>
                 </div>
                 <div class="p-2">
                     <!-- bg-secondary -->
                     <p>Huidige prijs</p>
-                    <h3 class="text-2xl">@artwork.Auction.Price (€ 12.345,67)</h3>
+                    <h3 class="text-2xl">@artwork.Auction? (€ 12.345,67)</h3>
                     <div class="flex">
                         <button class="inline-flex bg-yellow-900 text-white py-1 px-2 m-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -133,7 +133,7 @@ else
                             </a>
                         </h5>
                         <p>Dit kunstwerk is het allereerste uit zijn collectie.</p>
-                        <p>@artwork.Description</p>
+                        <p>@artwork.Description?</p>
                     </div>
                 </div>
 
@@ -283,12 +283,12 @@ else
 }
 
 @code {
-    private ArtworkDTO.Index artwork;
-    [Parameter] public string artName { get; set; }
+    private ArtworkDTO.Detail artwork;
+    [Parameter] public int id { get; set; }
     protected override async Task OnInitializedAsync()
     {
-        Console.WriteLine(artName);
-        artwork = await ArtService.GetDetailAsync(artName);
+        Console.WriteLine(id);
+        artwork = await ArtService.GetDetailAsync(id);
     }
 
 }
