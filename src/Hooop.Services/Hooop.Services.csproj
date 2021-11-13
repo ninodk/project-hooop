@@ -8,4 +8,10 @@
     <ProjectReference Include="..\Shared\Hooop.Shared.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Remove="Bogus" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Bogus" Version="33.1.1" />
+  </ItemGroup>
 </Project>

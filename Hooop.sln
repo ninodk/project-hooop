@@ -10,7 +10,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hooop.Domain", "src\Hooop.D
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hooop.Server", "src\Server\Hooop.Server.csproj", "{FD773390-3131-4A89-898F-6AD00FC03333}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hooop.Shared", "src\Shared\Hooop.Shared.csproj", "{5C84E748-232F-4216-94E7-434F2D863A37}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hooop.Shared", "src\Shared\Hooop.Shared.csproj", "{5C84E748-232F-4216-94E7-434F2D863A37}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hooop.Services", "src\Hooop.Services\Hooop.Services.csproj", "{CADA85CC-2DA3-4CA7-B858-D805AE655C66}"
 EndProject

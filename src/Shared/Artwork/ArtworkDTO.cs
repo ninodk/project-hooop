@@ -1,5 +1,5 @@
-﻿using Hooop.Domain.Auctions;
-using Hooop.Domain.Gallery;
+﻿using Hooop.Shared.Auction;
+using Hooop.Shared.Categories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,15 +12,15 @@ namespace Hooop.Shared.Artwork
     {
         public class Index
         {
+            public int Id { get; set; }
             public string Name { get; set; }
             public string Description { get; set; }
-            public Category Category { get; set; }
-            public Auction Auction { get; set; }
         }
 
         public class Detail : Index
         {
-            //Latere uitwerking indien nodig
+            public CategoryDTO.Index Category { get; set; }
+            public AuctionDTO Auction { get; set; }
         }
     }
 }

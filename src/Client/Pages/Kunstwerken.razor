@@ -1,0 +1,38 @@
+﻿@page "/kunstwerken"
+@using Hooop.Shared.Artwork
+@inject IArtworkService ArtworkService
+
+<h3>Kunstwerken</h3>
+
+@if (artworks == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="flex flex-wrap">
+
+        @foreach (var artwork in artworks)
+        {
+
+            <div class="flex">
+                <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5 md:w-1/2">
+                    <img src="/images/tourtafel.jpg" alt="@artwork.Name">
+                    <h2 class="m-3 text-center font-bold">
+                        <a href="kunstwerken/@artwork.Id">@artwork.Name</a>
+                    </h2>
+                    <h3 class="m-3 text-center font-medium">@artwork.Description</h3>
+                </div>
+            </div>
+        }
+
+    </div>
+}
+
+@code {
+    private IEnumerable<ArtworkDTO.Index> artworks;
+    protected override async Task OnInitializedAsync()
+    {
+        artworks = await ArtworkService.GetIndexAsync();
+    }
+}
