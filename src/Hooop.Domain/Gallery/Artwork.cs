@@ -13,6 +13,8 @@ namespace Hooop.Domain.Gallery
     public class Artwork : Entity
     {
         public List<Property> Properties = new ();
+        private readonly List<Event> _events = new();
+        public IReadOnlyList<Event> Events => _events.AsReadOnly();
 
         public string Name { get; set; }
         public string Description { get; set; }
@@ -20,7 +22,7 @@ namespace Hooop.Domain.Gallery
         public Auction Auction { get; set; }
         public Marketstatus Marketstatus { get; set; }
         public User User { get; set; }
-
+        
         public Artwork(string name, string description, Category category, Auction auction, Marketstatus marketstatus, User user)
         {
             Name = Guard.Against.Null(name, nameof(name));
