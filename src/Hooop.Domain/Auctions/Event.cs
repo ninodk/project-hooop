@@ -13,18 +13,18 @@ namespace Hooop.Domain.Auctions
     public class Event : Entity
     {
         public EventType EventType { get; set; }
-        public Money Price { get; set; }
+        public Money Amount { get; set; }
         public User From { get; set; }
-        public User To { get; set; }
+        //public User To { get; set; }
         public DateTime Date { get; set; }
         public Artwork Artwork { get; set; }
 
-        public Event(Money price, User from, User to, DateTime date, EventType eventType, Artwork artwork)
+        public Event(EventType eventType, User from, Artwork artwork, Money amount)
         {
-            Price = Guard.Against.Null(price, nameof(price));
+            Amount = Guard.Against.Null(amount, nameof(amount));
             From = Guard.Against.Null(from, nameof(from));
-            To = Guard.Against.Null(to, nameof(to));
-            Date = Guard.Against.Null(date, nameof(date));
+            //To = Guard.Against.Null(to, nameof(to));
+            Date = DateTime.UtcNow;
             EventType = Guard.Against.Null(eventType, nameof(eventType));
             Artwork = Guard.Against.Null(artwork, nameof(artwork));
         }

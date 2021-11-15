@@ -10,6 +10,7 @@ namespace Hooop.Domain.Auctions
     {
         Bid,
         Offered,
+        Purchased,
         Sold,
         Created
     }

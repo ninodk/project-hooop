@@ -40,12 +40,6 @@ namespace Hooop.Domain.Auctions
             StartDate = startDate;
             EndDate = endDate;
         }
-        public Bid PlaceBid(User user, Money amount)
-        {
-            var bid = new Bid(user, amount, this);
-            _bids.Add(bid);
-            return bid;
-        }
 
 
     }
