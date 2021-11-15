@@ -10,8 +10,8 @@ namespace Hooop.Domain.Users
     public class Child : User
     {
 
-        public Child(Username name, Address address, string email, string phonenumber, DateTime dateOfBirth)
-            : base(name, address, email, phonenumber, dateOfBirth)
+        public Child(Username name, Address address, string email, string phonenumber, DateTime dateOfBirth, UserStatus userStatus)
+            : base(name, address, email, phonenumber, dateOfBirth, userStatus)
         {
 
         }

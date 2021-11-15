@@ -1,6 +1,7 @@
 ﻿using Ardalis.GuardClauses;
 using Hooop.Domain.Auctions;
 using Hooop.Domain.Common;
+using Hooop.Domain.Users;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,13 +18,17 @@ namespace Hooop.Domain.Gallery
         public string Description { get; set; }
         public Category Category { get; set; }
         public Auction Auction { get; set; }
+        public Marketstatus Marketstatus { get; set; }
+        public User User { get; set; }
 
-        public Artwork(string name, string description, Category category, Auction auction)
+        public Artwork(string name, string description, Category category, Auction auction, Marketstatus marketstatus, User user)
         {
             Name = Guard.Against.Null(name, nameof(name));
             Description = Guard.Against.Null(description, nameof(description));
             Category = Guard.Against.Null(category, nameof(category));
             Auction = auction;
+            Marketstatus = Guard.Against.Null(marketstatus, nameof(marketstatus));
+            User = Guard.Against.Null(user, nameof(user));
         }
     }
 }

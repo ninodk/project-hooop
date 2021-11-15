@@ -15,8 +15,8 @@ namespace Hooop.Domain.Users
         public string Bio { get; set; }
         public bool Verified { get; set; }
 
-        public Artist(Username name, Address address, string email, string phonenumber, DateTime dateOfBirth, Artistname artistname, string bio, bool verified) 
-            : base(name, address, email, phonenumber, dateOfBirth)
+        public Artist(Username name, Address address, string email, string phonenumber, DateTime dateOfBirth, Artistname artistname, string bio, bool verified, UserStatus userStatus) 
+            : base(name, address, email, phonenumber, dateOfBirth, userStatus)
         {
             Artistname = Guard.Against.Null(artistname, nameof(bio));
             Bio = bio;

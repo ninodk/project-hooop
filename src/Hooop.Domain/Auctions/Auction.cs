@@ -1,5 +1,7 @@
 ﻿using Ardalis.GuardClauses;
 using Hooop.Domain.Common;
+using Hooop.Domain.Gallery;
+using Hooop.Domain.Users;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,11 +12,16 @@ namespace Hooop.Domain.Auctions
 {
     public class Auction : Entity
     {
-        public List<Bid> Bids = new List<Bid>();
+        private readonly List<Bid> _bids = new();
+        public IReadOnlyList<Bid> Bids => _bids.AsReadOnly();
 
         public Money Price { get; set; }
-        
+        public Artwork Artwork { get; set; }
         public AuctionType AuctionType { get; set; }
+        /*
+         * enum AuctionStatus verdwijnt in de implementatie en wordt vervangen door property Marketstatus bij Artwork
+         * Momenteel laat ik het staan om geïmplementeerde code werkend te houden
+         */
         public AuctionStatus AuctionStatus { get; set; }
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
@@ -32,6 +39,12 @@ namespace Hooop.Domain.Auctions
             AuctionStatus = Guard.Against.Null(auctionStatus, nameof(auctionStatus));
             StartDate = startDate;
             EndDate = endDate;
+        }
+        public Bid PlaceBid(User user, Money amount)
+        {
+            var bid = new Bid(user, amount, this);
+            _bids.Add(bid);
+            return bid;
         }
 
 

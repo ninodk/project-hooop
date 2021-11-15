@@ -10,9 +10,10 @@ namespace Hooop.Domain.Orders
 {
     public class Order : Entity
     {
-        public List<OrderLine> _orderlines = new List<OrderLine>();
+        public List<OrderLine> _orderlines = new();
         public IReadOnlyList<OrderLine> Items => _orderlines.AsReadOnly();
 
+        public OrderType OrderType { get; set; }
         public DeliveryDate DeliveryDate { get; set; }
         public DateTime OrderDate { get; set; }
         public DeliveryOption DeliveryOption { get; set; }
@@ -21,13 +22,16 @@ namespace Hooop.Domain.Orders
         public Money Total => Items.Sum(orderline => orderline.Item.Price * orderline.Item.Quantity);
         
 
-        public Order(DeliveryDate deliveryDate, DateTime orderDate, DeliveryOption deliveryOption, 
+        public Order(OrderType orderType, DeliveryDate deliveryDate, DeliveryOption deliveryOption, 
             Address shippingAddress)
         {
+            OrderType = Guard.Against.Null(orderType, nameof(orderType));
             ShippingAddress = Guard.Against.Null(shippingAddress, nameof(shippingAddress));
             OrderDate = DateTime.UtcNow;
             DeliveryDate = deliveryDate;
+            DeliveryOption = deliveryOption;
 
         }
+        
     }
 }
