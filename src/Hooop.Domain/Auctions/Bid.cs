@@ -14,13 +14,14 @@ namespace Hooop.Domain.Auctions
     {
         /*
         public User User { get; set; }
-        public Money Amount { get; set; }
+        
         public Auction Auction { get; set; }
         */
+        public Money Amount { get; set; }
         public Bid(EventType eventType, User from, Artwork artwork, Money amount)
-            : base(eventType, from, artwork, amount)
+            : base(eventType, from, artwork)
         {
-            
+            Amount = Guard.Against.Null(amount, nameof(amount));
         }
     }
 }

@@ -34,9 +34,9 @@ namespace Hooop.Domain.Users
             DateOfBirth = Guard.Against.Null(dateOfBirth, nameof(dateOfBirth));
             UserStatus = Guard.Against.Null(userStatus, nameof(userStatus));
         }
-        public Event PlaceOrder(EventType eventType, Artwork artwork, Money amount, DeliveryDate deliveryDate, DeliveryOption deliveryOption, Address shippingAddress)
+        public Event PlaceOrder(EventType eventType, Artwork artwork, DeliveryDate deliveryDate, DeliveryOption deliveryOption, Address shippingAddress)
         {
-            var order = new Order(eventType, this, artwork, amount, deliveryDate, deliveryOption, shippingAddress);
+            var order = new Order(eventType, this, artwork, deliveryDate, deliveryOption, shippingAddress);
             _events.Add(order);
             return order;
         }

@@ -13,7 +13,7 @@ namespace Hooop.Domain.Orders
 {
     public class Order : Event
     {
-        public List<OrderLine> _orderlines = new();
+        private readonly List<OrderLine> _orderlines = new();
         public IReadOnlyList<OrderLine> Items => _orderlines.AsReadOnly();
 
         //public OrderType OrderType { get; set; }
@@ -25,9 +25,9 @@ namespace Hooop.Domain.Orders
         public Money Total => Items.Sum(orderline => orderline.Item.Price * orderline.Item.Quantity);
         
 
-        public Order(EventType eventType, User from, Artwork artwork, Money amount,
+        public Order(EventType eventType, User from, Artwork artwork,
             DeliveryDate deliveryDate, DeliveryOption deliveryOption, Address shippingAddress) 
-            : base(eventType, from, artwork, amount)
+            : base(eventType, from, artwork)
         {
             ShippingAddress = Guard.Against.Null(shippingAddress, nameof(shippingAddress));
             DeliveryDate = deliveryDate;
