@@ -5,6 +5,9 @@ using System.Threading.Tasks;
 using Bogus;
 using Hooop.Shared.Categories;
 using Hooop.Domain;
+using Hooop.Domain.Gallery;
+using Hooop.Domain.Auctions;
+using Hooop.Domain.Common;
 
 namespace Hooop.Shared.Artwork
 {
@@ -57,12 +60,12 @@ namespace Hooop.Shared.Artwork
 
             var model = request.Artwork;
             var id = _artworks.Count() + 1;
-            var artwork = new Domain.Gallery.Artwork(model.Name, model.Description, id);
-
-            Console.WriteLine(artwork.Name.ToString());
+            Category category = new Category();
+            Money prijs = new Money((decimal)model.prijs);
+            Domain.Auctions.Auction auction = new Domain.Auctions.Auction(prijs, model.auctionType, model.auctionStatus, model.Startdatum, model.Einddatum);
+            var artwork = new Domain.Gallery.Artwork(model.Name, model.Description, category, auction, Marketstatus.Listed);
 
             _artworks.Add(artwork);
-            Console.WriteLine(_artworks.Count());
             response.Id = artwork.Id;
 
             return response;

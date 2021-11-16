@@ -40,5 +40,13 @@ namespace Hooop.Domain.Gallery
             Description = description;
             Id = id;
         }
+
+        public Artwork(string name, string description, Category category, Auction auction, Marketstatus listed)
+        {
+            Name = name;
+            Description = description;
+            Category = category;
+            Auction = auction;
+        }
     }
 }

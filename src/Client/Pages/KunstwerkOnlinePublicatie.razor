@@ -13,16 +13,16 @@
                 <label class="font-mono font-light pt-4">Upload bestand(en)</label>
                 <div class="border-gray-400 border my-3 p-8 rounded-md">
                     <div class="flex flex-col items-center">
-                        <i class="fa fa-cloud-upload fa-3x text-gray-200"></i> <span class="block text-gray-500 font-normal">PNG, JPG, JPEG, SVG of 3D Model. Max 100MB</span> <span class="block text-yellow-900 font-normal">Kies bestand</span>
+                        <i class="fa fa-cloud-upload fa-3x text-gray-200"></i> <span class="block text-gray-500 font-normal">PNG, JPG, JPEG, SVG of 3D Model. Max 100MB</span> <InputFile class="block text-yellow-900 font-normal" />
                     </div>
                 </div>
                 <label class="font-mono font-light pt-4">Titel</label>
                 <div>
-                    <InputText @bind-Value="artwork.Name" class="border-b-2 w-full" placeholder="Titel van het item" type="text"/>
+                    <InputText @bind-Value="artwork.Name" class="border-b-2 w-full" placeholder="Titel van het item" type="text" />
                 </div>
                 <label class="font-mono font-light pt-8">Beschrijving</label>
                 <div>
-                    <InputTextArea @bind-Value="artwork.Description" class="border border-gray-400 my-3 rounded-md w-full min-h-full" placeholder="Geef een gedetailleerde beschrijving van uw item"/>
+                    <InputTextArea @bind-Value="artwork.Description" class="border border-gray-400 my-3 rounded-md w-full min-h-full" placeholder="Geef een gedetailleerde beschrijving van uw item" />
                 </div>
             </div>
             <div class="pl-2 my-3">
@@ -64,12 +64,20 @@
             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <svg class="w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg>
             </div>
-            <input datepicker type="text" class="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-4/6 pl-10 p-2.5" placeholder="Direct na plaatsen">
+            <InputDate TValue="DateTime" @bind-Value="artwork.Startdatum" class="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-4/6 pl-10 p-2.5" />
+        </div>
+
+        <label class="font-mono font-light pt-4">Einddatum</label>
+        <div class="relative my-3">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                <svg class="w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg>
+            </div>
+            <InputDate TValue="DateTime" @bind-Value="artwork.Einddatum" class="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-4/6 pl-10 p-2.5" />
         </div>
 
         <label class="font-mono font-light pt-4">Prijs</label>
         <div class="w-4/6 my-3">
-            <input class="border-b-2 w-full" placeholder="Voeg de prijs in voor één item" type="text">
+            <InputNumber TValue="double" @bind-Value="artwork.prijs" class="border-b-2 w-full" placeholder="Voeg de prijs in voor één item" type="text"/>
         </div>
 
         <button type="submit" class="bg-yellow-900 hover:bg-gray-100 text-white font-semibold py-2 px-4 border rounded shadow">

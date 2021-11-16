@@ -1,4 +1,6 @@
 ﻿using FluentValidation;
+using Hooop.Domain.Auctions;
+using Hooop.Domain.Common;
 using Hooop.Shared.Auction;
 using Hooop.Shared.Categories;
 using System;
@@ -28,7 +30,14 @@ namespace Hooop.Shared.Artwork
         {
             public string Name { get; set; }
             public string Description { get; set; }
+            public DateTime Startdatum { get; set; }
+            public DateTime Einddatum { get; set; }
+            public double prijs { get; set; }
+            public AuctionStatus auctionStatus { get; set; }
+            public AuctionType auctionType { get; set; }
             public int Id { get; internal set; }
+           // public CategoryDTO.Index Category { get; set; }
+           // public AuctionDTO Auction { get; set; }
 
             public class Validator : AbstractValidator<Create>
             {
