@@ -34,10 +34,11 @@ namespace Hooop.Domain.Gallery
             User = Guard.Against.Null(user, nameof(user));
         }
 
-        public Artwork(string name, string description)
+        public Artwork(string name, string description, int id)
         {
             Name = name;
             Description = description;
+            Id = id;
         }
     }
 }

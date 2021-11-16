@@ -10,9 +10,10 @@ namespace Hooop.Shared.Artwork
 {
     public class FakeArtworkService : IArtworkService
     {
-        private static readonly List<ArtworkDTO.Detail> _artworks = new();
+        private static readonly List<Domain.Gallery.Artwork> _artworks = new();
         static FakeArtworkService()
         {
+            /*
             var catId = 0;
             var categoryFaker = new Faker<CategoryDTO.Index>("nl")
                 .UseSeed(2021)
@@ -21,6 +22,9 @@ namespace Hooop.Shared.Artwork
                 .RuleFor(x => x.FeatureImage, f => f.Image.PicsumUrl());
 
             var artID = 0;
+            */
+        }
+            /*
             var artworkFaker = new Faker<ArtworkDTO.Detail>("nl")
                 .UseSeed(2021)
                 .RuleFor(x => x.Id, _ => ++artID)
@@ -30,7 +34,7 @@ namespace Hooop.Shared.Artwork
 
             _artworks = artworkFaker.Generate(20);
         }
-
+            */
         public Task<IEnumerable<ArtworkDTO.Index>> GetIndexAsync()
         {
             return Task.FromResult(_artworks.Select(x => new ArtworkDTO.Index
@@ -40,23 +44,25 @@ namespace Hooop.Shared.Artwork
                 Description = x.Description
             }));
         }
-
+         /*
         public Task<ArtworkDTO.Detail> GetDetailAsync(int id)
         {
             return Task.FromResult(_artworks.Single(x => x.Id == id));
         }
-
+         */
         public async Task<ArtworkDTO.Create> CreateAsync(ArtworkRequest.Create request)
         {
             await Task.Delay(100);
             ArtworkDTO.Create response = new();
 
             var model = request.Artwork;
-            var artwork = new Domain.Gallery.Artwork(model.Name, model.Description);
+            var id = _artworks.Count() + 1;
+            var artwork = new Domain.Gallery.Artwork(model.Name, model.Description, id);
 
             Console.WriteLine(artwork.Name.ToString());
 
-            //_artworks.Add(artwork);
+            _artworks.Add(artwork);
+            Console.WriteLine(_artworks.Count());
             response.Id = artwork.Id;
 
             return response;
