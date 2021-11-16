@@ -1,4 +1,5 @@
-﻿using Hooop.Shared.Auction;
+﻿using FluentValidation;
+using Hooop.Shared.Auction;
 using Hooop.Shared.Categories;
 using System;
 using System.Collections.Generic;
@@ -21,6 +22,22 @@ namespace Hooop.Shared.Artwork
         {
             public CategoryDTO.Index Category { get; set; }
             public AuctionDTO Auction { get; set; }
+        }
+
+        public class Create
+        {
+            public string Name { get; set; }
+            public string Description { get; set; }
+            public int Id { get; internal set; }
+
+            public class Validator : AbstractValidator<Create>
+            {
+                public Validator()
+                {
+                    RuleFor(x => x.Name).NotEmpty().Length(1, 250);
+                    RuleFor(x => x.Description).NotEmpty().Length(1, 250);
+                }
+            }
         }
     }
 }

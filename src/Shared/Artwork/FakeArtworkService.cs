@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Bogus;
 using Hooop.Shared.Categories;
+using Hooop.Domain;
 
 namespace Hooop.Shared.Artwork
 {
@@ -43,6 +44,22 @@ namespace Hooop.Shared.Artwork
         public Task<ArtworkDTO.Detail> GetDetailAsync(int id)
         {
             return Task.FromResult(_artworks.Single(x => x.Id == id));
+        }
+
+        public async Task<ArtworkDTO.Create> CreateAsync(ArtworkRequest.Create request)
+        {
+            await Task.Delay(100);
+            ArtworkDTO.Create response = new();
+
+            var model = request.Artwork;
+            var artwork = new Domain.Gallery.Artwork(model.Name, model.Description);
+
+            Console.WriteLine(artwork.Name.ToString());
+
+            //_artworks.Add(artwork);
+            response.Id = artwork.Id;
+
+            return response;
         }
     }
 }
