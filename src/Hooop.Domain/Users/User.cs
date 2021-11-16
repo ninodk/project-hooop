@@ -1,8 +1,9 @@
 ﻿using Ardalis.GuardClauses;
 using Hooop.Domain.Auctions;
 using Hooop.Domain.Common;
+using Hooop.Domain.Events;
 using Hooop.Domain.Gallery;
-using Hooop.Domain.Orders;
+using Hooop.Domain.Events.Orders;
 using System;
 using System.Collections.Generic;
 using System.Linq;

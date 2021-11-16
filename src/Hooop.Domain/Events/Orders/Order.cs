@@ -1,5 +1,4 @@
 ﻿using Ardalis.GuardClauses;
-using Hooop.Domain.Auctions;
 using Hooop.Domain.Common;
 using Hooop.Domain.Gallery;
 using Hooop.Domain.Users;
@@ -9,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Hooop.Domain.Orders
+namespace Hooop.Domain.Events.Orders
 {
     public class Order : Event
     {
@@ -23,10 +22,10 @@ namespace Hooop.Domain.Orders
         public Address ShippingAddress { get; set; }
 
         public Money Total => Items.Sum(orderline => orderline.Item.Price * orderline.Item.Quantity);
-        
+
 
         public Order(EventType eventType, User from, Artwork artwork,
-            DeliveryDate deliveryDate, DeliveryOption deliveryOption, Address shippingAddress) 
+            DeliveryDate deliveryDate, DeliveryOption deliveryOption, Address shippingAddress)
             : base(eventType, from, artwork)
         {
             ShippingAddress = Guard.Against.Null(shippingAddress, nameof(shippingAddress));
@@ -34,6 +33,6 @@ namespace Hooop.Domain.Orders
             DeliveryOption = deliveryOption;
 
         }
-        
+
     }
 }

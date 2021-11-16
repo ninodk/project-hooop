@@ -1,4 +1,5 @@
 ﻿using Ardalis.GuardClauses;
+using Hooop.Domain.Auctions;
 using Hooop.Domain.Common;
 using Hooop.Domain.Gallery;
 using Hooop.Domain.Users;
@@ -8,7 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Hooop.Domain.Auctions
+namespace Hooop.Domain.Events
 {
     public class Event : Entity
     {
