@@ -9,8 +9,8 @@ namespace Hooop.Domain.Users
 {
     public class Buyer : User
     {
-        public Buyer(Username name, Address address, string email, string phonenumber, DateTime dateOfBirth)
-            : base(name, address, email, phonenumber, dateOfBirth)
+        public Buyer(Username name, Address address, string email, string phonenumber, DateTime dateOfBirth, UserStatus userStatus)
+            : base(name, address, email, phonenumber, dateOfBirth, userStatus)
         {
 
         }

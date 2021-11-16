@@ -4,11 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Hooop.Domain.Orders
+namespace Hooop.Domain.Users
 {
-    public enum DeliveryOption
+    public enum UserStatus
     {
-        Collect = 0,
-        Ship = 1
+        Active,
+        Disabled
     }
 }

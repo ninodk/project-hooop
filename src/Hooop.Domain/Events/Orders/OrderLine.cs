@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Hooop.Domain.Orders
+namespace Hooop.Domain.Events.Orders
 {
     public class OrderLine : Entity
     {

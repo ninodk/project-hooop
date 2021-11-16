@@ -1,5 +1,6 @@
 ﻿using Ardalis.GuardClauses;
 using Hooop.Domain.Common;
+using Hooop.Domain.Users;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,6 +17,7 @@ namespace Hooop.Domain.Gallery
         public string FeatureImage { get; set; }
         public string BannerImage { get; set; }
         public string ExternalLink { get; set; }
+        public User User { get; set; }
 
         public Collection(string name, string description, string featureImage, string bannerImage, string externalLink )
         {
