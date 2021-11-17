@@ -25,9 +25,6 @@ namespace Hooop.Shared.Artwork
                 .RuleFor(x => x.FeatureImage, f => f.Image.PicsumUrl());
 
             var artID = 0;
-            */
-        }
-            /*
             var artworkFaker = new Faker<ArtworkDTO.Detail>("nl")
                 .UseSeed(2021)
                 .RuleFor(x => x.Id, _ => ++artID)
@@ -36,8 +33,10 @@ namespace Hooop.Shared.Artwork
                 .RuleFor(x => x.Category, f => categoryFaker.Generate());
 
             _artworks = artworkFaker.Generate(20);
-        }
+        
             */
+        }
+
         public Task<IEnumerable<ArtworkDTO.Index>> GetIndexAsync()
         {
             return Task.FromResult(_artworks.Select(x => new ArtworkDTO.Index
@@ -47,16 +46,25 @@ namespace Hooop.Shared.Artwork
                 Description = x.Description
             }));
         }
-         /*
-        public Task<ArtworkDTO.Detail> GetDetailAsync(int id)
-        {
-            return Task.FromResult(_artworks.Single(x => x.Id == id));
-        }
-         */
-        public async Task<ArtworkDTO.Create> CreateAsync(ArtworkRequest.Create request)
+         
+        public async Task<ArtworkResponse.GetDetail> GetDetailAsync(ArtworkRequest.GetDetail request)
         {
             await Task.Delay(100);
-            ArtworkDTO.Create response = new();
+            ArtworkResponse.GetDetail response = new();
+            response.Artwork = _artworks.Select(x => new ArtworkDTO.Detail
+            {
+                Description = x.Description,
+                Id = x.Id,
+                Name = x.Name,
+            }).SingleOrDefault(x => x.Id == request.Id);
+
+            return response;
+        }
+         
+        public async Task<ArtworkResponse.Create> CreateAsync(ArtworkRequest.Create request)
+        {
+            await Task.Delay(100);
+            ArtworkResponse.Create response = new();
 
             var model = request.Artwork;
             var id = _artworks.Count() + 1;

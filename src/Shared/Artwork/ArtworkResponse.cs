@@ -6,11 +6,22 @@ using System.Threading.Tasks;
 
 namespace Hooop.Shared.Artwork
 {
-    class ArtworkResponse
+    public static class ArtworkResponse
     {
+        public class GetIndex
+        {
+            public int Id { get; set; }
+        }
+
+
         public class Create
         {
             public int Id { get; set; }
+        }
+
+        public class GetDetail
+        {
+            public ArtworkDTO.Detail Artwork { get; set; }
         }
     }
 }

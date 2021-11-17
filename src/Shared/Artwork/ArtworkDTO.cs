@@ -22,8 +22,8 @@ namespace Hooop.Shared.Artwork
 
         public class Detail : Index
         {
-            public CategoryDTO.Index Category { get; set; }
-            public AuctionDTO Auction { get; set; }
+           // public CategoryDTO.Index Category { get; set; }
+           // public AuctionDTO Auction { get; set; }
         }
 
         public class Create
@@ -36,6 +36,7 @@ namespace Hooop.Shared.Artwork
             public AuctionStatus auctionStatus { get; set; }
             public AuctionType auctionType { get; set; }
             public int Id { get; internal set; }
+            public Object foto { get; set; }
            // public CategoryDTO.Index Category { get; set; }
            // public AuctionDTO Auction { get; set; }
 
