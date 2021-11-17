@@ -1,4 +1,5 @@
 ﻿using Hooop.Shared.Artwork;
+using Hooop.Shared.User;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,8 +20,9 @@ namespace Hooop.Shared.Collections
         }
         public class Detail : Index
         {
+            public UserDTO.Index User { get; set; }
             public string ExternalLink { get; set; }
-            public List<ArtworkDTO.Index> Artworks { get; set; }
+            public List<ArtworkDTO.Index> Artworks { get; set; } = new();
 
         }
     }

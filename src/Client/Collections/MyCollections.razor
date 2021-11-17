@@ -1,14 +1,13 @@
 ﻿@page "/collections"
-
 @inject ICollectionService CollectionService
 
 
 @code {
-private IEnumerable<CollectionDTO.Index> collections;
-protected override async Task OnInitializedAsync()
-{
+    private IEnumerable<CollectionDTO.Index> collections;
+    protected override async Task OnInitializedAsync()
+    {
     collections = await CollectionService.GetIndexAsync();
-}
+    }
 }
 @if (collections == null)
 {
