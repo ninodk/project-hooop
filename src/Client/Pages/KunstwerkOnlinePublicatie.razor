@@ -123,7 +123,7 @@
 @code {
 
     private ArtworkDTO.Create artwork = new();
-
+    [Inject] public NavigationManager NavigationManager { get; set; }
 
     private async Task CreateArtworkAsync()
     {
@@ -133,7 +133,7 @@
         };
 
         var response = await ArtService.CreateAsync(request);
-        //NavigationManager.NavigateTo();
-        Console.WriteLine("ARTWORK CREATED");
+        NavigationManager.NavigateTo("Kunstwerken");
+
     }
 }

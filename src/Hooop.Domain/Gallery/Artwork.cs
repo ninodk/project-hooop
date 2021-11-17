@@ -41,8 +41,9 @@ namespace Hooop.Domain.Gallery
             Id = id;
         }
 
-        public Artwork(string name, string description, Category category, Auction auction, Marketstatus listed)
+        public Artwork(int id, string name, string description, Category category, Auction auction, Marketstatus listed)
         {
+            Id = id;
             Name = name;
             Description = description;
             Category = category;

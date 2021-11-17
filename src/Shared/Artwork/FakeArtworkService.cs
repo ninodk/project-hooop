@@ -76,10 +76,10 @@ namespace Hooop.Shared.Artwork
             AuctionType type = AuctionType.TimedAuction;
             AuctionStatus status = AuctionStatus.Active;
             Domain.Auctions.Auction auction = new Domain.Auctions.Auction(prijs, type, status, model.Startdatum, model.Einddatum);
-            var artwork = new Domain.Gallery.Artwork(model.Name, model.Description, category, auction, Marketstatus.Listed);
+            var artwork = new Domain.Gallery.Artwork(id, model.Name, model.Description, category, auction, Marketstatus.Listed);
 
             _artworks.Add(artwork);
-            response.Id = artwork.Id +1;
+            response.Id = artwork.Id;
 
             return response;
         }
