@@ -9,6 +9,7 @@ using System.Linq;
 using Hooop.Shared.Artwork;
 using Hooop.Services;
 using Microsoft.OpenApi.Models;
+using Hooop.Shared.Collections;
 
 namespace Hooop.Server
 {
@@ -26,6 +27,7 @@ namespace Hooop.Server
         public void ConfigureServices(IServiceCollection services)
         {
             services.AddScoped<IArtworkService, ArtworkService>();
+            services.AddScoped<ICollectionService, FakeCollectionService>();
             services.AddControllersWithViews();
             services.AddRazorPages();
             services.AddSwaggerGen(c =>
