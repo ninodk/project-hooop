@@ -13,6 +13,10 @@ namespace Hooop.Shared.Artwork
 {
     public static class ArtworkDTO
     {
+        static AuctionDTO Auction;
+
+
+
         public class Index
         {
             public int Id { get; set; }
@@ -23,7 +27,8 @@ namespace Hooop.Shared.Artwork
         public class Detail : Index
         {
            // public CategoryDTO.Index Category { get; set; }
-           // public AuctionDTO Auction { get; set; }
+           public AuctionDTO.Detail Auction { get; set; }
+           
         }
 
         public class Create
@@ -33,12 +38,11 @@ namespace Hooop.Shared.Artwork
             public DateTime Startdatum { get; set; }
             public DateTime Einddatum { get; set; }
             public double prijs { get; set; }
-            public AuctionStatus auctionStatus { get; set; }
-            public AuctionType auctionType { get; set; }
+            public string auctionStatus { get; set; }
+            public string auctionType { get; set; }
             public int Id { get; internal set; }
             public Object foto { get; set; }
-           // public CategoryDTO.Index Category { get; set; }
-           // public AuctionDTO Auction { get; set; }
+           // public CategoryDTO Category { get; set; }
 
             public class Validator : AbstractValidator<Create>
             {

@@ -46,7 +46,7 @@ namespace Hooop.Domain.Gallery
             Name = name;
             Description = description;
             Category = category;
-            Auction = auction;
+            Auction = new Auction(auction.Price, auction.AuctionType, auction.AuctionStatus, auction.StartDate, auction.EndDate);
         }
     }
 }
