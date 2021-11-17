@@ -56,6 +56,9 @@ namespace Hooop.Shared.Artwork
                 Description = x.Description,
                 Id = x.Id,
                 Name = x.Name,
+                Prijs = (double)x.Auction.Price.Value,
+                BeginDatum = x.Auction.StartDate,
+                EindDatum = x.Auction.EndDate,
             }).SingleOrDefault(x => x.Id == request.Id);
 
             return response;
