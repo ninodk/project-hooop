@@ -33,5 +33,21 @@ namespace Hooop.Domain.Gallery
             Marketstatus = Guard.Against.Null(marketstatus, nameof(marketstatus));
             User = Guard.Against.Null(user, nameof(user));
         }
+
+        public Artwork(string name, string description, int id)
+        {
+            Name = name;
+            Description = description;
+            Id = id;
+        }
+
+        public Artwork(int id, string name, string description, Category category, Auction auction, Marketstatus listed)
+        {
+            Id = id;
+            Name = name;
+            Description = description;
+            Category = category;
+            Auction = new Auction(auction.Price, auction.AuctionType, auction.AuctionStatus, auction.StartDate, auction.EndDate);
+        }
     }
 }

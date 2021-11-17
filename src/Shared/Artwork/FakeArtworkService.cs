@@ -4,14 +4,19 @@ using System.Linq;
 using System.Threading.Tasks;
 using Bogus;
 using Hooop.Shared.Categories;
+using Hooop.Domain;
+using Hooop.Domain.Gallery;
+using Hooop.Domain.Auctions;
+using Hooop.Domain.Common;
 
 namespace Hooop.Shared.Artwork
 {
     public class FakeArtworkService : IArtworkService
     {
-        private static readonly List<ArtworkDTO.Detail> _artworks = new();
+        private static readonly List<Domain.Gallery.Artwork> _artworks = new();
         static FakeArtworkService()
         {
+            /*
             var catId = 0;
             var categoryFaker = new Faker<CategoryDTO.Index>("nl")
                 .UseSeed(2021)
@@ -28,6 +33,8 @@ namespace Hooop.Shared.Artwork
                 .RuleFor(x => x.Category, f => categoryFaker.Generate());
 
             _artworks = artworkFaker.Generate(20);
+        
+            */
         }
 
         public Task<IEnumerable<ArtworkDTO.Index>> GetIndexAsync()
@@ -39,10 +46,42 @@ namespace Hooop.Shared.Artwork
                 Description = x.Description
             }));
         }
-
-        public Task<ArtworkDTO.Detail> GetDetailAsync(int id)
+         
+        public async Task<ArtworkResponse.GetDetail> GetDetailAsync(ArtworkRequest.GetDetail request)
         {
-            return Task.FromResult(_artworks.Single(x => x.Id == id));
+            await Task.Delay(100);
+            ArtworkResponse.GetDetail response = new();
+            response.Artwork = _artworks.Select(x => new ArtworkDTO.Detail
+            {
+                Description = x.Description,
+                Id = x.Id,
+                Name = x.Name,
+                Prijs = (double)x.Auction.Price.Value,
+                BeginDatum = x.Auction.StartDate,
+                EindDatum = x.Auction.EndDate,
+            }).SingleOrDefault(x => x.Id == request.Id);
+
+            return response;
+        }
+         
+        public async Task<ArtworkResponse.Create> CreateAsync(ArtworkRequest.Create request)
+        {
+            await Task.Delay(100);
+            ArtworkResponse.Create response = new();
+
+            var model = request.Artwork;
+            var id = _artworks.Count() + 1;
+            Category category = new Category();
+            Money prijs = new Money((decimal)model.prijs);
+            AuctionType type = AuctionType.TimedAuction;
+            AuctionStatus status = AuctionStatus.Active;
+            Domain.Auctions.Auction auction = new Domain.Auctions.Auction(prijs, type, status, model.Startdatum, model.Einddatum);
+            var artwork = new Domain.Gallery.Artwork(id, model.Name, model.Description, category, auction, Marketstatus.Listed);
+
+            _artworks.Add(artwork);
+            response.Id = artwork.Id;
+
+            return response;
         }
     }
 }
