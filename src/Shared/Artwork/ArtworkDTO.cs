@@ -53,6 +53,7 @@ namespace Hooop.Shared.Artwork
                 {
                     RuleFor(x => x.Name).NotEmpty().Length(1, 250);
                     RuleFor(x => x.Description).NotEmpty().Length(1, 250);
+                    RuleFor(x => x.Startdatum).NotEmpty().Must(date => date > DateTime.Now.Date);
                 }
             }
         }
