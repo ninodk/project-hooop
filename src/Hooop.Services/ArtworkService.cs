@@ -23,5 +23,15 @@ namespace Hooop.Services
         {
             throw new NotImplementedException();
         }
+
+        public Task<ArtworkResponse.GetDetail> GetDetailAsync(ArtworkRequest.GetDetail request)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<ArtworkResponse.Create> CreateAsync(ArtworkRequest.Create request)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
