@@ -47,6 +47,12 @@ namespace Hooop.Shared.Artwork
             public Object foto { get; set; }
            // public CategoryDTO Category { get; set; }
 
+            public Create()
+            {
+                Startdatum = DateTime.Now;
+                Einddatum = DateTime.Now.AddDays(14);
+            }
+
             public class Validator : AbstractValidator<Create>
             {
                 public Validator()
