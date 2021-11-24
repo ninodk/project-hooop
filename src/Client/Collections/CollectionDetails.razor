@@ -1,0 +1,72 @@
+﻿@page "/collection/{id:int}"
+
+@inject ICollectionService CollectionService
+
+
+@code {
+    [Parameter] public int Id { get; set; }
+    private CollectionDTO.Detail collection;
+    protected override async Task OnInitializedAsync()
+    {
+        collection = await CollectionService.GetDetailAsync(Id);
+    }
+
+}
+<div class="flex flex-row-reverse py-4">
+    <div class="rounded-lg px-4 py-2 mx-3 hover:bg-yellow-900 hover:shadow-none hover:text-white">
+        <button>Item toevoegen</button>
+    </div>
+</div>
+
+<div class="flex flex-col items-center">
+    <div class="shadow-lg bg-yellow-900 min-w-full h-44 p-3">
+        <div class="h-auto grid place-items-center py-10">
+            <img class="transform translate-y-full rounded-full shadow-lg antialiased w-20" src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" />
+        </div>
+    </div>
+    <div class="p-6 text-3xl text-black leading-tight pt-10">@collection.User.Name</div>
+    <div class="flex flex-row rounded-lg border-solid border-2 py-6 px-3">
+        <div class="px-3 border-r-2">
+            <h3>Items</h3>
+        </div>
+        <div class="px-3 border-r-2">
+            <h3>Eigenaars</h3>
+        </div>
+        <div class="pl-3">
+            <h3>Laagste prijs</h3>
+        </div>
+        <div class="px-3"></div>
+    </div>
+</div>
+<div class="grid place-items-center w-full p-5">
+    <ul class="flex">
+        <li class="mr-6">
+            <NavLink class="nav-link font-bold" href=""> <span class="text-bold" aria-hidden="true"></span> Kunstwerken </NavLink>
+        </li>
+        <li class="mr-6">
+            <NavLink class="nav-link" href=""> <span class="" aria-hidden="true"></span> Activiteit </NavLink>
+        </li>
+    </ul>
+</div>
+
+@if (collection == null)
+{
+    <p><em>Loading ...</em></p>
+}
+else
+{
+    <div class="flex flex-wrap">
+        <div class="flex rounded-lg">
+            <div class="m-2 flex-1 bg-white shadow-md border border-gray-100-200 rounded-lg max-w-sm mb-5 md:w-1/2">
+                <div class="pt-7 bg-repeat">
+                    <img src="/images/ex-collection.png" alt="@collection.Name" />
+                </div>
+                <h2 class="m-3 text-center font-bold">
+                    <a href="collection/@collection.Id">Artwork</a>
+                </h2>
+                <h3 class="m-3 text-base bg-center">Beschrijving</h3>
+            </div>
+        </div>
+    </div>
+
+}

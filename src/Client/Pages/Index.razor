@@ -1,25 +1,26 @@
 ﻿@page "/"
 
 
-
-<div class="flex flex-row items-center">
-    <div>
-        <h1 class="mb-3">Ontdek, verzamel, en verkoop buitengewone kunstwerken</h1>
-        <h2 class="mb-4">Op het meest universele kunstplatform</h2>
+<div class="flex flex-row mt-24">
+    <div class="">
+        <h1 class="mb-3 text-4xl font-bold w-4/5">Ontdek, verzamel, en verkoop buitengewone kunstwerken</h1>
+        <h2 class="mb-4 text-2xl">Op het meest universele kunstplatform</h2>
         <button class="bg-yellow-700 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded">Ontdek</button>
         <button class="bg-transparent hover:bg-yellow-600 text-yellow-700 font-semibold hover:text-white py-2 px-4 border border-yellow-700 hover:border-transparent rounded">Creëer</button>
         <h3 class="mt-5">Kom op de homepagina te staan!</h3>
     </div>
-    <div class="bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
-        <img class="rounded-t-lg" src="/images/tourtafel.jpg" alt="Foto van de Tourtafel">
-
-        <div class="p-4 flex flex-row items-center">
-            <div>
-                <img src="/images/profile.png" alt="Foto Jean-Marie" class="inline-block h-20 w-20 rounded-full ring-2 ring-white">
-            </div>
-            <div class="ml-2">
-                <h5>De tourtafel</h5>
-                <p>Jean-Marie Waelkens</p>
+    <div class="flex flex-wrap">
+        <div class="flex rounded-lg">
+            <div class="m-2 flex-1 bg-white shadow-md border border-gray-100-200 rounded-xl max-w-sm mb-5 md:w-1/2">
+                <img class="object-fill rounded-t-lg" src="/images/tourtafel.jpg" alt="Foto van de Tourtafel">
+                <div class="float-left">
+                    <img src="/images/profile.png" alt="Foto Jean-Marie" class="my-3 mx-2 rounded-full h-16 w-16 flex items-center justify-center">
+                </div>
+                <div class="mx-6 my-3 vertical-align-center">
+                    <p class="text-gray-600 text-lg font-bold">De tourtafel</p>
+                    <p class="font-normal text-base text-yellow-800 ">Jean-Marie Waelkens</p>
+                </div>
+                
             </div>
         </div>
     </div>
@@ -115,38 +116,74 @@
 
 
 
-<h3>Bladeren op categorie</h3>
-<div class="items-center">
-<div class="flex flex-row items-center">
-
-
-    <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
-        <img src="/images/Rectangle 15.png" alt="rect15">
-        <h2 class="m-3 text-center font-bold">Digitale kunst</h2>
+<div class="w-full carousel">
+    <div id="slide1" class="relative w-full pt-20 carousel-item">
+        <img src="https://picsum.photos/id/500/800/300" class="w-full">
+        <div class="absolute flex justify-between transform -translate-y-1/2 left-5 right-5 top-1/2">
+            <a href="/components/carousel#slide4" class="btn btn-circle">❮</a>
+            <a href="/components/carousel#slide2" class="btn btn-circle">❯</a>
+        </div>
     </div>
-    <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
-        <img src="/images/Rectangle 16.png" alt="rect16">
-        <h2 class="m-3 text-center font-bold">Sculptuur</h2>
+    <div id="slide2" class="relative w-full pt-20 carousel-item">
+        <img src="https://picsum.photos/id/501/800/300" class="w-full">
+        <div class="absolute flex justify-between transform -translate-y-1/2 left-5 right-5 top-1/2">
+            <a href="/components/carousel#slide1" class="btn btn-circle">❮</a>
+            <a href="/components/carousel#slide3" class="btn btn-circle">❯</a>
+        </div>
     </div>
-    <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
-        <img src="/images/Rectangle 17.png" alt="rect17">
-        <h2 class="m-3 text-center font-bold">Straatkunst</h2>
+    <div id="slide3" class="relative w-full pt-20 carousel-item">
+        <img src="https://picsum.photos/id/502/800/300" class="w-full">
+        <div class="absolute flex justify-between transform -translate-y-1/2 left-5 right-5 top-1/2">
+            <a href="/components/carousel#slide2" class="btn btn-circle">❮</a>
+            <a href="/components/carousel#slide4" class="btn btn-circle">❯</a>
+        </div>
+    </div>
+    <div id="slide4" class="relative w-full pt-20 carousel-item">
+        <img src="https://picsum.photos/id/503/800/300" class="w-full">
+        <div class="absolute flex justify-between transform -translate-y-1/2 left-5 right-5 top-1/2">
+            <a href="/components/carousel#slide3" class="btn btn-circle">❮</a>
+            <a href="/components/carousel#slide1" class="btn btn-circle">❯</a>
+        </div>
     </div>
 </div>
-<div class="flex flex-row items-center">
 
-    <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
-        <img src="/images/Rectangle 18.png" alt="rect18">
-        <h2 class="m-3 text-center font-bold">Schilderijen</h2>
-    </div>
-    <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
-        <img src="/images/Rectangle 19.png" alt="rect19">
-        <h2 class="m-3 text-center font-bold">Collecties</h2>
-    </div>
-    <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
-        <img src="/images/Rectangle 20.png" alt="rect20">
-        <h2 class="m-3 text-center font-bold">Restauratie</h2>
-    </div>
 
-</div>
+
+
+<div class="container">
+    <h3>Bladeren op categorie</h3>
+    <div class="items-center">
+        <div class=" justify-items-center flex flex-row items-center">
+
+
+            <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
+                <img src="/images/Rectangle 15.png" alt="rect15">
+                <h2 class="m-3 text-center font-bold">Digitale kunst</h2>
+            </div>
+            <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
+                <img src="/images/Rectangle 16.png" alt="rect16">
+                <h2 class="m-3 text-center font-bold">Sculptuur</h2>
+            </div>
+            <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
+                <img src="/images/Rectangle 17.png" alt="rect17">
+                <h2 class="m-3 text-center font-bold">Straatkunst</h2>
+            </div>
+        </div>
+        <div class=" justify-items-center flex flex-row items-center">
+
+            <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
+                <img src="/images/Rectangle 18.png" alt="rect18">
+                <h2 class="m-3 text-center font-bold">Schilderijen</h2>
+            </div>
+            <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
+                <img src="/images/Rectangle 19.png" alt="rect19">
+                <h2 class="m-3 text-center font-bold">Collecties</h2>
+            </div>
+            <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
+                <img src="/images/Rectangle 20.png" alt="rect20">
+                <h2 class="m-3 text-center font-bold">Restauratie</h2>
+            </div>
+
+        </div>
+    </div>
 </div>

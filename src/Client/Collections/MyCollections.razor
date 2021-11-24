@@ -1,0 +1,49 @@
+﻿@page "/collections"
+@inject ICollectionService CollectionService
+
+
+@code {
+    private IEnumerable<CollectionDTO.Index> collections;
+    protected override async Task OnInitializedAsync()
+    {
+    collections = await CollectionService.GetIndexAsync();
+    }
+}
+    @if (collections == null)
+    {
+        <p><em>Loading...</em></p>
+    }
+    else
+    {
+        <div class="flex flex-col items-center w-full text-left">
+            <div class="text-gray-800 text-xl pt-10 pb-5">
+                <h1>Mijn collecties</h1>
+            </div>
+            <div class="text-gray-800 text-md pb-3">
+                <h3>Creër, beheer en stel collecties van unieke kunstwerken samen om te delen en verkopen.</h3>
+            </div>
+            <div class="px-4 py-2">
+                <div class="shadow-lg rounded-lg px-4 py-2 hover:bg-green-400 hover:shadow-none hover:text-white">
+                    <button>Aanmaken</button>
+                </div>
+            </div>
+        </div>
+        <div class="flex flex-wrap">
+            @foreach (var collection in collections)
+            {
+
+                <div class="flex rounded-lg">
+                    <div class="m-2 flex-1 bg-white shadow-md border border-gray-100-200 rounded-lg max-w-sm mb-5 md:w-1/2">
+                        <div class="pt-7">
+                            <img src="/images/ex-collection.png" alt="@collection.Name" />
+                        </div>
+                        <h2 class="m-3 text-center font-bold">
+                            <a href="collection/@collection.Id">@collection.Name</a>
+                        </h2>
+                        <h3 class="m-3 text-base bg-center">@collection.Description</h3>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
