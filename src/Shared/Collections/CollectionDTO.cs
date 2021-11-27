@@ -30,8 +30,10 @@ namespace Hooop.Shared.Collections
         {
             public string Name { get; set; }
             public string Description { get; set; }
-            //public string FeatureImage { get; set; }
-            //public string BannerImage { get; set; }
+            public string ExternalLink { get; set; }
+            public string LogoImage { get; set; }
+            public string FeatureImage { get; set; }
+            public string BannerImage { get; set; }
 
             public class Validator : AbstractValidator<Create>
             {
