@@ -24,7 +24,13 @@
             </div>
             <div class="px-4 py-2">
                 <div class="shadow-lg rounded-lg px-4 py-2 hover:bg-green-400 hover:shadow-none hover:text-white">
-                    <button>Aanmaken</button>
+                    <AuthorizeView Roles="@Roles.Administrator">
+                        <div class="buttons">
+                            <a href="collection/create">
+                                <span>Toevoegen</span>
+                            </a>
+                        </div>
+                    </AuthorizeView>
                 </div>
             </div>
         </div>

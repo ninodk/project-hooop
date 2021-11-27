@@ -1,4 +1,5 @@
-﻿using Hooop.Shared.Artwork;
+﻿using FluentValidation;
+using Hooop.Shared.Artwork;
 using Hooop.Shared.User;
 using System;
 using System.Collections.Generic;
@@ -25,5 +26,22 @@ namespace Hooop.Shared.Collections
             public List<ArtworkDTO.Index> Artworks { get; set; } = new();
 
         }
+        public class Create
+        {
+            public string Name { get; set; }
+            public string Description { get; set; }
+            //public string FeatureImage { get; set; }
+            //public string BannerImage { get; set; }
+
+            public class Validator : AbstractValidator<Create>
+            {
+                public Validator()
+                {
+                    RuleFor(x => x.Name).NotEmpty().Length(1, 250);
+                    RuleFor(x => x.Description).NotEmpty().Length(1, 250);
+                }
+            }
+        }
+        
     }
 }

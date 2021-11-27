@@ -1,0 +1,23 @@
+﻿@page "/collection/create"
+@attribute [Authorize(Roles = "Administrator")]
+
+<h3 class="title">Collectie toevoegen</h3>
+
+@code {
+
+}
+<EditForm Model="@collection" OnValidSubmit="@CreateCollectionAsync">
+    <FluentValidationValidator />
+    <ValidationSummary />
+
+    <FormControl Label="Naam">
+        <InputText type="text" @bind-Value="collection.Name"></InputText>
+        <ValidationMessage For="() => collection.Name" />
+    </FormControl>
+
+    <FormControl Label="Description">
+        <InputText type="text" @bind-Value="collection.Description"></InputText>
+        <ValidationMessage For="() => collection.Description" />
+    </FormControl>
+    <button type="submit">Bevestig</button>
+</EditForm>

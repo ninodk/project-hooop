@@ -1,0 +1,20 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Hooop.Shared.Collections
+{
+    public static class CollectionResponse
+    {
+        public class GetIndex
+        {
+            public List<CollectionDTO.Index> Collections { get; set; }
+        }
+        public class Create
+        {
+            public int CollectionId { get; set; }
+        }
+    }
+}
