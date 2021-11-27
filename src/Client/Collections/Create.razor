@@ -11,10 +11,10 @@
     <ValidationSummary />
     <div class="min-w-full m-10 min-h-full">
         <div class="flex flex-col items-center">
-            <div class="w-4/6 py-2">
+            <div class="w-4/6 my-2">
                 <h1 class="text-4xl font-semibold text-left">Nieuwe collectie aanmaken</h1>
             </div>
-            <div class="w-4/6 py-2">
+            <div class="w-4/6 my-2">
                 <label class="text-lg font-medium">Logo</label>
                 <div class="pb-2">
                     <span class="text-gray-500 font-normal">PNG, JPG, JPEG, SVG of 3D Model. Max 100MB</span>
@@ -26,7 +26,7 @@
                     </i>
                 </label>
             </div>
-            <div class="w-4/6 py-2">
+            <div class="w-4/6 my-2">
                 <label class="text-lg font-medium">Uitgelichte foto</label>
                 <span class="block text-gray-500 font-normal">Deze afbeelding zal gebruikt worden om uw collectie op de homepagina uit te lichten. </span>
                 <div class="border-gray-400 border my-3 p-8 rounded-md">
@@ -38,7 +38,7 @@
                     </div>
                 </div>
             </div>
-            <div class="w-4/6 py-2">
+            <div class="w-4/6 my-2">
                 <label class="text-lg font-medium">Omslagfoto</label>
                 <span class="block text-gray-500 font-normal">Deze afbeelding verschijnt bovenaan de pagina van uw collectie. </span>
                 <div class="border-gray-400 border my-3 p-8 rounded-md">
@@ -50,26 +50,26 @@
                     </div>
                 </div>
             </div>
-            <div class="w-4/6 py-2">
+            <div class="w-4/6 my-2">
                 <label class="text-lg font-medium">Naam</label>
                 <div class="control">
                     <InputText @bind-Value="collection.Name" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="Voorbeeld: Mona Lisa" type="text" />
                 </div>
             </div>
-            <div class="w-4/6 py-2">
+            <div class="w-4/6 my-2">
                 <label class="text-lg font-medium">Beschrijving</label>
                 <div class="control">
                     <InputText @bind-Value="collection.Description" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="" type="textarea" />
                 </div>
             </div>
-            <div class="w-4/6 py-2">
+            <div class="w-4/6 my-2">
                 <label class="text-lg font-medium">Links</label>
                 <div class="control">
                     <InputText @bind-Value="collection.ExternalLink" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="https://example.com" type="text" />
                 </div>
             </div>
-            <div class="py-2">
-                <button class="bg-yellow-900 text-white rounded-full py-2 px-6 hover:bg-white hover:text-yellow-900 hover:border-2 border-solid border-yellow-900" type="submit">Bevestig</button>
+            <div class="w-4/6 my-2">
+                <button type="submit" class="py-2 px-5 bg-yellow-800 text-white border-2 border-yellow-800 rounded-md hover:text-yellow-800 hover:bg-transparent ">Bevestig</button>
             </div>
         </div>
     </div>
