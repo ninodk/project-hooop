@@ -8,7 +8,11 @@ namespace Hooop.Shared.Collections
 {
     public interface ICollectionService
     {
-        Task<IEnumerable<CollectionDTO.Index>> GetIndexAsync();
-        Task<CollectionDTO.Detail> GetDetailAsync(int collectionID);
+        //Task<IEnumerable<CollectionDTO.Index>> GetIndexAsync();
+        //Task<CollectionDTO.Detail> GetDetailAsync(int collectionID);
+        Task<CollectionResponse.GetIndex> GetIndexAsync(CollectionRequest.GetIndex request);
+        Task<CollectionResponse.GetDetail> GetDetailAsync(CollectionRequest.GetDetail request);
+        Task<CollectionResponse.Create> CreateAsync(CollectionRequest.Create request);
+
     }
 }

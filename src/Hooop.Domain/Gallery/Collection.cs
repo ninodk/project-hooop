@@ -19,13 +19,14 @@ namespace Hooop.Domain.Gallery
         public string ExternalLink { get; set; }
         public User User { get; set; }
 
-        public Collection(string name, string description, string featureImage, string bannerImage, string externalLink )
+        public Collection(string name, string description, string featureImage, string bannerImage, string externalLink, User user )
         {
             Name = Guard.Against.Null(name, nameof(name));
             Description = Guard.Against.Null(description, nameof(description));
             FeatureImage = featureImage;
             BannerImage = bannerImage;
             ExternalLink = externalLink;
+            User = user;
         }
     }
 }

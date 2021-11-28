@@ -12,6 +12,10 @@ namespace Hooop.Shared.Collections
         {
             public List<CollectionDTO.Index> Collections { get; set; }
         }
+        public class GetDetail
+        {
+            public CollectionDTO.Detail Collection { get; set; }
+        }
         public class Create
         {
             public int CollectionId { get; set; }

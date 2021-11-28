@@ -1,6 +1,8 @@
 ﻿using Bogus;
+using Hooop.Domain.Gallery;
+using Hooop.Domain.Users;
 using Hooop.Shared.Artwork;
-using Hooop.Shared.User;
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,11 +13,10 @@ namespace Hooop.Shared.Collections
 {
     public class FakeCollectionService : ICollectionService
     {
-        private static readonly List<CollectionDTO.Detail> _collections = new();
-
-        [Obsolete]
+        private static readonly List<Collection> collections = new();
         static FakeCollectionService()
         {
+            /*
             var artID = 0;
             var artworkFaker = new Faker<ArtworkDTO.Index>("nl")
                 .UseSeed(2021)
@@ -39,13 +40,65 @@ namespace Hooop.Shared.Collections
                 .RuleFor(c => c.ExternalLink, f => f.Internet.Url())
                 .RuleFor(c => c.User, f => userFaker.Generate());
 
-            _collections = collectionFaker.Generate(8);
+            collections = collectionFaker.Generate(8);
+            */
+            var collectionFaker = new CollectionFaker();
+            collections = collectionFaker.Generate(3);
+
+        }
+        public async Task<CollectionResponse.GetIndex> GetIndexAsync(CollectionRequest.GetIndex request)
+        {
+            await Task.Delay(100);
+            CollectionResponse.GetIndex response = new();
+            response.Collections = collections.Select(x => new CollectionDTO.Index
+            {
+                Id = x.Id,
+                Name = x.Name,
+                Description = x.Description,
+                FeatureImage = x.FeatureImage,
+                BannerImage = x.BannerImage,
+            }).ToList();
+            return response;
+        }
+        public async Task<CollectionResponse.GetDetail> GetDetailAsync(CollectionRequest.GetDetail request)
+        {
+            await Task.Delay(100);
+            CollectionResponse.GetDetail response = new();
+            response.Collection = collections.Select(x => new CollectionDTO.Detail
+            {
+                Id = x.Id,
+                Name = x.Name,
+                Description = x.Description,
+                FeatureImage = x.FeatureImage,
+                BannerImage = x.BannerImage,
+                UserName = x.User.Name.ToString(),
+                ExternalLink = x.ExternalLink,
+                //Artworks
+            }).SingleOrDefault(x => x.Id == request.CollectionId);
+            return response;
         }
 
+        public async Task<CollectionResponse.Create> CreateAsync(CollectionRequest.Create request)
+        {
+            await Task.Delay(100);
+            CollectionResponse.Create response = new();
+
+            var model = request.Collection;
+            var collection = new Collection(model.Name, model.Description, model.FeatureImage, model.BannerImage, model.ExternalLink, null)
+            {
+                Id = collections.Max(x => x.Id) + 1
+            };
+            collections.Add(collection);
+            response.CollectionId = collection.Id; 
+            return response;
+        }
+        /*
         public Task<CollectionDTO.Detail> GetDetailAsync(int collectionID)
         {
             return Task.FromResult(_collections.Single(x => x.Id == collectionID));
         }
+
+        
 
         public Task<IEnumerable<CollectionDTO.Index>> GetIndexAsync()
         {
@@ -58,5 +111,8 @@ namespace Hooop.Shared.Collections
                 BannerImage = x.BannerImage,
             }));
         }
+        */
+
+        
     }
 }

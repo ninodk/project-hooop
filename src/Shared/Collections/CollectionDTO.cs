@@ -21,7 +21,7 @@ namespace Hooop.Shared.Collections
         }
         public class Detail : Index
         {
-            public UserDTO.Index User { get; set; }
+            public string UserName { get; set; }
             public string ExternalLink { get; set; }
             public List<ArtworkDTO.Index> Artworks { get; set; } = new();
 
@@ -34,6 +34,7 @@ namespace Hooop.Shared.Collections
             public string LogoImage { get; set; }
             public string FeatureImage { get; set; }
             public string BannerImage { get; set; }
+            public UserDTO.Index User { get; set; }
 
             public class Validator : AbstractValidator<Create>
             {
