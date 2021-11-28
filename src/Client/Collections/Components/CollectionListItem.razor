@@ -1,0 +1,11 @@
+﻿<div class="flex rounded-lg">
+    <div class="m-2 flex-1 bg-white shadow-md border border-gray-100-200 rounded-lg max-w-sm mb-5 md:w-1/2" @onclick="NavigateToDetail">
+        <div class="pt-7">
+            <img src="@Collection.FeatureImage" alt="@Collection.Name" />
+        </div>
+        <h2 class="m-3 text-center font-bold">
+            <a href="collections/@Collection.Id" class="md:no-underline">@Collection.Name</a>
+        </h2>
+        <h3 class="m-3 text-base bg-center">@Collection.Description</h3>
+    </div>
+</div>

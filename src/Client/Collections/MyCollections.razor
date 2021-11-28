@@ -1,13 +1,7 @@
 ﻿@page "/collections"
-@inject ICollectionService CollectionService
-
 
 @code {
-    private IEnumerable<CollectionDTO.Index> collections;
-    protected override async Task OnInitializedAsync()
-    {
-    collections = await CollectionService.GetIndexAsync();
-    }
+    
 }
     @if (collections == null)
     {
@@ -37,18 +31,7 @@
         <div class="flex flex-wrap">
             @foreach (var collection in collections)
             {
-
-                <div class="flex rounded-lg">
-                    <div class="m-2 flex-1 bg-white shadow-md border border-gray-100-200 rounded-lg max-w-sm mb-5 md:w-1/2">
-                        <div class="pt-7">
-                            <img src="/images/ex-collection.png" alt="@collection.Name" />
-                        </div>
-                        <h2 class="m-3 text-center font-bold">
-                            <a href="collection/@collection.Id" class="md:no-underline">@collection.Name</a>
-                        </h2>
-                        <h3 class="m-3 text-base bg-center">@collection.Description</h3>
-                    </div>
-                </div>
+                <CollectionListItem Collection="collection"/>
             }
         </div>
     }

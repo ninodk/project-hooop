@@ -1,17 +1,5 @@
-﻿@page "/collection/{id:int}"
-
-@inject ICollectionService CollectionService
-
-
-@code {
-    [Parameter] public int Id { get; set; }
-    private CollectionDTO.Detail collection;
-    protected override async Task OnInitializedAsync()
-    {
-        collection = await CollectionService.GetDetailAsync(Id);
-    }
-
-}
+﻿@page "/collections/{Id:int}"
+@code {}
 <div class="flex flex-row-reverse py-4">
     <div class="rounded-lg px-4 py-2 mx-3 hover:bg-yellow-900 hover:shadow-none hover:text-white">
         <button>Item toevoegen</button>
@@ -24,7 +12,7 @@
             <img class="transform translate-y-full rounded-full shadow-lg antialiased w-20" src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" />
         </div>
     </div>
-    <div class="p-6 text-3xl text-black leading-tight pt-10">@collection.User.Name</div>
+    <div class="p-6 text-3xl text-black leading-tight pt-10">Bug detected here :):</div>
     <div class="flex flex-row rounded-lg border-solid border-2 py-6 px-3">
         <div class="px-3 border-r-2">
             <h3>Items</h3>
