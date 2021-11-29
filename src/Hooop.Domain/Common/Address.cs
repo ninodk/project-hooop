@@ -15,6 +15,10 @@ namespace Hooop.Domain.Common
         public string Province { get; }
         public string Country { get; }
 
+        public Address()
+        {
+
+        }
         public Address(string city, string street, string postalcode, string province, string country)
         {
             City = Guard.Against.NullOrEmpty(city, nameof(city));

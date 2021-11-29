@@ -13,6 +13,10 @@ namespace Hooop.Domain.Users
         public string Firstname { get; set; }
         public string Lastname { get; set; }
 
+        public Username()
+        {
+
+        }
         public Username(string firstname, string lastname)
         {
             Firstname = Guard.Against.NullOrEmpty(firstname, nameof(firstname));

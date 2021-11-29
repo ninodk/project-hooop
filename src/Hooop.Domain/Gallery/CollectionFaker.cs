@@ -19,7 +19,7 @@ namespace Hooop.Domain.Gallery
                 c.Internet.Url(),
                 new UserFaker()
                 ));
-            RuleFor(c => c.Id, c => c.Random.Int());
+            RuleFor(c => c.Id, c => c.Random.Int(1));
             UseSeed(1337);
         }
     }

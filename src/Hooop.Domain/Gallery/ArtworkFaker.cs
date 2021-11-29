@@ -20,7 +20,7 @@ namespace Hooop.Domain.Gallery
                 Marketstatus.Listed,
                 new UserFaker()
                 ));
-            RuleFor(a => a.Id, a => a.Random.Int());
+            RuleFor(a => a.Id, a => a.Random.Int(1));
             UseSeed(1337);
         }
     }

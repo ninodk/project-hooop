@@ -71,9 +71,8 @@ namespace Hooop.Shared.Collections
                 Description = x.Description,
                 FeatureImage = x.FeatureImage,
                 BannerImage = x.BannerImage,
-                UserName = x.User.Name.ToString(),
                 ExternalLink = x.ExternalLink,
-                //Artworks
+                UserName = x.User.GetUsername(),
             }).SingleOrDefault(x => x.Id == request.CollectionId);
             return response;
         }

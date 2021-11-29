@@ -16,8 +16,8 @@ namespace Hooop.Domain.Gallery
                 c.Lorem.Paragraph(5),
                 c.Image.PicsumUrl()
                 ));
-            RuleFor(c => c.Id, c => c.Random.Int());
-            UseSeed(1337);
+            RuleFor(c => c.Id, c => c.Random.Int(1));
+            //UseSeed(1337);
         }
     }
 }

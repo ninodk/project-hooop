@@ -19,7 +19,7 @@ namespace Hooop.Domain.Auctions
                 DateTime.UtcNow,
                 DateTime.UtcNow.AddDays(14)
                 ));
-            RuleFor(a => a.Id, a => a.Random.Int());
+            RuleFor(a => a.Id, a => a.Random.Int(1));
             UseSeed(1337);
         }
     }

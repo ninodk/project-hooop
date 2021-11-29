@@ -1,4 +1,5 @@
 ﻿using FluentValidation;
+using Hooop.Domain.Users;
 using Hooop.Shared.Artwork;
 using Hooop.Shared.User;
 using System;
@@ -23,7 +24,7 @@ namespace Hooop.Shared.Collections
         {
             public string UserName { get; set; }
             public string ExternalLink { get; set; }
-            public List<ArtworkDTO.Index> Artworks { get; set; } = new();
+            //public List<ArtworkDTO.Index> Artworks { get; set; } 
 
         }
         public class Create

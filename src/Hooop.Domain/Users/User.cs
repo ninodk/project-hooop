@@ -47,6 +47,10 @@ namespace Hooop.Domain.Users
             _events.Add(bid);
             return bid;
         }
+        public string GetUsername()
+        {
+            return this.Name.Firstname + ' ' + this.Name.Lastname;
+        }
 
     }
 }

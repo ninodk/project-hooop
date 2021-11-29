@@ -15,14 +15,14 @@ namespace Hooop.Domain.Gallery
         {
             CustomInstantiator(u => new User(
                 new Username(u.Person.FirstName, u.Person.LastName),
-                new Address(u.Person.Address.City, u.Person.Address.Street, u.Person.Address.ZipCode, u.Person.Address.State, u.Person.Address.State),
+                new AddressFaker(),
                 u.Person.Email,
                 u.Person.Phone,
                 u.Person.DateOfBirth,
                 UserStatus.Active
                 ));
-            RuleFor(u => u.Id, u => u.Random.Int());
-            UseSeed(1337);
+            RuleFor(u => u.Id, u => u.Random.Int(1));
+            //UseSeed(1337);
         }
     }
 }
