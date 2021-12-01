@@ -87,7 +87,6 @@
 
         <div x-show="show" class="p-2 border border-gray-100">
             <select @bind="Filter.Collection" class="border-b-2 rounded p-2 text-grey-darker block w-full">
-                <option value="">Selecteer</option>
                 @foreach (var collection in collections)
                 {
                     <option value="@collection.Id">@collection.Name</option>

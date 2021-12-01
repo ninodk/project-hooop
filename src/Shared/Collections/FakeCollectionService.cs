@@ -21,7 +21,7 @@ namespace Hooop.Shared.Collections
                 .UseSeed(2021)
                 .RuleFor(x => x.Id, _ => ++artID)
                 .RuleFor(x => x.Name, f => f.Commerce.ProductName() + artID)
-                .RuleFor(x => x.Description, f => f.Commerce.ProductDescription());
+                .RuleFor(x => x.Price, f => f.Random.Double());
             var userID = 0;
             var userFaker = new Faker<UserDTO.Index>("nl")
                 .UseSeed(2021)

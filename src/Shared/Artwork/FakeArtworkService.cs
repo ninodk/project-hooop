@@ -46,20 +46,33 @@ namespace Hooop.Shared.Artwork
             if (!string.IsNullOrWhiteSpace(request.SearchName))
                 query = query.Where(x => x.Name.Contains(request.SearchName, StringComparison.OrdinalIgnoreCase));
 
-            //if (!string.IsNullOrWhiteSpace(request.Status))
-            //    query = query.Where(x => x..Contains(request.SearchName, StringComparison.OrdinalIgnoreCase));
+            switch (request.Status)
+            {
+                case "Active": 
+                    query = query.Where(x => x.Auction.AuctionStatus.Equals(AuctionStatus.Active));
+                    break;                
+                case "NotActive":
+                    query = query.Where(x => x.Auction.AuctionStatus.Equals(AuctionStatus.NotActive));
+                    break;                
+                case "FixedPrice":
+                    query = query.Where(x => x.Auction.AuctionType.Equals(AuctionType.FixedPrice));
+                    break;                
+                case "TimedAuction":
+                    query = query.Where(x => x.Auction.AuctionType.Equals(AuctionType.TimedAuction));
+                    break;
+            }
 
             if (!string.IsNullOrWhiteSpace(request.Category))
                 query = query.Where(x => x.Category.Name.Equals(request.Category, StringComparison.OrdinalIgnoreCase));
 
             //if (!string.IsNullOrWhiteSpace(request.Collection))
-            //    query = query.Where(x => x.Collection.Name.Equals(request.SearchName, StringComparison.OrdinalIgnoreCase));
+            //    query = query.Where(x => x.Collection.Name.Equals(request.Collection, StringComparison.OrdinalIgnoreCase));
 
             if (request.MinimumPrice is not null)
                 query = query.Where(x => x.Auction.Price >= request.MinimumPrice);
 
             if (request.MaximumPrice is not null)
-                query = query.Where(x => x.Auction.Price <= request.MinimumPrice);
+                query = query.Where(x => x.Auction.Price <= request.MaximumPrice);
 
             response.TotalAmount = query.Count();
 
@@ -71,7 +84,7 @@ namespace Hooop.Shared.Artwork
             {
                 Id = x.Id,
                 Name = x.Name,
-                Description = x.Description
+                Price = (double)x.Auction.Price.Value
             }).ToList();
 
             return response;
@@ -86,7 +99,7 @@ namespace Hooop.Shared.Artwork
                 Description = x.Description,
                 Id = x.Id,
                 Name = x.Name,
-                Prijs = (double)x.Auction.Price.Value,
+                Price = (double)x.Auction.Price.Value,
                 BeginDatum = x.Auction.StartDate,
                 EindDatum = x.Auction.EndDate,
             }).SingleOrDefault(x => x.Id == request.Id);

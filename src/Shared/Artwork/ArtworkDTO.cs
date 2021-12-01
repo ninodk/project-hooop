@@ -21,14 +21,14 @@ namespace Hooop.Shared.Artwork
         {
             public int Id { get; set; }
             public string Name { get; set; }
-            public string Description { get; set; }
+            public double Price { get; set; }
         }
 
         public class Detail : Index
         {
            // public CategoryDTO.Index Category { get; set; }
             public AuctionDTO.Detail Auction { get; set; }
-            public double Prijs { get; set; }
+            public string Description { get; set; }
             public DateTime BeginDatum { get; set; }
             public DateTime EindDatum { get; set; }
            
