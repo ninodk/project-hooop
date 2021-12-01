@@ -16,10 +16,10 @@ namespace Hooop.Domain.Gallery
             CustomInstantiator(c => new Collection(
                 c.Commerce.ProductName(),
                 c.Lorem.Paragraph(3),
-                c.Internet.Avatar(),
                 c.Image.PicsumUrl(),
                 c.Image.PicsumUrl(),
                 c.Image.PicsumUrl(),
+                c.Internet.Url(),
                 new UserFaker()
                 ));
             RuleFor(c => c.Id, c => c.Random.Int(1));
