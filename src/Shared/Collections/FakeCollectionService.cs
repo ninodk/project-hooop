@@ -1,4 +1,5 @@
 ﻿using Bogus;
+using Hooop.Domain.Common;
 using Hooop.Domain.Gallery;
 using Hooop.Domain.Users;
 using Hooop.Shared.Artwork;
@@ -58,7 +59,7 @@ namespace Hooop.Shared.Collections
                 LogoImage = x.LogoImage,
                 FeatureImage = x.FeatureImage,
                 BannerImage = x.BannerImage,
-                Username = x.User.GetUsername()
+                Username = x.User.GetUsername(),
             }).ToList();
             return response;
         }
@@ -86,7 +87,15 @@ namespace Hooop.Shared.Collections
             CollectionResponse.Create response = new();
             
             var model = request.Collection;
-            var collection = new Collection(model.Name, model.Description, model.LogoImage, model.FeatureImage, model.BannerImage, model.ExternalLink, null )
+            var user = new Domain.Users.Administrator(
+                new Username("Nino", "De Kerpel"),
+                new Address("Affligem", "Kerkweg 23", "1790", "Vlaams-Brabant", "Belgium"),
+                "nino.dekerpel@hooopgallery.com",
+                "+32492983964",
+                new DateTime(2000, 5, 3),
+                UserStatus.Active
+                );
+            var collection = new Collection(model.Name, model.Description, model.LogoImage, model.FeatureImage, model.BannerImage, model.ExternalLink, user )
             {
                 Id = collections.Max(x => x.Id) + 1
             };
