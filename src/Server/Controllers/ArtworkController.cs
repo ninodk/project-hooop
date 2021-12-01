@@ -19,9 +19,9 @@ namespace Hooop.Server.Controllers
         }
 
         [HttpGet]
-        public Task<IEnumerable<ArtworkDTO.Index>> GetIndexAsync()
+        public Task<ArtworkResponse.GetIndex> GetIndexAsync(ArtworkRequest.GetIndex request)
         {
-            return artworkService.GetIndexAsync();
+            return artworkService.GetIndexAsync(request);
         }
     }
 }

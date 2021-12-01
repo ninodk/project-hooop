@@ -14,7 +14,7 @@ namespace Hooop.Services
             throw new NotImplementedException();
         }
 
-        public Task<IEnumerable<ArtworkDTO.Index>> GetIndexAsync()
+        public Task<ArtworkResponse.GetIndex> GetIndexAsync(ArtworkRequest.GetIndex request)
         {
             throw new NotImplementedException();
         }
