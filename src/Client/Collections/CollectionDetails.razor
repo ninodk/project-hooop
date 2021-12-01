@@ -2,7 +2,11 @@
 @code {}
 <div class="flex flex-row-reverse py-2">
     <div class="rounded-lg px-3 py-2 ml-1 bg-yellow-900 text-white hover:bg-yellow-800">
-        <button>Item toevoegen</button>
+        <AuthorizeView Roles="@Roles.Administrator">
+                    <a href="kunstwerkOnlinePublicatie" class="no-underline">
+                        <span>Item toevoegen</span>
+                    </a>
+                </AuthorizeView>
     </div>
     <div class="w-10 h-10 rounded-lg border-2 border-gray-400 hover:border-yellow-900 px-2 py-2 ml-1">
         <button><img src="/images/edit.png" /></button>
@@ -13,17 +17,18 @@
     @if (collection?.BannerImage is null)
     {
         <div class="shadow-lg bg-yellow-900 w-full h-60 mb-3">
+            <img class="object-cover w-full h-60" src="/images/bannerImage.jpg" />
             <div class="h-auto grid place-items-center">
-                <img class="transform -translate-y-1/2 rounded-full shadow-lg antialiased w-28 h-28" src="@collection?.LogoImage" />
+                <img class="object-cover transform -translate-y-1/2 rounded-full shadow-lg antialiased w-28 h-28" src="/images/logoImage.jpg" />
             </div>
         </div>
     }
     else
     {
         <div class="shadow-lg w-full h-60 mb-3">
-            <img class="object-fill w-full h-60" src="@collection?.BannerImage" />
+            <img class="object-cover w-full h-60" src="@collection?.BannerImage" />
             <div class="h-auto grid place-items-center">
-                <img class="transform -translate-y-1/2 rounded-full shadow-lg antialiased w-28 h-28" src="@collection?.LogoImage" />
+                <img class="object-cover transform -translate-y-1/2 rounded-full shadow-lg antialiased w-28 h-28" src="@collection?.LogoImage" />
             </div>
         </div>
     }

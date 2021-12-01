@@ -87,7 +87,7 @@ namespace Hooop.Shared.Collections
             CollectionResponse.Create response = new();
             
             var model = request.Collection;
-            var user = new Domain.Users.Administrator(
+            var user = new Administrator(
                 new Username("Nino", "De Kerpel"),
                 new Address("Affligem", "Kerkweg 23", "1790", "Vlaams-Brabant", "Belgium"),
                 "nino.dekerpel@hooopgallery.com",
