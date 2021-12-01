@@ -12,10 +12,13 @@ namespace Hooop.Client.Filter
     {
         [Parameter] public KunstwerkFilter Filter { get; set; }
 
-        private IEnumerable<CollectionDTO.Index> collections;
+        private List<CollectionDTO.Index> collections;
         protected override async Task OnInitializedAsync()
         {
-            collections = await CollectionService.GetIndexAsync();
+            CollectionRequest.GetIndex request = new();
+            var response = await CollectionService.GetIndexAsync(request);
+            collections = response.Collections;
         }
     }
+
 }
