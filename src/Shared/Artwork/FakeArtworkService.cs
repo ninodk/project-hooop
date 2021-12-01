@@ -102,6 +102,7 @@ namespace Hooop.Shared.Artwork
                 Price = (double)x.Auction.Price.Value,
                 BeginDatum = x.Auction.StartDate,
                 EindDatum = x.Auction.EndDate,
+                AuctionType = x.Auction.AuctionType.ToString(),
             }).SingleOrDefault(x => x.Id == request.Id);
 
             return response;
@@ -116,7 +117,7 @@ namespace Hooop.Shared.Artwork
             var id = _artworks.Count() + 1;
             Category category = new Category();
             Money prijs = new Money((decimal)model.prijs);
-            AuctionType type = (AuctionType)model.auctionType;
+            var type = (AuctionType)model.auctionType;
             AuctionStatus status = AuctionStatus.Active;
             Domain.Auctions.Auction auction = new Domain.Auctions.Auction(prijs, type, status, model.Startdatum, model.Einddatum);
             var artwork = new Domain.Gallery.Artwork(id, model.Name, model.Description, category, auction, Marketstatus.Listed);

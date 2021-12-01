@@ -70,19 +70,12 @@ else
                         <p>Huidige prijs</p>
                         <h3 class="text-2xl"> @artwork.Price.ToString("C")</h3>
                         <div class="flex">
-                            <button class="inline-flex bg-yellow-900 text-white py-1 px-2 m-2">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
-                                </svg>
-                                KOOP NU
-                            </button>
                             <button class="inline-flex text-yellow-900 border border-yellow-900 py-1 px-2 m-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
                                 </svg>
                                 Nieuw Bod
                             </button>
-                            <p>Minimum Bod: € @artwork.Price.ToString("C")</p>
                         </div>
                     </div>
                 }
@@ -275,7 +268,6 @@ else
         ArtworkRequest.GetDetail request = new() { Id = id };
         var response = await ArtService.GetDetailAsync(request);
         artwork = response.Artwork;
-        Console.WriteLine("AuctionType: " + artwork.AuctionType.ToString());
     }
 
 }
