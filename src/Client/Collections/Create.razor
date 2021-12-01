@@ -1,4 +1,4 @@
-﻿@page "/collection/create"
+﻿@page "/collections/create"
 @attribute [Authorize(Roles = "Administrator")]
 
 
@@ -53,19 +53,19 @@
             <div class="w-4/6 my-2">
                 <label class="text-lg font-medium">Naam</label>
                 <div class="control">
-                    <InputText @bind-Value="collection.Name" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="Voorbeeld: Mona Lisa" type="text" />
+                    <InputText @bind-Value="collection.Name" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="Voorbeeld: Mona Lisa" />
                 </div>
             </div>
             <div class="w-4/6 my-2">
                 <label class="text-lg font-medium">Beschrijving</label>
                 <div class="control">
-                    <InputText @bind-Value="collection.Description" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="" type="textarea" />
+                    <InputTextArea @bind-Value="collection.Description" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="" />
                 </div>
             </div>
             <div class="w-4/6 my-2">
                 <label class="text-lg font-medium">Links</label>
                 <div class="control">
-                    <InputText @bind-Value="collection.ExternalLink" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="https://example.com" type="text" />
+                    <InputText @bind-Value="collection.ExternalLink" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="https://example.com" />
                 </div>
             </div>
             <div class="w-4/6 my-2">

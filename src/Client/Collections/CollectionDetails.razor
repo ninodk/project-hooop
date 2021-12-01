@@ -1,67 +1,91 @@
 ﻿@page "/collections/{Id:int}"
 @code {}
-<div class="flex flex-row-reverse py-4">
-    <div class="rounded-lg px-4 py-2 mx-3 hover:bg-yellow-900 hover:shadow-none hover:text-white">
+<div class="flex flex-row-reverse py-2">
+    <div class="rounded-lg px-3 py-2 ml-1 bg-yellow-900 text-white hover:bg-yellow-800">
         <button>Item toevoegen</button>
+    </div>
+    <div class="w-10 h-10 rounded-lg border-2 border-gray-400 hover:border-yellow-900 px-2 py-2 ml-1">
+        <button><img src="/images/edit.png" /></button>
     </div>
 </div>
 
 <div class="flex flex-col items-center">
-    <div class="shadow-lg bg-yellow-900 min-w-full h-44 p-3">
-        <div class="h-auto grid place-items-center py-10">
-            <img class="transform translate-y-full rounded-full shadow-lg antialiased w-20" src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" />
+    @if (collection?.BannerImage is null)
+    {
+        <div class="shadow-lg bg-yellow-900 w-full h-60 mb-3">
+            <div class="h-auto grid place-items-center">
+                <img class="transform -translate-y-1/2 rounded-full shadow-lg antialiased w-28 h-28" src="@collection?.LogoImage" />
+            </div>
         </div>
-    </div>
-    <div class="p-6 text-3xl text-black leading-tight pt-10">Username</div>
+    }
+    else
+    {
+        <div class="shadow-lg w-full h-60 mb-3">
+            <img class="object-fill w-full h-60" src="@collection?.BannerImage" />
+            <div class="h-auto grid place-items-center">
+                <img class="transform -translate-y-1/2 rounded-full shadow-lg antialiased w-28 h-28" src="@collection?.LogoImage" />
+            </div>
+        </div>
+    }
+
+    <div class="pt-5 pb-3 text-3xl text-black font-semibold">@collection?.Name</div>
     <div class="flex flex-row rounded-lg border-solid border-2 py-6 px-3">
         <div class="px-3 border-r-2">
-            <h3>Items</h3>
+            <h3>0 Items</h3>
         </div>
         <div class="px-3 border-r-2">
-            <h3>Eigenaars</h3>
+            <h3>0 Eigenaars</h3>
         </div>
-        <div class="pl-3">
-            <h3>Laagste prijs</h3>
+        <div class="px-3">
+            <h3>0.00 Laagste prijs</h3>
         </div>
-        <div class="px-3"></div>
     </div>
+    <div class="w-1/2 font-light text-lg py-3">
+        <p>@collection?.Description</p>
+    </div>
+    <a href="@collection?.ExternalLink">@collection?.ExternalLink</a>
 </div>
+
 <div class="grid place-items-center w-full p-5">
     <ul class="flex">
         <li class="mr-6">
             <NavLink class="nav-link font-bold" href=""> <span class="text-bold" aria-hidden="true"></span> Kunstwerken </NavLink>
         </li>
-        <li class="mr-6">
+        @*
+            <li class="mr-6">
             <NavLink class="nav-link" href=""> <span class="" aria-hidden="true"></span> Activiteit </NavLink>
-        </li>
+            </li>
+        *@
     </ul>
 </div>
 
 @if (true)
 {
-    <p class="text-lg font-semibold">No artworks yet. Create or add some!</p>
+    <div class="flex flex-col items-center">
+        <p class="text-lg font-semibold">Geen kunstwerken gevonden. Creëer of voeg reeds bestaande toe!</p>
+    </div>
 }
 else
 {
     @*
-    @foreach(var artwork in collection.Artworks)
-    {
+        @foreach(var artwork in collection.Artworks)
+        {
         <div class="flex flex-wrap">
         <div class="flex rounded-lg">
-            <div class="m-2 flex-1 bg-white shadow-md border border-gray-100-200 rounded-lg max-w-sm mb-5 md:w-1/2">
-                <div class="pt-7 bg-repeat">
-                    <img src="/images/ex-collection.png" alt="@artwork.Name" />
-                </div>
-                <h2 class="m-3 text-center font-bold">
-                    <a href="collection/@artwork.Id">@artwork.Name</a>
-                </h2>
-                <h3 class="m-3 text-base bg-center">@artwork.Description</h3>
-            </div>
+        <div class="m-2 flex-1 bg-white shadow-md border border-gray-100-200 rounded-lg max-w-sm mb-5 md:w-1/2">
+        <div class="pt-7 bg-repeat">
+        <img src="/images/ex-collection.png" alt="@artwork.Name" />
         </div>
-    </div>
+        <h2 class="m-3 text-center font-bold">
+        <a href="collection/@artwork.Id">@artwork.Name</a>
+        </h2>
+        <h3 class="m-3 text-base bg-center">@artwork.Description</h3>
+        </div>
+        </div>
+        </div>
 
-    }
+        }
     *@
-    
+
 
 }

@@ -12,12 +12,12 @@ namespace Hooop.Client.Collections
         
         private async Task CreateCollectionAsync()
         {
-            
             CollectionRequest.Create request = new()
             {
                 Collection = collection
             };
-            //var response = await 
+            var response = await CollectionService.CreateAsync(request);
+            NavigationManager.NavigateTo($"collections");
             
         }
     }

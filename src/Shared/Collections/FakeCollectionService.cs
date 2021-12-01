@@ -55,8 +55,10 @@ namespace Hooop.Shared.Collections
                 Id = x.Id,
                 Name = x.Name,
                 Description = x.Description,
+                LogoImage = x.LogoImage,
                 FeatureImage = x.FeatureImage,
                 BannerImage = x.BannerImage,
+                Username = x.User.GetUsername()
             }).ToList();
             return response;
         }
@@ -69,10 +71,11 @@ namespace Hooop.Shared.Collections
                 Id = x.Id,
                 Name = x.Name,
                 Description = x.Description,
+                LogoImage = x.LogoImage,
                 FeatureImage = x.FeatureImage,
                 BannerImage = x.BannerImage,
                 ExternalLink = x.ExternalLink,
-                UserName = x.User.GetUsername(),
+                Username = x.User.GetUsername(),
             }).SingleOrDefault(x => x.Id == request.CollectionId);
             return response;
         }
@@ -81,9 +84,9 @@ namespace Hooop.Shared.Collections
         {
             await Task.Delay(100);
             CollectionResponse.Create response = new();
-
+            
             var model = request.Collection;
-            var collection = new Collection(model.Name, model.Description, model.FeatureImage, model.BannerImage, model.ExternalLink, null)
+            var collection = new Collection(model.Name, model.Description, model.LogoImage, model.FeatureImage, model.BannerImage, model.ExternalLink, null )
             {
                 Id = collections.Max(x => x.Id) + 1
             };

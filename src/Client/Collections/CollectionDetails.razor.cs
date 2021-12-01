@@ -1,5 +1,6 @@
 ﻿using Hooop.Shared.Collections;
 using Microsoft.AspNetCore.Components;
+using System;
 using System.Threading.Tasks;
 
 namespace Hooop.Client.Collections
@@ -14,6 +15,7 @@ namespace Hooop.Client.Collections
             CollectionRequest.GetDetail request = new() { CollectionId = Id };
             var response = await CollectionService.GetDetailAsync(request);
             collection = response.Collection;
+            Console.WriteLine(collection.Name);
         }
     }
 }

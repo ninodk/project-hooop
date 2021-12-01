@@ -1,38 +1,36 @@
 ﻿@page "/collections"
 
 @code {
-    
+
 }
     @if (collections == null)
-    {
-        <p><em>Loading...</em></p>
-    }
-    else
-    {
-        <div class="flex flex-col items-center w-full text-left">
-            <div class="text-gray-800 text-xl pt-10 pb-5">
-                <h1>Mijn collecties</h1>
-            </div>
-            <div class="text-gray-800 text-md pb-3">
-                <h3>Creër, beheer en stel collecties van unieke kunstwerken samen om te delen en verkopen.</h3>
-            </div>
-            <div class="px-4 py-2">
-                <div class="shadow-lg rounded-lg px-4 py-2 hover:bg-green-400 hover:shadow-none hover:text-white">
-                    <AuthorizeView Roles="@Roles.Administrator">
-                        <div class="buttons">
-                            <a href="collection/create">
-                                <span>Toevoegen</span>
-                            </a>
-                        </div>
-                    </AuthorizeView>
-                </div>
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <div class="flex flex-col items-center w-full text-left">
+        <div class="text-gray-800 text-xl pt-10 pb-5">
+            <h1 class="text-4xl font-semibold text-left">Mijn collecties</h1>
+        </div>
+        <div class="text-gray-800 text-md pb-3">
+            <h3>Creër, beheer en stel collecties van unieke kunstwerken samen om te delen en verkopen.</h3>
+        </div>
+        <div class="px-4 py-2">
+            <div class="shadow-lg rounded-lg px-4 py-2 bg-yellow-900 text-white">
+                <AuthorizeView Roles="@Roles.Administrator">
+                    <a href="collections/create" class="no-underline">
+                        <span>Toevoegen</span>
+                    </a>
+                </AuthorizeView>
             </div>
         </div>
-        <div class="flex flex-wrap">
-            @foreach (var collection in collections)
-            {
-                <CollectionListItem Collection="collection"/>
-            }
-        </div>
-    }
+    </div>
+    <div class="flex flex-row justify-center">
+        @foreach (var collection in collections)
+        {
+            <CollectionListItem collection="collection" />
+        }
+    </div>
+}
 
