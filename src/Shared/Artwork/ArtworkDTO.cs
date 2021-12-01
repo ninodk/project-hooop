@@ -31,7 +31,7 @@ namespace Hooop.Shared.Artwork
             public string Description { get; set; }
             public DateTime BeginDatum { get; set; }
             public DateTime EindDatum { get; set; }
-           
+            public string AuctionType { get; set; }
         }
 
         public class Create
@@ -42,7 +42,7 @@ namespace Hooop.Shared.Artwork
             public DateTime Einddatum { get; set; }
             public double prijs { get; set; }
             public string auctionStatus { get; set; }
-            public string auctionType { get; set; }
+            public int auctionType { get; set; }
             public int Id { get; internal set; }
             public Object foto { get; set; }
            // public CategoryDTO Category { get; set; }

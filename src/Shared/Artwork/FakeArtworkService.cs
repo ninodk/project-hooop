@@ -116,7 +116,7 @@ namespace Hooop.Shared.Artwork
             var id = _artworks.Count() + 1;
             Category category = new Category();
             Money prijs = new Money((decimal)model.prijs);
-            AuctionType type = AuctionType.TimedAuction;
+            AuctionType type = (AuctionType)model.auctionType;
             AuctionStatus status = AuctionStatus.Active;
             Domain.Auctions.Auction auction = new Domain.Auctions.Auction(prijs, type, status, model.Startdatum, model.Einddatum);
             var artwork = new Domain.Gallery.Artwork(id, model.Name, model.Description, category, auction, Marketstatus.Listed);

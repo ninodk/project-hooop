@@ -45,7 +45,7 @@
                 <label class="font-normal pt-4">Upload bestand(en)</label>
                 <div class="border-gray-400 border my-3 p-8 rounded-md">
                     <div class="flex flex-col items-center">
-                        <i class="fa fa-cloud-upload fa-3x text-gray-200"></i> <span class="block text-gray-500 font-normal">PNG, JPG, JPEG, SVG of 3D Model. Max 100MB</span> <InputFile  @bind-Value="artwork.foto" class="block text-yellow-900 font-normal" />
+                        <i class="fa fa-cloud-upload fa-3x text-gray-200"></i> <span class="block text-gray-500 font-normal">PNG, JPG, JPEG, SVG of 3D Model. Max 100MB</span> <InputFile @bind-Value="artwork.foto" class="block text-yellow-900 font-normal" />
                     </div>
                 </div>
                 <label class="pt-4">Titel</label>
@@ -69,8 +69,8 @@
 
         <label class="pt-4">Kies Collectie</label>
         <div class="w-4/6 flex flex-row min-h-full my-3 space-x-3">
-            <button class="w-24 h-24 border-2 border-gray-400 hover:border-yellow-800 bg-transparent hover:text-yellow-800 font-semibold rounded-md">Aanmaken</button>
-            <button class="w-24 h-24 border-2 border-gray-400 hover:border-yellow-800 bg-transparent hover:text-yellow-800 font-semibold rounded-md">Kies collectie</button>
+            <button type="button" class="w-24 h-24 border-2 border-gray-400 hover:border-yellow-800 bg-transparent hover:text-yellow-800 font-semibold rounded-md">Aanmaken</button>
+            <button type="button" class="w-24 h-24 border-2 border-gray-400 hover:border-yellow-800 bg-transparent hover:text-yellow-800 font-semibold rounded-md">Kies collectie</button>
         </div>
 
         <label class="pt-4">Eigenschappen</label>
@@ -81,30 +81,49 @@
 
         <label class="font-bold pt-4">Op de marktplaats plaatsen</label>
         <div class="w-4/6 flex flex-row min-h-full my-3 space-x-3">
-            <button class="w-24 h-24 border-2 border-gray-400 hover:border-yellow-800 bg-transparent hover:text-yellow-800 font-semibold rounded-md">Vaste prijs</button>
-            <button class="w-24 h-24 border-2 border-gray-400 hover:border-yellow-800 bg-transparent hover:text-yellow-800 font-semibold rounded-md">Veiling</button>
+            <button @onclick="vastePrijsClicked" type="button" class="w-24 h-24 border-2 border-gray-400 hover:border-yellow-800 bg-transparent hover:text-yellow-800 font-semibold rounded-md">Vaste prijs</button>
+            <button @onclick="veilingClicked" type="button" class="w-24 h-24 border-2 border-gray-400 hover:border-yellow-800 bg-transparent hover:text-yellow-800 font-semibold rounded-md">Veiling</button>
         </div>
 
-        <label class="font-bold pt-4">Startdatum</label>
-        <div class="relative my-3">
-            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <svg class="w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg>
+        @if (vastePrijs)
+        {
+            <label class="font-bold pt-4">Startdatum</label>
+            <div class="relative my-3">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <svg class="w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg>
+                </div>
+                <InputDate TValue="DateTime" @bind-Value="artwork.Startdatum" class="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-auto pl-10 p-2.5" />
             </div>
-            <InputDate TValue="DateTime"  @bind-Value="artwork.Startdatum" class="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-auto pl-10 p-2.5" />
-        </div>
 
-        <label class="font-bold pt-4">Einddatum</label>
-        <div class="relative my-3">
-            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <svg class="w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg>
+            <label class="font-bold pt-4">Prijs</label>
+            <div class="w-4/6 my-3">
+                <InputNumber TValue="double" @bind-Value="artwork.prijs" class="appearance-none border rounded py-2 px-3 text-grey-darker w-auto" placeholder="Voeg de prijs in voor één item" type="text" />
             </div>
-            <InputDate TValue="DateTime"  @bind-Value="artwork.Einddatum" class="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-auto pl-10 p-2.5" />
-        </div>
+        }
 
-        <label class="font-bold pt-4">Prijs</label>
-        <div class="w-4/6 my-3">
-            <InputNumber TValue="double" @bind-Value="artwork.prijs" class="appearance-none border rounded py-2 px-3 text-grey-darker w-auto" placeholder="Voeg de prijs in voor één item" type="text"/>
-        </div>
+        @if (veiling)
+        {
+            <label class="font-bold pt-4">Startdatum</label>
+            <div class="relative my-3">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <svg class="w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg>
+                </div>
+                <InputDate TValue="DateTime" @bind-Value="artwork.Startdatum" class="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-auto pl-10 p-2.5" />
+            </div>
+
+            <label class="font-bold pt-4">Einddatum</label>
+            <div class="relative my-3">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <svg class="w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg>
+                </div>
+                <InputDate TValue="DateTime" @bind-Value="artwork.Einddatum" class="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-auto pl-10 p-2.5" />
+            </div>
+
+            <label class="font-bold pt-4">Prijs</label>
+            <div class="w-4/6 my-3">
+                <InputNumber TValue="double" @bind-Value="artwork.prijs" class="appearance-none border rounded py-2 px-3 text-grey-darker w-auto" placeholder="Voeg de prijs in voor één item" type="text" />
+            </div>
+        }
 
         <button type="submit" class="bg-yellow-900 hover:bg-gray-100 text-white font-semibold py-2 px-4 border rounded shadow">
             Bevestig
@@ -119,12 +138,32 @@
     private ArtworkDTO.Create artwork = new();
     [Inject] public NavigationManager NavigationManager { get; set; }
 
+    private bool veiling;
+    private bool vastePrijs;
+
+    private void veilingClicked()
+    {
+        veiling = true;
+        vastePrijs = false;
+    }
+
+    private void vastePrijsClicked()
+    {
+        veiling = false;
+        vastePrijs = true;
+    }
+
     private async Task CreateArtworkAsync()
     {
         ArtworkRequest.Create request = new()
         {
             Artwork = artwork
         };
+
+        if (vastePrijs)
+            artwork.auctionType = 1;
+        else
+            artwork.auctionType = 2;
 
         var response = await ArtService.CreateAsync(request);
         NavigationManager.NavigateTo("Kunstwerken");
