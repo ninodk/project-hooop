@@ -57,9 +57,21 @@ namespace Hooop.Shared.Artwork
             {
                 public Validator()
                 {
-                    RuleFor(x => x.Name).NotEmpty().Length(1, 250);
-                    RuleFor(x => x.Description).NotEmpty().Length(1, 250);
-                    RuleFor(x => x.Startdatum).NotEmpty().Must(date => date > DateTime.Now.Date);
+                    RuleFor(x => x.Name)
+                        .NotEmpty().WithMessage("De titel van een kunstwerk mag niet leeg zijn.")
+                        .Length(1, 30).WithMessage("De titel van een kunstwerk moet tussen de 1 en 30 karakters bevatten.");
+                    RuleFor(x => x.Description)
+                        .NotEmpty().WithMessage("De beschrijving van een kunstwerk mag niet leeg zijn.")
+                        .Length(1, 250).WithMessage("De beschrijving van een kunstwerk moet tussen de 1 en 250 karakters bevatten.");
+                    RuleFor(x => x.Startdatum)
+                        .NotEmpty().WithMessage("De startdatum van een kunstwerk mag niet leeg zijn.")
+                        .Must(date => date >= DateTime.Today).WithMessage("De startdatum mag niet in het verleden liggen.");
+                    RuleFor(x => x.prijs)
+                        .NotEmpty().WithMessage("De prijs van een kunstwerk mag niet leeg zijn.")
+                        .Must(prijs => prijs > 0).WithMessage("De prijs van een kunstwerk mag niet 0 of negatief zijn.");
+                    RuleFor(x => x.Einddatum)
+                        .NotEmpty().WithMessage("De einddatum van een veiling mag niet leeg zijn.")
+                        .GreaterThan(x => x.Startdatum).WithMessage("De einddatum van een veiling moet na de begindatum van een veiling vallen.");
                 }
             }
         }
