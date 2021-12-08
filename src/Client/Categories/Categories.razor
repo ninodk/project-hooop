@@ -10,9 +10,12 @@ else
     <div class="w-full content-center">
         <div class="items-center">
             <div class="flex flex-wrap items-center">
+                <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-xs">
+                    <h2 class="m-3 text-center font-bold">+</h2>
+                </div>
                 @foreach (var category in categories)
                 {
-                    <div class="m-2 flex-auto bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-3">
+                    <div class="m-2 flex-auto bg-white shadow-md border border-gray-200 rounded-lg max-w-xs mb-3">
                         <img class="object-fill rounded-t-lg" src="@category.FeatureImage" alt="@category.FeatureImage">
                         <h2 class="m-3 text-center font-bold">@category.Name</h2>
                     </div>
