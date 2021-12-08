@@ -20,4 +20,10 @@
     <ProjectReference Include="..\Hooop.Domain\Hooop.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Admin\Components\Gallery\Categories\" />
+    <Folder Include="Admin\Components\General\" />
+    <Folder Include="Admin\Components\Users\" />
+  </ItemGroup>
+
 </Project>
