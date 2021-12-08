@@ -140,7 +140,10 @@ namespace Hooop.Shared.Artwork
                 Id = collectie.Id
             };
 
-            var artwork = new Domain.Gallery.Artwork(id, model.Name, model.Description, category, auction, Marketstatus.Listed, collection);
+            var artwork = new Domain.Gallery.Artwork(model.Name, model.Description, category, auction, Marketstatus.Listed, collection)
+            {
+                Id = _artworks.Count() + 1
+            };
             
             _artworks.Add(artwork);
             response.Id = artwork.Id;
