@@ -84,7 +84,7 @@
 
             @if (collectieKiezen)
             {
-                <InputSelect @bind-Value="artwork.Collection">
+                <InputSelect @bind-Value="artwork.CollectionId">
                     @if (collections is null)
                         {
                         <option>Geen bestaande collecties gevonden.</option>
@@ -92,7 +92,7 @@
                         else
                         @foreach (var collectie in collections)
                             {
-                            <option>@collectie.Name</option>
+                            <option value="@collectie.Id">@collectie.Name</option>
                             }
                 </InputSelect>
             }
@@ -201,8 +201,7 @@
 
     protected override async Task OnInitializedAsync()
     {
-        CollectionRequest.GetList request = new();
-        var response = await CollectionService.GetListAsync(request);
+        var response = await CollectionService.GetListAsync();
         collections = response.CollectionList;
     }
 
@@ -218,8 +217,16 @@
         else
             artwork.auctionType = 2;
 
+        CollectionRequest.GetDetail requestCol = new()
+        {
+            CollectionId = artwork.CollectionId
+        };
+
+        var responseCol = await CollectionService.GetDetailAsync(requestCol);
+
+        artwork.Collection = responseCol.Collection;
+
         var response = await ArtService.CreateAsync(request);
         NavigationManager.NavigateTo("Kunstwerken");
-
     }
 }

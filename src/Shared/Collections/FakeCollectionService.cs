@@ -104,12 +104,13 @@ namespace Hooop.Shared.Collections
             return response;
         }
 
-        public async Task<CollectionResponse.GetList> GetListAsync(CollectionRequest.GetList request)
+        public async Task<CollectionResponse.GetList> GetListAsync()
         {
             await Task.Delay(100);
             CollectionResponse.GetList response = new();
             response.CollectionList = collections.Select(x => new CollectionDTO.List
             {
+                Id = x.Id,
                 Name = x.Name,
             }).ToList();
 

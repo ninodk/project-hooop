@@ -8,6 +8,8 @@ using Hooop.Domain;
 using Hooop.Domain.Gallery;
 using Hooop.Domain.Auctions;
 using Hooop.Domain.Common;
+using Hooop.Shared.Collections;
+using Hooop.Domain.Users;
 
 namespace Hooop.Shared.Artwork
 {
@@ -103,6 +105,8 @@ namespace Hooop.Shared.Artwork
                 BeginDatum = x.Auction.StartDate,
                 EindDatum = x.Auction.EndDate,
                 AuctionType = x.Auction.AuctionType.ToString(),
+                CollectieName = x.Collectie.Name,
+                CollectieId = x.Collectie.Id,
             }).SingleOrDefault(x => x.Id == request.Id);
 
             return response;
@@ -119,14 +123,54 @@ namespace Hooop.Shared.Artwork
             Money prijs = new Money((decimal)model.prijs);
             var type = (AuctionType)model.auctionType;
             AuctionStatus status = AuctionStatus.Active;
-            Domain.Auctions.Auction auction = new Domain.Auctions.Auction(prijs, type, status, model.Startdatum, model.Einddatum);
-            var artwork = new Domain.Gallery.Artwork(id, model.Name, model.Description, category, auction, Marketstatus.Listed);
-            
+            Domain.Auctions.Auction auction = new Domain.Auctions.Auction(prijs, type, status, model.Startdatum, model.Einddatum);         
 
+            var user = new Administrator(
+                new Username("Nino", "De Kerpel"),
+                new Address("Affligem", "Kerkweg 23", "1790", "Vlaams-Brabant", "Belgium"),
+                "nino.dekerpel@hooopgallery.com",
+                "+32492983964",
+                new DateTime(2000, 5, 3),
+                UserStatus.Active
+                );
+
+            var collectie = model.Collection;
+            Collection collection = new Collection(collectie.Name, collectie.Description, collectie.LogoImage, collectie.FeatureImage, collectie.BannerImage, collectie.ExternalLink, user);
+
+            var artwork = new Domain.Gallery.Artwork(id, model.Name, model.Description, category, auction, Marketstatus.Listed, collection);
+            
             _artworks.Add(artwork);
             response.Id = artwork.Id;
 
             return response;
         }
-    }
+
+        /*
+        public async Task<Collection> CollectieOphalen (int collectieId)
+        {
+            await Task.Delay(100);
+            var user = new Administrator(
+                new Username("Nino", "De Kerpel"),
+                new Address("Affligem", "Kerkweg 23", "1790", "Vlaams-Brabant", "Belgium"),
+                "nino.dekerpel@hooopgallery.com",
+                "+32492983964",
+                new DateTime(2000, 5, 3),
+                UserStatus.Active
+                );
+
+
+            CollectionRequest.GetDetail request = new()
+            {
+                CollectionId = collectieId
+            };
+
+            var response = await CollectionService.GetDetailAsync(request);
+
+            var collectie2 = response.Collection;
+
+            return new Collection(collectie2.Name, collectie2.Description, collectie2.LogoImage, collectie2.FeatureImage, collectie2.BannerImage, collectie2.ExternalLink, user);
+        }
+    */
+        }
+
 }

@@ -13,6 +13,6 @@ namespace Hooop.Shared.Collections
         Task<CollectionResponse.GetIndex> GetIndexAsync(CollectionRequest.GetIndex request);
         Task<CollectionResponse.GetDetail> GetDetailAsync(CollectionRequest.GetDetail request);
         Task<CollectionResponse.Create> CreateAsync(CollectionRequest.Create request);
-        Task<CollectionResponse.GetList> GetListAsync(CollectionRequest.GetList request);
+        Task<CollectionResponse.GetList> GetListAsync();
     }
 }
