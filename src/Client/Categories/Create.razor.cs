@@ -1,0 +1,22 @@
+﻿using Hooop.Shared.Categories;
+using Microsoft.AspNetCore.Components;
+using System.Threading.Tasks;
+
+namespace Hooop.Client.Categories
+{
+    public partial class Create
+    {
+        private CategoryDTO.Create category = new();
+        [Inject] public ICategoryService CategoryService { get; set; }
+        [Inject] public NavigationManager NavigationManager { get; set; }
+        private async Task CreateProductAsync()
+        {
+            CategoryRequest.Create request = new()
+            {
+                Category = category
+            };
+            var response = await CategoryService.CreateAsync(request);
+            NavigationManager.NavigateTo($"adminpanel");
+        }
+    }
+}

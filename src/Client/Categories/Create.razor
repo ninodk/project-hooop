@@ -1,0 +1,27 @@
+﻿<EditForm Model="@category" OnValidSubmit="@CreateProductAsync">
+    <FluentValidationValidator />
+    <ValidationSummary />
+
+        <div class="label">
+            <label class="field">Naam</label>
+            <div class="control">
+                <InputText class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" @bind-Value="category.Name" />
+            </div>
+        </div>
+        <div class="label">
+            <label class="field">Uitlicht foto</label>
+            <div class="control">
+                <InputText class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" @bind-Value="category.FeatureImage" />
+            </div>
+        </div>
+        <div class="label">
+            <label class="field">Beschrijving</label>
+            <div class="control">
+                <InputText class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" @bind-Value="category.Description" />
+            </div>
+        </div>
+        <div class="label">
+            <button class="button rounded-md bg-yellow-900 px-3 py-2 text-white my-2" type="submit">Toevoegen</button>
+            <a href="/" class="button bg-white px-3 py-3 text-gray-800">Annuleren</a>
+        </div>
+</EditForm>

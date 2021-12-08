@@ -12,6 +12,7 @@ using Microsoft.AspNetCore.Components.Authorization;
 using Hooop.Shared.Artwork;
 using Hooop.Shared.Collections;
 using Hooop.Shared.Categories;
+using Append.Blazor.Sidepanel;
 
 namespace Hooop.Client
 {
@@ -27,7 +28,7 @@ namespace Hooop.Client
             builder.Services.AddScoped<ICollectionService, FakeCollectionService>();
             builder.Services.AddScoped<ICategoryService, FakeCategoryService>();
             builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
-
+            builder.Services.AddSidepanel();
             await builder.Build().RunAsync();
         }
     }

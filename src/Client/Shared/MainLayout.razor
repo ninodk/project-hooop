@@ -1,56 +1,12 @@
 @inherits LayoutComponentBase
 
-<div class="page">
-
-    <div class="main">
-        <div class="flex flex-row px-2 py-2 shadow-lg w-full sticky top-0 z-50 bg-white">
-            <ul class="inline-flex">
-                <li class="list-none">
-                    <NavLink class="nav-link" href="/">
-                        Home
-                    </NavLink>
-                </li>
-                <li class="list-none">
-                    <NavLink class="nav-link" href="kunstwerken">
-                        Kunstwerken
-                    </NavLink>
-                </li>
-                <li class="list-none">
-                    <NavLink class="nav-link" href="kunstwerkOnlinePublicatie">
-                        Creeer
-                    </NavLink>
-                </li>
-                <li class="list-none">
-                    <NavLink class="nav-link" href="collections">
-                        Mijn collecties
-                    </NavLink>
-                </li>
-                <li class="list-none">
-                    <NavLink class="nav-link" href="registreren">
-                        Registreren
-                    </NavLink>
-                </li>
-                <li class="list-none">
-                    <NavLink class="nav-link" href="over">
-                        Over
-                    </NavLink>
-                </li>
-                <li class="list-none">
-                    <NavLink class="nav-link" href="adminpanel">
-                        Adminpanel
-                    </NavLink>
-                </li>
-                <li class="list-none">
-                    <NavLink class="nav-link" href="kopersprofiel">
-                        Profiel
-                    </NavLink>
-                </li>
-            </ul>
-        </div>
-
-
-        <div class="container mx-auto px-4 w-full text-left">
-            @Body
-        </div>
+<Header/>
+<section class="section">
+    <div class="container mx-auto px-4 w-full text-left">
+        @Body
     </div>
-</div>
+</section>
+<Sidepanel/>
+
+
+

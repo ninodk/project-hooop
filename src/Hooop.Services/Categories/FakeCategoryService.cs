@@ -53,5 +53,18 @@ namespace Hooop.Shared.Categories
             }).SingleOrDefault(x => x.Id == request.CategoryId);
             return response;
         }
+        public async Task<CategoryResponse.Create> CreateAsync(CategoryRequest.Create request)
+        {
+            await Task.Delay(100);
+            CategoryResponse.Create response = new();
+            var model = request.Category;
+            var category = new Category(model.Name, model.Description, model.FeatureImage)
+            {
+                Id = categories.Max(x => x.Id) + 1
+            };
+            categories.Add(category);
+            response.CategoryId = category.Id;
+            return response;
+        }
     }
 }
