@@ -29,6 +29,12 @@ namespace Hooop.Shared.Collections
             //public List<ArtworkDTO.Index> Artworks { get; set; } 
 
         }
+
+        public class List
+        {
+            public string Name { get; set; }
+        }
+
         public class Create
         {
             public string Name { get; set; }

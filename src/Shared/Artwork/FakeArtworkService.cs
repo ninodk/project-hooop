@@ -121,6 +121,7 @@ namespace Hooop.Shared.Artwork
             AuctionStatus status = AuctionStatus.Active;
             Domain.Auctions.Auction auction = new Domain.Auctions.Auction(prijs, type, status, model.Startdatum, model.Einddatum);
             var artwork = new Domain.Gallery.Artwork(id, model.Name, model.Description, category, auction, Marketstatus.Listed);
+            
 
             _artworks.Add(artwork);
             response.Id = artwork.Id;
