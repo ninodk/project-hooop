@@ -135,7 +135,10 @@ namespace Hooop.Shared.Artwork
                 );
 
             var collectie = model.Collection;
-            Collection collection = new Collection(collectie.Name, collectie.Description, collectie.LogoImage, collectie.FeatureImage, collectie.BannerImage, collectie.ExternalLink, user);
+            Collection collection = new Collection(collectie.Name, collectie.Description, collectie.LogoImage, collectie.FeatureImage, collectie.BannerImage, collectie.ExternalLink, user) 
+            { 
+                Id = collectie.Id
+            };
 
             var artwork = new Domain.Gallery.Artwork(id, model.Name, model.Description, category, auction, Marketstatus.Listed, collection);
             
