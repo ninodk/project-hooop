@@ -11,7 +11,6 @@ namespace Hooop.Client.Categories
         [Inject] public ICategoryService CategoryService { get; set; }
         [Inject] public ISidepanelService Sidepanel { get; set; }
         private List<CategoryDTO.Index> categories;
-
         protected override async Task OnInitializedAsync()
         {
             CategoryRequest.GetIndex request = new();

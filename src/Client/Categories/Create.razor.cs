@@ -7,6 +7,8 @@ namespace Hooop.Client.Categories
     public partial class Create
     {
         private CategoryDTO.Create category = new();
+        private string image;
+
         [Inject] public ICategoryService CategoryService { get; set; }
         [Inject] public NavigationManager NavigationManager { get; set; }
         private async Task CreateProductAsync()
