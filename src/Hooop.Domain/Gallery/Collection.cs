@@ -20,6 +20,10 @@ namespace Hooop.Domain.Gallery
         public string ExternalLink { get; set; }
         public User User { get; set; }
 
+        private Collection()
+        {
+
+        }
         public Collection(string name, string description, string logoImage, string featureImage, string bannerImage, string externalLink, User user)
         {
             Name = Guard.Against.Null(name, nameof(name));

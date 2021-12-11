@@ -24,6 +24,7 @@ namespace Hooop.Domain.Events.Orders
         public Money Total => Items.Sum(orderline => orderline.Item.Price * orderline.Item.Quantity);
 
 
+
         public Order(EventType eventType, User from, Artwork artwork,
             DeliveryDate deliveryDate, DeliveryOption deliveryOption, Address shippingAddress)
             : base(eventType, from, artwork)

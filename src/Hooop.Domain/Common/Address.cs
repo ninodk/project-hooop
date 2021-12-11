@@ -15,7 +15,7 @@ namespace Hooop.Domain.Common
         public string Province { get; }
         public string Country { get; }
 
-        public Address()
+        private Address()
         {
 
         }
