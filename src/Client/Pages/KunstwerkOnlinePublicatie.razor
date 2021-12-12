@@ -168,6 +168,7 @@
     private List<CollectionDTO.List> collections;
     [Inject] public NavigationManager NavigationManager { get; set; }
     [Inject] ICollectionService CollectionService { get; set; }
+    [Inject] public ISidepanelService Sidepanel { get; set; }
 
     private bool veiling;
     private bool vastePrijs;
@@ -179,6 +180,7 @@
     {
         collectieAanmaken = true;
         collectieKiezen = false;
+        Sidepanel.Open<CreateCollection>("Collectie", "Aanmaken");
     }
 
     private void collectieKiezenClicked()
