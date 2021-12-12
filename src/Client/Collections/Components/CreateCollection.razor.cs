@@ -1,4 +1,5 @@
-﻿using Hooop.Shared.Collections;
+﻿using Append.Blazor.Sidepanel;
+using Hooop.Shared.Collections;
 using Microsoft.AspNetCore.Components;
 using System;
 using System.Collections.Generic;
@@ -12,6 +13,7 @@ namespace Hooop.Client.Collections.Components
         public CollectionDTO.Create collection = new();
         [Inject] public ICollectionService CollectionService { get; set; }
         [Inject] public NavigationManager NavigationManager { get; set; }
+        [Inject] public ISidepanelService Sidepanel { get; set; }
 
         private async Task CreateCollectionAsync()
         {
@@ -20,7 +22,7 @@ namespace Hooop.Client.Collections.Components
                 Collection = collection
             };
             var response = await CollectionService.CreateAsync(request);
-            NavigationManager.NavigateTo($"collections");
+            Sidepanel.Close();
         }
     }
 }
