@@ -199,13 +199,6 @@
         vastePrijs = true;
     }
 
-    protected override async Task OnInitializedAsync()
-    {
-
-        //var response = await CollectionService.GetListAsync();
-        //collections = response.CollectionList;
-    }
-
     private async Task CreateArtworkAsync()
     {
         ArtworkRequest.Create request = new()
