@@ -10,6 +10,10 @@ namespace Hooop.Domain.Common
     public class DeliveryDate : ValueObject
     {
         public DateTime Date { get; set; }
+        private DeliveryDate()
+        {
+
+        }
         public DeliveryDate(DateTime deliveryDate)
         {
             Date = Guard.Against.OutOfRange(deliveryDate.Date, nameof(deliveryDate), DateTime.Now.AddDays(1),

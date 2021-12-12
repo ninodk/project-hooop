@@ -10,6 +10,8 @@ using Hooop.Shared.Artwork;
 using Hooop.Services;
 using Microsoft.OpenApi.Models;
 using Hooop.Shared.Collections;
+using Hooop.Persistence;
+using Microsoft.EntityFrameworkCore;
 
 namespace Hooop.Server
 {
@@ -24,8 +26,22 @@ namespace Hooop.Server
 
         // This method gets called by the runtime. Use this method to add services to the container.
         // For more information on how to configure your application, visit https://go.microsoft.com/fwlink/?LinkID=398940
+
+
         public void ConfigureServices(IServiceCollection services)
         {
+            // for microsoftsql change UseMySql to UseSQL
+            //Blobstorage gaat ook via hier zijn
+            services.AddDbContext<ArtworkDbContext>(options =>
+            {
+            options.UseMySql(Configuration.GetConnectionString("HostedDevDBConnection"), MySqlServerVersion.LatestSupportedServerVersion);
+            //enkel tijdens developmenttijd onderste 2 gebruiken, anders kan je sensitive data zien
+            options.EnableDetailedErrors();
+            options.EnableSensitiveDataLogging();
+            });
+            
+
+
             services.AddControllersWithViews();
             services.AddRazorPages();
             services.AddSwaggerGen(c =>
@@ -36,10 +52,14 @@ namespace Hooop.Server
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
-        public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ArtworkDbContext dbContext)
         {
             if (env.IsDevelopment())
             {
+                //Dit is het snelste zonder migratie te werken
+                dbContext.Database.EnsureDeleted();
+                dbContext.Database.EnsureCreated();
+                
                 app.UseDeveloperExceptionPage();
                 app.UseWebAssemblyDebugging();
                 app.UseSwagger();

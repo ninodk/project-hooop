@@ -5,6 +5,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Hooop.Domain\Hooop.Domain.csproj" />
+    <ProjectReference Include="..\Hooop.Persistence\Hooop.Persistence.csproj" />
     <ProjectReference Include="..\Shared\Hooop.Shared.csproj" />
   </ItemGroup>
 

@@ -26,6 +26,10 @@ namespace Hooop.Domain.Users
         public DateTime DateOfBirth { get; set; }
         public UserStatus UserStatus { get; set; }
 
+        private User()
+        {
+
+        }
         public User(Username name, Address address, string email, string phonenumber, DateTime dateOfBirth, UserStatus userStatus)
         {
             Name = Guard.Against.Null(name, nameof(name));

@@ -12,6 +12,8 @@ namespace Hooop.Domain.Gallery
     {
         public string Name { get; set; }
         public string Unit { get; set; }
+        //public List<Artwork> Artworks { get; set; }
+
 
         public Property(string name, string unit)
         {

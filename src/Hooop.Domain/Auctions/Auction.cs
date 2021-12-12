@@ -26,7 +26,11 @@ namespace Hooop.Domain.Auctions
         public AuctionStatus AuctionStatus { get; set; }
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
-        
+
+        private Auction()
+        {
+
+        }
         public Auction(Money price, AuctionType auctionType, AuctionStatus auctionStatus, DateTime startDate, DateTime endDate)
         {
             /*
