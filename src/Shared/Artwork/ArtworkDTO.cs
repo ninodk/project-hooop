@@ -3,6 +3,7 @@ using Hooop.Domain.Auctions;
 using Hooop.Domain.Common;
 using Hooop.Shared.Auction;
 using Hooop.Shared.Categories;
+using Hooop.Shared.Collections;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -32,6 +33,8 @@ namespace Hooop.Shared.Artwork
             public DateTime BeginDatum { get; set; }
             public DateTime EindDatum { get; set; }
             public string AuctionType { get; set; }
+            public string CollectieName { get; set; }
+            public int CollectieId { get; set; }
         }
 
         public class Create
@@ -45,7 +48,9 @@ namespace Hooop.Shared.Artwork
             public int auctionType { get; set; }
             public int Id { get; internal set; }
             public Object foto { get; set; }
-           // public CategoryDTO Category { get; set; }
+            public int CollectionId{get; set;}
+            public CollectionDTO.Detail Collection { get; set; }
+            // public CategoryDTO Category { get; set; }
 
             public Create()
             {

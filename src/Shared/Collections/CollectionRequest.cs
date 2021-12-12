@@ -20,7 +20,11 @@ namespace Hooop.Shared.Collections
         public class Create
         {
             public CollectionDTO.Create Collection { get; set; }
-
+        }
+        public class GetList
+        {
+            public int CollectionId { get; set; }
+            public string Name { get; set; }
         }
     }
 }

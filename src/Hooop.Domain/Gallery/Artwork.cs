@@ -23,6 +23,7 @@ namespace Hooop.Domain.Gallery
         public Auction Auction { get; set; }
         public Marketstatus Marketstatus { get; set; }
         public User User { get; set; }
+        public Collection Collectie { get; set; }
         
         public Artwork(string name, string description, Category category, Auction auction, Marketstatus marketstatus, User user)
         {
@@ -41,12 +42,13 @@ namespace Hooop.Domain.Gallery
             Id = id;
         }
 
-        public Artwork(int id, string name, string description, Category category, Auction auction, Marketstatus listed)
+        public Artwork(string name, string description, Category category, Auction auction, Marketstatus marketstatus, Collection collection)
         {
-            Id = id;
             Name = name;
             Description = description;
             Category = category;
+            Marketstatus = marketstatus;
+            Collectie = collection;
             Auction = new Auction(auction.Price, auction.AuctionType, auction.AuctionStatus, auction.StartDate, auction.EndDate);
         }
     }
