@@ -1,0 +1,25 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Hooop.Shared.Categories
+{
+    public static class CategoryResponse
+    {
+        public class GetIndex
+        {
+            public List<CategoryDTO.Index> Categories { get; set; }
+        }
+        public class GetDetail
+        {
+            public CategoryDTO.Detail Category { get; set; }
+        }
+        public class Create
+        {
+            public int CategoryId { get; set; }
+        }
+
+    }
+}

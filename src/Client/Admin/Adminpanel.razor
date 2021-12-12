@@ -1,0 +1,178 @@
+﻿@page "/adminpanel"
+
+@code {
+    [Parameter] public string MenuOption { get; set; } = "Profiel";
+
+    private void ShowMenu(string name)
+    {
+        MenuOption = name;
+    }
+
+}
+<div class="flex flex-col items-center w-full text-left">
+    <div class="pt-5 pb-5">
+        <h1 class="text-gray-800 text-4xl font-semibold text-left">Adminpaneel</h1>
+    </div>
+</div>
+<div class="w-1/4 h-full float-left px-1">
+    <div class="flex flex-col items-center pb-2 uppercase font-bold text-gray-800 text-xl">
+        Menu
+    </div>
+    <div class="bg-yellow-900 w-full text-base text-white border-0 rounded-xl py-3">
+        <div class="px-3">
+            <h1 class="font-bold uppercase text-white">Algemeen</h1>
+            <div class="px-10">
+                <ul class="block">
+                    <li class="list-none py-1">
+                        <a href="adminpanel" class="" @onclick="@(option => ShowMenu("Profiel"))">Profiel</a> 
+                    </li>
+                    <li class="list-none py-1">
+                        <a href="adminpanel" class="" @onclick="@(option => ShowMenu("Notificaties"))">Notificaties</a>
+                    </li>
+                </ul>
+            </div>
+            <h1 class="font-bold uppercase text-white">Gebruikers</h1>
+            <div class="px-10">
+                <ul class="block">
+                    <li class="list-none py-1">
+                        <a href="adminpanel" class="" @onclick="@(option => ShowMenu("Nieuwe registraties"))">Nieuwe registraties</a>
+                    </li>
+                    <li class="list-none py-1">
+                        <a href="adminpanel" class="" @onclick="@(option => ShowMenu("Abonnees"))">Abonnees</a>
+                    </li>
+                    <li class="list-none py-1">
+                        <a href="adminpanel" class="" @onclick="@(option => ShowMenu("Geblokkeerd"))">Geblokkeerd</a>
+                    </li>
+                </ul>
+            </div>
+            <h1 class="font-bold uppercase text-white">Gallerij</h1>
+            <div class="px-10">
+                <ul class="block">
+                    <li class="list-none py-1">
+                        <a href="adminpanel" class="" @onclick="@(option => ShowMenu("Categorieën"))">Categorieën</a>
+                    </li>
+                    <li class="list-none py-1">
+                        <a href="adminpanel" class="" @onclick="@(option => ShowMenu("Uitgelicht"))">Uitgelicht</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="w-3/4 h-full float-right px-1">
+    <div class="flex flex-col items-center pb-2 uppercase font-bold text-gray-800 text-xl">
+        @MenuOption
+    </div>
+    <div class="bg-gray-100 w-full h-full text-base text-gray-800 border-2 border-yellow-900 rounded-xl py-3">
+        <MenuOptionItem MenuOption="@MenuOption"></MenuOptionItem>
+    </div>
+</div>
+
+
+@*
+    <div class="flex flex-col items-center w-full text-left">
+
+    </div>
+    <h1>Adminpanel</h1>
+
+    <div class="grid grid-cols-4 gap-4">
+    <!-- <div class="flex flex-row"> -->
+
+    <div class="p-4 bg-gray-100">
+    <!-- relative -->
+    <!-- <div class="flex-1 p-4 bg-gray-lightest"> -->
+    <h4 class="text-2xl p-2">Menu</h4> <!-- absolute top-... left-... -->
+    <ul class="nav flex-column">
+    <li class="nav-item px-2">
+    Aanmeldingen goedkeuren
+    </li>
+    <li class="nav-item px-2">
+    Abonees
+    </li>
+    </ul>
+    </div>
+
+    <div class="col-span-3 p-4 w-full bg-gray-100">
+    <!-- <div class="flex-3 p-4 w-full bg-gray-lightest"> -->
+
+    <h4 class="text-2xl p-2">Openstaande anmeldingen</h4>
+    <table class="table-fixed border-collapse border-2 border-black">
+    <!-- <table class="table-auto border-collapse border-2"> -->
+    <thead class="bg-yellow-900 text-white">
+    <tr>
+    <th class="border-2 py-1 px-2 text-lg">Naam</th>
+    <th class="border-2 py-1 px-2 text-lg">Email</th>
+    <th class="border-2 py-1 px-2 text-lg w-1/6">Goedkeuren</th>
+    </tr>
+    </thead>
+    <tbody class="align-center">
+
+    <!-- <p class="text-lg p-2"><em>Geen aanmeldingen</em></p> -->
+    <tr>
+    <td class="border-2 py-1 px-2">Persoon1</td>
+    <td class="border-2 py-1 px-2">Persoon1@email.com</td>
+    <td class="border-2 py-1 px-2">
+    <button class="inline-flex">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="darkRed">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+    </svg>
+    Nee
+    </button>
+    <button class="inline-flex">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="darkGreen">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    Ja
+    </button>
+    </td>
+    </tr>
+
+    <tr>
+    <td class="border-2 py-1 px-2">Persoon2</td>
+    <td class="border-2 py-1 px-2">Persoon2@email.com</td>
+    <td class="border-2 py-1 px-2">
+    <button class="inline-flex">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="darkRed">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+    </svg>
+    Nee
+    </button>
+    <button class="inline-flex">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="darkGreen">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    Ja
+    </button>
+    </td>
+    </tr>
+
+    <tr>
+    <td class="border-2 py-1 px-2">Persoon3</td>
+    <td class="border-2 py-1 px-2">Persoon3@email.com</td>
+    <td class="border-2 py-1 px-2">
+    <button class="inline-flex">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="darkRed">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+    </svg>
+    Nee
+    </button>
+    <button class="inline-flex">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="darkGreen">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+    Ja
+    </button>
+    </td>
+    </tr>
+    </tbody>
+    </table>
+    </div>
+
+    <div>
+
+    </div>
+    </div>
+*@
+
+
+

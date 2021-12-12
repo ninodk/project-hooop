@@ -16,6 +16,12 @@ namespace Hooop.Shared.Categories
         {
             public string Description { get; set; }
         }
+        public class Create
+        {
+            public string Name { get; set; }
+            public string FeatureImage { get; set; }
+            public string Description { get; set; }
+        }
 
     }
 }

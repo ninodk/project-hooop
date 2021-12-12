@@ -103,6 +103,19 @@ namespace Hooop.Shared.Collections
             response.CollectionId = collection.Id; 
             return response;
         }
+
+        public async Task<CollectionResponse.GetList> GetListAsync()
+        {
+            await Task.Delay(100);
+            CollectionResponse.GetList response = new();
+            response.CollectionList = collections.Select(x => new CollectionDTO.List
+            {
+                Id = x.Id,
+                Name = x.Name,
+            }).ToList();
+
+            return response;
+        }
         /*
         public Task<CollectionDTO.Detail> GetDetailAsync(int collectionID)
         {
