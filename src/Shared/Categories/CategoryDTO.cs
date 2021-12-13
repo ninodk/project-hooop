@@ -1,4 +1,5 @@
-﻿using System;
+﻿using FluentValidation;
+using System;
 
 
 namespace Hooop.Shared.Categories
@@ -16,11 +17,21 @@ namespace Hooop.Shared.Categories
         {
             public string Description { get; set; }
         }
-        public class Create
+        public class Mutate
         {
             public string Name { get; set; }
             public string FeatureImage { get; set; }
             public string Description { get; set; }
+
+            public class Validator : AbstractValidator<Mutate>
+            {
+                public Validator()
+                {
+                    RuleFor(x => x.Name).NotEmpty().Length(1,250);
+                    RuleFor(x => x.FeatureImage).NotEmpty();
+                    RuleFor(x => x.Description).NotEmpty().Length(1, 250);
+                }
+            }
         }
 
     }

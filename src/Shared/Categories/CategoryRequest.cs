@@ -19,7 +19,13 @@ namespace Hooop.Shared.Categories
         }
         public class Create
         {
-            public CategoryDTO.Create Category { get; set; }
+            public CategoryDTO.Mutate Category { get; set; }
         }
+        public class Edit
+        {
+            public int CategoryId { get; set; }
+            public CategoryDTO.Mutate Category { get; set; }
+        }
+
     }
 }

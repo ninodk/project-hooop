@@ -6,7 +6,7 @@ namespace Hooop.Client.Categories
 {
     public partial class Create
     {
-        private CategoryDTO.Create category = new();
+        private CategoryDTO.Mutate category = new();
         private string image;
 
         [Inject] public ICategoryService CategoryService { get; set; }
