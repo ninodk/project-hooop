@@ -13,6 +13,7 @@ using Hooop.Shared.Collections;
 using Hooop.Persistence;
 using Microsoft.EntityFrameworkCore;
 using System;
+using FluentValidation.AspNetCore;
 
 namespace Hooop.Server
 {
@@ -31,47 +32,47 @@ namespace Hooop.Server
 
         public void ConfigureServices(IServiceCollection services)
         {
-            // for microsoftsql change UseMySql to UseSQL
-            //Blobstorage gaat ook via hier zijn
             services.AddDbContext<ArtworkDbContext>(options =>
             {
                 options.UseMySql(Configuration.GetConnectionString("HostedDevDBConnection"), MySqlServerVersion.LatestSupportedServerVersion,
-                    sqlOptions =>
-                    {
-                        sqlOptions.EnableRetryOnFailure(
-                        maxRetryCount: 10,
-                        maxRetryDelay: TimeSpan.FromSeconds(30),
-                        errorNumbersToAdd: null);
-                    });
+                sqlOptions =>
+                {
+                    sqlOptions.EnableRetryOnFailure(
+                    maxRetryCount: 10,
+                    maxRetryDelay: TimeSpan.FromSeconds(30),
+                    errorNumbersToAdd: null);
+                });
                 //enkel tijdens developmenttijd onderste 2 gebruiken, anders kan je sensitive data zien
                 options.EnableDetailedErrors();
                 options.EnableSensitiveDataLogging();
             });
-
-
-
-            services.AddControllersWithViews();
-            services.AddRazorPages();
-            services.AddSwaggerGen(c =>
-            {
-                //c.CustomSchemaIds(x => $"{x.DeclaringType.Name}.{x.Name}");
-                c.SwaggerDoc("v1", new OpenApiInfo { Title = "Hooop Gallery API", Version = "v0.1", Description = "An API for the Hooop Gallery" });
+            services.AddScoped<IArtworkService, ArtworkService>();
+            services.AddControllers().AddFluentValidation(fv => fv.RegisterValidatorsFromAssemblyContaining<ArtworkDTO.Create.Validator>());
+            services.AddSwaggerGen(c => {
+                c.CustomSchemaIds(x => $"{x.DeclaringType.Name}.{x.Name}");
+                c.SwaggerDoc("v1", new OpenApiInfo { Title = "Api", Version = "v1" });
             });
+            services.AddRazorPages();
+            services.AddCors(options => options.AddPolicy("AllowAllOrigins", builder => builder.AllowAnyOrigin()));
         }
+
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ArtworkDbContext dbContext)
         {
-            if (env.IsDevelopment())
+            if(env.IsDevelopment())
             {
                 //Dit is het snelste zonder migratie te werken
-                dbContext.Database.EnsureDeleted();
-                dbContext.Database.EnsureCreated();
+                //dbContext.Database.EnsureDeleted();
+                //dbContext.Database.EnsureCreated();
 
                 app.UseDeveloperExceptionPage();
                 app.UseWebAssemblyDebugging();
                 app.UseSwagger();
-                app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "Api v1"));
+                app.UseSwaggerUI(c => {
+                    c.SwaggerEndpoint("/swagger/v1/swagger.json", "the api V1");
+                }
+                );
             }
             else
             {
@@ -81,10 +82,12 @@ namespace Hooop.Server
             }
 
             app.UseHttpsRedirection();
+            app.UseRouting();
+            //app.UseAuthorization();
             app.UseBlazorFrameworkFiles();
             app.UseStaticFiles();
 
-            app.UseRouting();
+
 
             app.UseEndpoints(endpoints =>
             {

@@ -45,35 +45,35 @@ namespace Hooop.Shared.Artwork
             ArtworkResponse.GetIndex response = new();
 
             var query = _artworks.AsQueryable();
-            if (!string.IsNullOrWhiteSpace(request.SearchName))
+            if(!string.IsNullOrWhiteSpace(request.SearchName))
                 query = query.Where(x => x.Name.Contains(request.SearchName, StringComparison.OrdinalIgnoreCase));
 
-            switch (request.Status)
+            switch(request.Status)
             {
-                case "Active": 
+                case "Active":
                     query = query.Where(x => x.Auction.AuctionStatus.Equals(AuctionStatus.Active));
-                    break;                
+                    break;
                 case "NotActive":
                     query = query.Where(x => x.Auction.AuctionStatus.Equals(AuctionStatus.NotActive));
-                    break;                
+                    break;
                 case "FixedPrice":
                     query = query.Where(x => x.Auction.AuctionType.Equals(AuctionType.FixedPrice));
-                    break;                
+                    break;
                 case "TimedAuction":
                     query = query.Where(x => x.Auction.AuctionType.Equals(AuctionType.TimedAuction));
                     break;
             }
 
-            if (!string.IsNullOrWhiteSpace(request.Category))
+            if(!string.IsNullOrWhiteSpace(request.Category))
                 query = query.Where(x => x.Category.Name.Equals(request.Category, StringComparison.OrdinalIgnoreCase));
 
             //if (!string.IsNullOrWhiteSpace(request.Collection))
             //    query = query.Where(x => x.Collection.Name.Equals(request.Collection, StringComparison.OrdinalIgnoreCase));
 
-            if (request.MinimumPrice is not null)
+            if(request.MinimumPrice is not null)
                 query = query.Where(x => x.Auction.Price >= request.MinimumPrice);
 
-            if (request.MaximumPrice is not null)
+            if(request.MaximumPrice is not null)
                 query = query.Where(x => x.Auction.Price <= request.MaximumPrice);
 
             response.TotalAmount = query.Count();
@@ -91,7 +91,7 @@ namespace Hooop.Shared.Artwork
 
             return response;
         }
-         
+
         public async Task<ArtworkResponse.GetDetail> GetDetailAsync(ArtworkRequest.GetDetail request)
         {
             await Task.Delay(100);
@@ -107,11 +107,11 @@ namespace Hooop.Shared.Artwork
                 AuctionType = x.Auction.AuctionType.ToString(),
                 CollectieName = x.Collectie.Name,
                 CollectieId = x.Collectie.Id,
-            }).SingleOrDefault(x => x.Id == request.Id);
+            }).SingleOrDefault(x => x.Id == request.ArtworkId);
 
             return response;
         }
-         
+
         public async Task<ArtworkResponse.Create> CreateAsync(ArtworkRequest.Create request)
         {
             await Task.Delay(100);
@@ -123,7 +123,7 @@ namespace Hooop.Shared.Artwork
             Money prijs = new Money((decimal)model.prijs);
             var type = (AuctionType)model.auctionType;
             AuctionStatus status = AuctionStatus.Active;
-            Domain.Auctions.Auction auction = new Domain.Auctions.Auction(prijs, type, status, model.Startdatum, model.Einddatum);         
+            Domain.Auctions.Auction auction = new Domain.Auctions.Auction(prijs, type, status, model.Startdatum, model.Einddatum);
 
             var user = new Administrator(
                 new Username("Nino", "De Kerpel"),
@@ -135,8 +135,8 @@ namespace Hooop.Shared.Artwork
                 );
 
             var collectie = model.Collection;
-            Collection collection = new Collection(collectie.Name, collectie.Description, collectie.LogoImage, collectie.FeatureImage, collectie.BannerImage, collectie.ExternalLink, user) 
-            { 
+            Collection collection = new Collection(collectie.Name, collectie.Description, collectie.LogoImage, collectie.FeatureImage, collectie.BannerImage, collectie.ExternalLink, user)
+            {
                 Id = collectie.Id
             };
 
@@ -144,11 +144,21 @@ namespace Hooop.Shared.Artwork
             {
                 Id = _artworks.Count() + 1
             };
-            
+
             _artworks.Add(artwork);
-            response.Id = artwork.Id;
+            response.ArtworkId = artwork.Id;
 
             return response;
+        }
+
+        public async Task DeleteAsync(ArtworkRequest.Delete request)
+        {
+            throw new NotImplementedException();
+        }
+
+        public async Task<ArtworkResponse.Edit> EditAsync(ArtworkRequest.Edit request)
+        {
+            throw new NotImplementedException();
         }
 
         /*
@@ -177,6 +187,6 @@ namespace Hooop.Shared.Artwork
             return new Collection(collectie2.Name, collectie2.Description, collectie2.LogoImage, collectie2.FeatureImage, collectie2.BannerImage, collectie2.ExternalLink, user);
         }
     */
-        }
+    }
 
 }

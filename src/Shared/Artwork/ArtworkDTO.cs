@@ -27,7 +27,7 @@ namespace Hooop.Shared.Artwork
 
         public class Detail : Index
         {
-           // public CategoryDTO.Index Category { get; set; }
+            // public CategoryDTO.Index Category { get; set; }
             public AuctionDTO.Detail Auction { get; set; }
             public string Description { get; set; }
             public DateTime BeginDatum { get; set; }
@@ -39,7 +39,7 @@ namespace Hooop.Shared.Artwork
 
         public class Create
         {
-            public string Name { get; set; }
+            public string Name { get; set; } = "fff";
             public string Description { get; set; }
             public DateTime Startdatum { get; set; }
             public DateTime Einddatum { get; set; }
@@ -48,9 +48,9 @@ namespace Hooop.Shared.Artwork
             public int auctionType { get; set; }
             public int Id { get; internal set; }
             public Object foto { get; set; }
-            public int CollectionId{get; set;}
+            public int CollectionId { get; set; }
             public CollectionDTO.Detail Collection { get; set; }
-            // public CategoryDTO Category { get; set; }
+            public AuctionDTO.Detail Auction { get; set; }
 
             public Create()
             {
@@ -79,6 +79,19 @@ namespace Hooop.Shared.Artwork
                         .GreaterThan(x => x.Startdatum).WithMessage("De einddatum van een veiling moet na de begindatum van een veiling vallen.");
                 }
             }
+        }
+
+        public class Mutate
+        {
+            public int Id { get; set; }
+            public string Name { get; set; }
+            public double Price { get; set; }
+            public string Description { get; set; }
+            public DateTime BeginDatum { get; set; }
+            public DateTime EindDatum { get; set; }
+            public string AuctionType { get; set; }
+            public int AuctionId { get; set; }
+            public string CollectieName { get; set; }
         }
     }
 }

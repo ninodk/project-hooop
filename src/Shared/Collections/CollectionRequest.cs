@@ -26,5 +26,13 @@ namespace Hooop.Shared.Collections
             public int CollectionId { get; set; }
             public string Name { get; set; }
         }
+
+        public class Delete
+        {
+        }
+
+        public class Edit
+        {
+        }
     }
 }

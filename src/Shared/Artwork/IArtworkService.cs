@@ -10,6 +10,8 @@ namespace Hooop.Shared.Artwork
     {
         Task<ArtworkResponse.GetIndex> GetIndexAsync(ArtworkRequest.GetIndex request);
         Task<ArtworkResponse.GetDetail> GetDetailAsync(ArtworkRequest.GetDetail request);
+        Task DeleteAsync(ArtworkRequest.Delete request);
         Task<ArtworkResponse.Create> CreateAsync(ArtworkRequest.Create request);
+        Task<ArtworkResponse.Edit> EditAsync(ArtworkRequest.Edit request);
     }
 }

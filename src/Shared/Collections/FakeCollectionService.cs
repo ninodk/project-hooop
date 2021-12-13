@@ -116,27 +116,37 @@ namespace Hooop.Shared.Collections
 
             return response;
         }
+
+        public Task DeleteAsync(CollectionRequest.Delete request)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<CollectionResponse.Edit> EditAsync(CollectionRequest.Edit request)
+        {
+            throw new NotImplementedException();
+        }
         /*
-        public Task<CollectionDTO.Detail> GetDetailAsync(int collectionID)
-        {
-            return Task.FromResult(_collections.Single(x => x.Id == collectionID));
-        }
+public Task<CollectionDTO.Detail> GetDetailAsync(int collectionID)
+{
+   return Task.FromResult(_collections.Single(x => x.Id == collectionID));
+}
 
-        
 
-        public Task<IEnumerable<CollectionDTO.Index>> GetIndexAsync()
-        {
-            return Task.FromResult(_collections.Select(x => new CollectionDTO.Index
-            {
-                Id = x.Id,
-                Name = x.Name,
-                Description = x.Description,
-                FeatureImage = x.FeatureImage,
-                BannerImage = x.BannerImage,
-            }));
-        }
-        */
 
-        
+public Task<IEnumerable<CollectionDTO.Index>> GetIndexAsync()
+{
+   return Task.FromResult(_collections.Select(x => new CollectionDTO.Index
+   {
+       Id = x.Id,
+       Name = x.Name,
+       Description = x.Description,
+       FeatureImage = x.FeatureImage,
+       BannerImage = x.BannerImage,
+   }));
+}
+*/
+
+
     }
 }

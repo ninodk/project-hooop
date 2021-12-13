@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Hooop.Persistence.Configurations.Auctions;
+using Hooop.Persistence.Configurations.Gallery;
 
 namespace Hooop.Persistence
 {
@@ -20,6 +22,8 @@ namespace Hooop.Persistence
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(ArtworkDbContext).Assembly);
+            modelBuilder.ApplyConfiguration(new ArtworkConfiguration());
+            modelBuilder.ApplyConfiguration(new AuctionConfiguration());
         }
     }
 }
