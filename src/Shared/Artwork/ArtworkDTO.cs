@@ -15,9 +15,6 @@ namespace Hooop.Shared.Artwork
     public static class ArtworkDTO
     {
         public static AuctionDTO Auction;
-
-
-
         public class Index
         {
             public int Id { get; set; }

@@ -14,7 +14,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hooop.Shared", "src\Shared\
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hooop.Services", "src\Hooop.Services\Hooop.Services.csproj", "{CADA85CC-2DA3-4CA7-B858-D805AE655C66}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hooop.Persistence", "src\Hooop.Persistence\Hooop.Persistence.csproj", "{C1FCC364-E692-46A3-B59B-06903149FC92}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Hooop.Persistence", "src\Hooop.Persistence\Hooop.Persistence.csproj", "{C1FCC364-E692-46A3-B59B-06903149FC92}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
