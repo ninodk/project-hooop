@@ -38,6 +38,7 @@ namespace Hooop.Client.Categories
             };
             await CategoryService.EditAsync(request);
             await OnCategoryChanged.InvokeAsync();
+            
             Sidepanel.Close();
         }
     }
