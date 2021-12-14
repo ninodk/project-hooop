@@ -77,11 +77,6 @@
         </div>
 
         <div>
-            @if (collectieAanmaken)
-            {
-                <p>Dit moet nog gemaakt worden.</p>
-            }
-
             @if (collectieKiezen)
             {
                 <InputSelect @bind-Value="artwork.CollectionId">
@@ -168,6 +163,7 @@
     private List<CollectionDTO.List> collections;
     [Inject] public NavigationManager NavigationManager { get; set; }
     [Inject] ICollectionService CollectionService { get; set; }
+    [Inject] public ISidepanelService Sidepanel { get; set; }
 
     private bool veiling;
     private bool vastePrijs;
@@ -179,12 +175,16 @@
     {
         collectieAanmaken = true;
         collectieKiezen = false;
+        Sidepanel.Open<CreateCollection>("Collectie", "Aanmaken");
     }
 
-    private void collectieKiezenClicked()
+    private async Task collectieKiezenClicked()
     {
         collectieKiezen = true;
         collectieAanmaken = false;
+        Sidepanel.Close();
+        var response = await CollectionService.GetListAsync();
+        collections = response.CollectionList;
     }
 
     private void veilingClicked()
@@ -197,12 +197,6 @@
     {
         veiling = false;
         vastePrijs = true;
-    }
-
-    protected override async Task OnInitializedAsync()
-    {
-        var response = await CollectionService.GetListAsync();
-        collections = response.CollectionList;
     }
 
     private async Task CreateArtworkAsync()

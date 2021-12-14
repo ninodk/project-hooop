@@ -12,6 +12,7 @@ using Microsoft.OpenApi.Models;
 using Hooop.Shared.Collections;
 using Hooop.Persistence;
 using Microsoft.EntityFrameworkCore;
+using System;
 
 namespace Hooop.Server
 {
@@ -34,12 +35,19 @@ namespace Hooop.Server
             //Blobstorage gaat ook via hier zijn
             services.AddDbContext<ArtworkDbContext>(options =>
             {
-            options.UseMySql(Configuration.GetConnectionString("HostedDevDBConnection"), MySqlServerVersion.LatestSupportedServerVersion);
-            //enkel tijdens developmenttijd onderste 2 gebruiken, anders kan je sensitive data zien
-            options.EnableDetailedErrors();
-            options.EnableSensitiveDataLogging();
+                options.UseMySql(Configuration.GetConnectionString("HostedDevDBConnection"), MySqlServerVersion.LatestSupportedServerVersion,
+                    sqlOptions =>
+                    {
+                        sqlOptions.EnableRetryOnFailure(
+                        maxRetryCount: 10,
+                        maxRetryDelay: TimeSpan.FromSeconds(30),
+                        errorNumbersToAdd: null);
+                    });
+                //enkel tijdens developmenttijd onderste 2 gebruiken, anders kan je sensitive data zien
+                options.EnableDetailedErrors();
+                options.EnableSensitiveDataLogging();
             });
-            
+
 
 
             services.AddControllersWithViews();
@@ -59,7 +67,7 @@ namespace Hooop.Server
                 //Dit is het snelste zonder migratie te werken
                 dbContext.Database.EnsureDeleted();
                 dbContext.Database.EnsureCreated();
-                
+
                 app.UseDeveloperExceptionPage();
                 app.UseWebAssemblyDebugging();
                 app.UseSwagger();
