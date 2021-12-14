@@ -5,7 +5,7 @@
         @if(CategoryOptions == true)
         {
             <button @onclick="OpenEditForm" class="button text-white bg-gray-400 w-1/2 p-1 float-left rounded-bl-xl">Wijzigen</button>
-            <button @onclick="OpenEditForm" class="button text-white bg-red-500 w-1/2 p-1 float-right rounded-br-xl">Verwijderen</button>
+            <button @onclick="DeleteCategoryAsync" class="button text-white bg-red-500 w-1/2 p-1 float-right rounded-br-xl">Verwijderen</button>
         }
     </AuthorizeView>
 </div>

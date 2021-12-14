@@ -26,6 +26,10 @@ namespace Hooop.Shared.Categories
             public int CategoryId { get; set; }
             public CategoryDTO.Mutate Category { get; set; }
         }
+        public class Delete
+        {
+            public int CategoryId { get; set; }
+        }
 
     }
 }

@@ -3,12 +3,14 @@ using Hooop.Shared.Categories;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace Hooop.Client.Categories
 {
     public partial class CategoryListItem
     {
         [Parameter] public CategoryDTO.Index Category { get; set; }
+        [Inject] public ICategoryService CategoryService { get; set; }
         [Inject] public NavigationManager NavigationManager { get; set; }
         [Inject] public ISidepanelService Sidepanel { get; set; }
         public bool CategoryOptions { get; set; } = false;
@@ -29,6 +31,15 @@ namespace Hooop.Client.Categories
         private void Toggle()
         {
             CategoryOptions = !CategoryOptions;
+        }
+        private async Task DeleteCategoryAsync()
+        {
+            var request = new CategoryRequest.Delete
+            {
+                CategoryId = Category.Id,
+            };
+            await CategoryService.DeleteAsync(request);
+            NavigationManager.NavigateTo("/");
         }
         
     }

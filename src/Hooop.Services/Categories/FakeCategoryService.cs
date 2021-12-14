@@ -81,5 +81,13 @@ namespace Hooop.Shared.Categories
             response.CategoryId = category.Id;
             return response;
         }
+
+        public async Task DeleteAsync(CategoryRequest.Delete request)
+        {
+            await Task.Delay(100);
+            var p = categories.SingleOrDefault(x => x.Id == request.CategoryId);
+            categories.Remove(p);
+        }
+
     }
 }
