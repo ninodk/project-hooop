@@ -1,11 +1,19 @@
-﻿<div class="m-2 bg-white shadow-md border border-gray-200 rounded-xl mb-3" @onclick="Toggle">
+﻿<div class="cursor-pointer m-2 bg-white shadow-md border border-gray-200 rounded-xl mb-3" @onclick="Toggle">
     <img class="object-fill rounded-t-lg" src="@Category.FeatureImage" alt="@Category.FeatureImage">
     <h2 class="m-3 text-center font-bold">@Category.Name</h2>
     <AuthorizeView Roles="@Roles.Administrator">
-        @if(CategoryOptions == true)
+        @if (categoryOptions)
         {
-            <button @onclick="OpenEditForm" class="button text-white bg-gray-400 w-1/2 p-1 float-left rounded-bl-xl">Wijzigen</button>
-            <button @onclick="DeleteCategoryAsync" class="button text-white bg-red-500 w-1/2 p-1 float-right rounded-br-xl">Verwijderen</button>
+            @if (isRequestingDelete)
+            {
+                <button @onclick="DeleteCategoryAsync" class="button text-white bg-yellow-600 w-1/2 p-1 float-left rounded-bl-xl">Bevestigen</button>
+                <button @onclick="CancelDeleteRequest" class="button text-white bg-red-500 w-1/2 p-1 float-right rounded-br-xl">Annuleren</button>
+            }
+            else
+            {
+                <button @onclick="OpenEditForm" class="button text-white bg-yellow-600 w-1/2 p-1 float-left rounded-bl-xl">Wijzigen</button>
+                <button @onclick="RequestDelete" class="button text-white bg-red-500 w-1/2 p-1 float-right rounded-br-xl">Verwijderen</button>
+            }
         }
     </AuthorizeView>
 </div>

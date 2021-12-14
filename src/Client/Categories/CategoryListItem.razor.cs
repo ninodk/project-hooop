@@ -13,7 +13,8 @@ namespace Hooop.Client.Categories
         [Inject] public ICategoryService CategoryService { get; set; }
         [Inject] public NavigationManager NavigationManager { get; set; }
         [Inject] public ISidepanelService Sidepanel { get; set; }
-        public bool CategoryOptions { get; set; } = false;
+        private bool categoryOptions { get; set; } = false;
+        private bool isRequestingDelete { get; set; } = false;
         private void NavigateToDetail()
         {
             NavigationManager.NavigateTo("categories", true);
@@ -30,7 +31,7 @@ namespace Hooop.Client.Categories
         }
         private void Toggle()
         {
-            CategoryOptions = !CategoryOptions;
+            categoryOptions = !categoryOptions;
         }
         private async Task DeleteCategoryAsync()
         {
@@ -40,6 +41,14 @@ namespace Hooop.Client.Categories
             };
             await CategoryService.DeleteAsync(request);
             NavigationManager.NavigateTo("/");
+        }
+        private void RequestDelete()
+        {
+            isRequestingDelete = true;
+        }
+        private void CancelDeleteRequest()
+        {
+            isRequestingDelete = false;
         }
         
     }
