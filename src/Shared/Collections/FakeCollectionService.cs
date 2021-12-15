@@ -116,6 +116,25 @@ namespace Hooop.Shared.Collections
 
             return response;
         }
+        public async Task<CollectionResponse.Edit> EditAsync(CollectionRequest.Edit request)
+        {
+            await Task.Delay(100);
+            CollectionResponse.Edit response = new();
+            var collection = collections.SingleOrDefault(x => x.Id == request.CollectionId);
+            var model = request.Collection;
+
+            collection.Name = model.Name;
+            collection.Description = model.Description;
+            collection.ExternalLink = model.ExternalLink;
+            collection.LogoImage = model.LogoImage;
+            collection.FeatureImage = model.FeatureImage;
+            collection.BannerImage = model.BannerImage;
+            //collection.User = model.User;
+            response.CollectionId = collection.Id;
+            return response;
+
+        }
+
         /*
         public Task<CollectionDTO.Detail> GetDetailAsync(int collectionID)
         {
@@ -137,6 +156,6 @@ namespace Hooop.Shared.Collections
         }
         */
 
-        
+
     }
 }

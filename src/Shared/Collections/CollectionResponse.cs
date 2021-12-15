@@ -24,5 +24,10 @@ namespace Hooop.Shared.Collections
         {
             public List<CollectionDTO.List> CollectionList { get; set; }
         }
+        public class Edit
+        {
+            public int CollectionId { get; set; }
+        }
+
     }
 }
