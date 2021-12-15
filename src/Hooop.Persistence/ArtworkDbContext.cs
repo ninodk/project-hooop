@@ -7,6 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Hooop.Persistence.Configurations.Auctions;
 using Hooop.Persistence.Configurations.Gallery;
+using Hooop.Domain.Users;
 
 namespace Hooop.Persistence
 {
@@ -14,6 +15,8 @@ namespace Hooop.Persistence
     {
         public DbSet<Category> Categories { get; set; }
         public DbSet<Artwork> Artwork { get; set; }
+        public DbSet<User> Users { get; set; }
+
         public ArtworkDbContext(DbContextOptions options) : base(options)
         {
 
@@ -22,8 +25,6 @@ namespace Hooop.Persistence
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(ArtworkDbContext).Assembly);
-            modelBuilder.ApplyConfiguration(new ArtworkConfiguration());
-            modelBuilder.ApplyConfiguration(new AuctionConfiguration());
         }
     }
 }

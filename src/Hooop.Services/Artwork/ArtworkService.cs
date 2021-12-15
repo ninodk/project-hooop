@@ -40,15 +40,15 @@ namespace Hooop.Services
             "+32492983964",
             new DateTime(2000, 5, 3),
             UserStatus.Active
-            );
+            )
+            { Id = 1};
             Collection collection = new Collection(request.Artwork.Collection.Name, request.Artwork.Collection.Description, request.Artwork.Collection.LogoImage, request.Artwork.Collection.FeatureImage, request.Artwork.Collection.BannerImage, request.Artwork.Collection.ExternalLink, user)
             {
                 Id = request.Artwork.Collection.Id
             };
-            var artwork = new Artwork(request.Artwork.Name, request.Artwork.Description, new Category(), auction, Marketstatus.Listed, collection) { Id = request.Artwork.Id };
-            //_artworks.Add(artwork);
-            await _dbContext.Set<Artwork>().AddAsync(artwork);
-            _artworks.Count();
+            var artwork = new Artwork(request.Artwork.Name, request.Artwork.Description, new Category("test","test","test"), auction, Marketstatus.Listed, collection);
+            _artworks.Add(artwork);
+            // await _dbContext.Set<Artwork>().AddAsync(artwork);
             await _dbContext.SaveChangesAsync();
             response.ArtworkId = artwork.Id;
             return response;
