@@ -10,6 +10,7 @@ namespace Hooop.Shared.Artwork
     {
         public class GetIndex
         {
+            public int ArtworkId { get; set; }
             public string SearchName { get; set; }
             public string Status { get; set; }
             public string Category { get; set; }

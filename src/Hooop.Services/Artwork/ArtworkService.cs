@@ -89,20 +89,42 @@ namespace Hooop.Services
             response.Artwork = await GetArtworkById(request.ArtworkId)
                 .Select(x => new ArtworkDTO.Detail
                 {
-                    // ook hier
+                    Id = x.Id,
+                    Name = x.Name,
+                    Description = x.Description,
                 })
                 .SingleOrDefaultAsync();
             return response;
         }
 
-        private IQueryable<Artwork> GetArtworkById(int artworkId) => _artworks.AsNoTracking().Where(p => p.Id == artworkId);
+        
 
         public async Task<ArtworkResponse.GetIndex> GetIndexAsync(ArtworkRequest.GetIndex request)
         {
             ArtworkResponse.GetIndex response = new();
+            var query = _artworks.AsQueryable().AsNoTracking();
+
+            if(!string.IsNullOrWhiteSpace(request.SearchName))
+                query = query.Where(x => x.Name.Contains(request.SearchName));
+
+            response.TotalAmount = query.Count();
+
+            query = query.Take(request.Amount);
+            query = query.Skip(request.Amount * request.Page);
+
+            query.OrderBy(x => x.Name);
+            response.Artworks = await query.Select(x => new ArtworkDTO.Index
+            {
+                Id = x.Id,
+                Name = x.Name
+
+            }).ToListAsync();
+
+
 
 
             return response;
         }
+        private IQueryable<Artwork> GetArtworkById(int artworkId) => _artworks.AsNoTracking().Where(p => p.Id == artworkId);
     }
 }

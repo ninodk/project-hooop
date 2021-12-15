@@ -11,7 +11,7 @@ namespace Hooop.Shared.Artwork
     {
         public class GetIndex
         {
-            public List<ArtworkDTO.Index> Artworks { get; set; } = new();
+            public List<ArtworkDTO.Index> Artworks { get; set; }
             public int TotalAmount { get; set; }
         }
 
