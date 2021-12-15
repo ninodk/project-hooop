@@ -1,0 +1,44 @@
+﻿<EditForm Model="@model" OnValidSubmit="@EditCategoryAsync">
+    <FluentValidationValidator />
+    <ValidationSummary />
+
+    <div class="field my-2">
+        <label class="label">Naam</label>
+        <div class="control">
+            <InputText class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" @bind-Value="model.Name" />
+        </div>
+    </div>
+    <div class="field my-2">
+        <label class="label">Foto</label>
+        <div class="border-gray-400 border p-8 rounded-md">
+            <div class="flex flex-col items-center">
+                <i class="fa fa-cloud upload fa-3x text-gray-200">
+                    @if (model.FeatureImage is not null)
+                    {
+                        <span class="">
+                            @model.FeatureImage;
+                        </span>
+                    }
+                    else
+                    {
+                        <img class="w-full h-16" src="/images/gallery.png" alt="icon foto upload" />
+                    }
+                </i>
+                <span class="">Selecteer een afbeelding</span>
+                <InputFile class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" @bind-Value="model.FeatureImage" />
+            </div>
+        </div>
+        <div class="control">
+        </div>
+    </div>
+    <div class="field my-2">
+        <label class="field">Beschrijving</label>
+        <div class="control">
+            <InputText class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" @bind-Value="model.Description" />
+        </div>
+    </div>
+    <div class="buttons my-2">
+        <button class="button rounded-full bg-yellow-900 px-3 py-2 text-white my-2" type="submit">Wijzigen</button>
+        <button @onclick="Sidepanel.Close" class="appearance-none button rounded-full bg-red-500 text-white px-3 py-2 my-2" type="reset">Annuleren</button>
+    </div>
+</EditForm>
