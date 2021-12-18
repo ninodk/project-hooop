@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Hooop.Shared.Collections
+﻿namespace Hooop.Shared.Collections
 {
     public static class CollectionRequest
     {

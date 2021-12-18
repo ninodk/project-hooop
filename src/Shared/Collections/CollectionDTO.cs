@@ -1,12 +1,5 @@
 ﻿using FluentValidation;
-using Hooop.Domain.Users;
-using Hooop.Shared.Artwork;
 using Hooop.Shared.User;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Hooop.Shared.Collections
 {
@@ -24,7 +17,7 @@ namespace Hooop.Shared.Collections
         }
         public class Detail : Index
         {
-            
+
             public string ExternalLink { get; set; }
             //public List<ArtworkDTO.Index> Artworks { get; set; } 
 
@@ -44,7 +37,7 @@ namespace Hooop.Shared.Collections
             public string LogoImage { get; set; }
             public string FeatureImage { get; set; }
             public string BannerImage { get; set; }
-            public UserDTO.Index User { get; set; }
+            public string Username { get; set; }
 
             public class Validator : AbstractValidator<Create>
             {
@@ -55,6 +48,6 @@ namespace Hooop.Shared.Collections
                 }
             }
         }
-        
+
     }
 }

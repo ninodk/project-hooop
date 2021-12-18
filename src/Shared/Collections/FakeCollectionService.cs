@@ -3,7 +3,6 @@ using Hooop.Domain.Common;
 using Hooop.Domain.Gallery;
 using Hooop.Domain.Users;
 using Hooop.Shared.Artwork;
-
 using System;
 using System.Collections.Generic;
 using System.Linq;
