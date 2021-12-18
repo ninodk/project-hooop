@@ -1,18 +1,13 @@
 ﻿@page "/collections/{Id:int}"
-@code {}
-<div class="flex flex-row-reverse py-2">
-    <div class="rounded-lg px-3 py-2 ml-1 bg-yellow-900 text-white hover:bg-yellow-800">
-        <AuthorizeView Roles="@Roles.Administrator">
-                    <a href="kunstwerkOnlinePublicatie" class="no-underline">
-                        <span>Item toevoegen</span>
-                    </a>
-                </AuthorizeView>
-    </div>
-    <div class="w-10 h-10 rounded-lg border-2 border-gray-400 hover:border-yellow-900 px-2 py-2 ml-1">
-        <button @onclick="OpenEditForm"><img src="/images/edit.png" /></button>
-    </div>
-</div>
 
+<AuthorizeView Roles="@Roles.Administrator">
+    <div class="flex flex-row-reverse py-2">
+        <button @onclick="NavigateToCreateArtwork" class="rounded-full px-3 py-2 ml-1 bg-yellow-900 text-white hover:bg-yellow-900">Item toevoegen</button>
+        <button @onclick="OpenEditForm" class="w-10 h-10 rounded-full border-2 border-gray-400 hover:border-yellow-900 px-2 py-2 ml-1">
+            <img src="/images/edit.png" />
+        </button>
+    </div>
+</AuthorizeView>
 <div class="flex flex-col items-center">
     @if (collection?.BannerImage is null)
     {

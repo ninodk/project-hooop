@@ -26,6 +26,10 @@ namespace Hooop.Client.Collections
         {
             NavigationManager.NavigateTo($"collections");
         }
+        private void NavigateToCreateArtwork()
+        {
+            NavigationManager.NavigateTo("kunstwerkOnlinePublicatie");
+        }
         private void OpenEditForm()
         {
             var callback = EventCallback.Factory.Create(this, NavigateToDetail);
