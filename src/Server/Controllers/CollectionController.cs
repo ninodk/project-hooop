@@ -1,18 +1,15 @@
 ﻿using Hooop.Shared.Collections;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 
 namespace Hooop.Server.Controllers
 {
-    [Route("api/[controller]")]
     [ApiController]
+    [Route("api/[controller]")]
     public class CollectionController : ControllerBase
     {
         private readonly ICollectionService collectionService;
+
         public CollectionController(ICollectionService collectionService)
         {
             this.collectionService = collectionService;
@@ -22,6 +19,30 @@ namespace Hooop.Server.Controllers
         public Task<CollectionResponse.GetIndex> GetIndexAsync([FromQuery] CollectionRequest.GetIndex request)
         {
             return collectionService.GetIndexAsync(request);
+        }
+
+        [HttpGet("{ProductId}")]
+        public Task<CollectionResponse.GetDetail> GetDetailAsync([FromRoute] CollectionRequest.GetDetail request)
+        {
+            return collectionService.GetDetailAsync(request);
+        }
+
+        [HttpDelete("{ProductId}")]
+        public Task DeleteAsync([FromRoute] CollectionRequest.Delete request)
+        {
+            return collectionService.DeleteAsync(request);
+        }
+
+        [HttpPost]
+        public Task<CollectionResponse.Create> CreateAsync([FromBody] CollectionRequest.Create request)
+        {
+            return collectionService.CreateAsync(request);
+        }
+
+        [HttpPut]
+        public Task<CollectionResponse.Edit> EditAsync([FromBody] CollectionRequest.Edit request)
+        {
+            return collectionService.EditAsync(request);
         }
     }
 }

@@ -11,19 +11,30 @@ namespace Hooop.Shared.Artwork
     {
         public class GetIndex
         {
-            public List<ArtworkDTO.Index> Artworks { get; set; } = new();
+            public List<ArtworkDTO.Index> Artworks { get; set; }
             public int TotalAmount { get; set; }
-        }
-
-
-        public class Create
-        {
-            public int Id { get; set; }
         }
 
         public class GetDetail
         {
             public ArtworkDTO.Detail Artwork { get; set; }
+        }
+
+        public class Delete
+        {
+        }
+
+
+
+        public class Create
+        {
+            public int ArtworkId { get; set; }
+            public Uri UploadUri { get; set; }
+        }
+
+        public class Edit
+        {
+            public int ArtworkId { get; set; }
         }
     }
 }

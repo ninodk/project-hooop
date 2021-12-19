@@ -5,6 +5,7 @@ using Hooop.Domain.Gallery;
 using Hooop.Domain.Users;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -17,7 +18,7 @@ namespace Hooop.Domain.Auctions
         public IReadOnlyList<Bid> Bids => _bids.AsReadOnly();
 
         public Money Price { get; set; }
-        public Artwork Artwork { get; set; }
+        //public Artwork Artwork { get; set; }
         public AuctionType AuctionType { get; set; }
         /*
          * enum AuctionStatus verdwijnt in de implementatie en wordt vervangen door property Marketstatus bij Artwork
