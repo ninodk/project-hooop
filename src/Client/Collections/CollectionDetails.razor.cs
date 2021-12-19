@@ -11,6 +11,7 @@ namespace Hooop.Client.Collections
     public partial class CollectionDetails
     {
         private CollectionDTO.Detail collection;
+        public bool IsRequestingDelete { get; set; } = false;
         [Parameter] public int Id { get; set; }
         [Inject] public ICollectionService CollectionService { get; set; }
         [Inject] public NavigationManager NavigationManager { get; set; }
@@ -22,7 +23,7 @@ namespace Hooop.Client.Collections
             collection = response.Collection;
             Console.WriteLine(collection.Name);
         }
-        private void NavigateToDetail()
+        private void NavigateToCollections()
         {
             NavigationManager.NavigateTo($"collections");
         }
@@ -32,13 +33,30 @@ namespace Hooop.Client.Collections
         }
         private void OpenEditForm()
         {
-            var callback = EventCallback.Factory.Create(this, NavigateToDetail);
+            var callback = EventCallback.Factory.Create(this, NavigateToCollections);
             var parameters = new Dictionary<string, object>
             {
                 { nameof(Edit.CollectionId), collection.Id },
                 { nameof(Edit.OnCollectionChanged), callback }
             };
             Sidepanel.Open<Edit>("Collectie", "Wijzigen", parameters);
+        }
+        private async Task DeleteCollectionAsync()
+        {
+            var request = new CollectionRequest.Delete
+            {
+                CollectionId = Id
+            };
+            await CollectionService.DeleteAsync(request);
+            NavigateToCollections();
+        }
+        private void RequestDelete()
+        {
+            IsRequestingDelete = true;
+        }
+        private void CancelDeleteRequest()
+        {
+            IsRequestingDelete = false;
         }
     }
 }

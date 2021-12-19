@@ -133,6 +133,12 @@ namespace Hooop.Shared.Collections
             return response;
 
         }
+        public async Task DeleteAsync(CollectionRequest.Delete request)
+        {
+            await Task.Delay(100);
+            var c = collections.SingleOrDefault(x => x.Id == request.CollectionId);
+            collections.Remove(c);
+        }
 
         /*
         public Task<CollectionDTO.Detail> GetDetailAsync(int collectionID)

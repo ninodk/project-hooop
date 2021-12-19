@@ -64,10 +64,6 @@ namespace Hooop.Server
         {
             if (env.IsDevelopment())
             {
-                //Dit is het snelste zonder migratie te werken
-                dbContext.Database.EnsureDeleted();
-                dbContext.Database.EnsureCreated();
-
                 app.UseDeveloperExceptionPage();
                 app.UseWebAssemblyDebugging();
                 app.UseSwagger();

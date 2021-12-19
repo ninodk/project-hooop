@@ -25,5 +25,11 @@
             public int CollectionId { get; set; }
             public CollectionDTO.Create Collection { get; set; }
         }
+        public class Delete
+        {
+            public int CollectionId { get; set; }
+        }
+
     }
+
 }

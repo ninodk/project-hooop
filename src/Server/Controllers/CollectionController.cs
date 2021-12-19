@@ -17,6 +17,7 @@ namespace Hooop.Server.Controllers
         {
             this.collectionService = collectionService;
         }
+
         [HttpGet]
         public Task<CollectionResponse.GetIndex> GetIndexAsync([FromQuery] CollectionRequest.GetIndex request)
         {
