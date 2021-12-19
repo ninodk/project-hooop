@@ -34,8 +34,9 @@ namespace Hooop.Services
 
             Auction auction = new Auction(new Money((decimal)model.prijs), (AuctionType)model.auctionType, AuctionStatus.Active, model.Startdatum, model.Einddatum);
 
-            var collection = await _collections.SingleOrDefaultAsync(c => c.Id == request.Artwork.CollectionId);
-            //1 veranderen door de gekozen categorie
+            //1 veranderen door de gekozen collectie wanneer collectie via de api draait
+            var collection = await _collections.SingleOrDefaultAsync(c => c.Id == 1);
+            //1 veranderen door de gekozen categorie wanneer categorie via de api draait
             var category = await _categories.SingleOrDefaultAsync(c => c.Id == 1);
 
             var artwork = _artworks.Add(new Artwork(model.Name, model.Description, category, auction, Marketstatus.Listed, collection));
@@ -79,9 +80,15 @@ namespace Hooop.Services
             response.Artwork = await GetArtworkById(request.ArtworkId)
                 .Select(x => new ArtworkDTO.Detail
                 {
+                    Description = x.Description,
                     Id = x.Id,
                     Name = x.Name,
-                    Description = x.Description,
+                    Price = (double)x.Auction.Price.Value,
+                    BeginDatum = x.Auction.StartDate,
+                    EindDatum = x.Auction.EndDate,
+                    AuctionType = x.Auction.AuctionType.ToString(),
+                    CollectieName = x.Collectie.Name,
+                    CollectieId = x.Collectie.Id
                 })
                 .SingleOrDefaultAsync();
             return response;
@@ -106,8 +113,8 @@ namespace Hooop.Services
             response.Artworks = await query.Select(x => new ArtworkDTO.Index
             {
                 Id = x.Id,
-                Name = x.Name
-
+                Name = x.Name,
+                Price = (double)x.Auction.Price.Value
             }).ToListAsync();
 
 
