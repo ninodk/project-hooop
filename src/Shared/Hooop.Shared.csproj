@@ -5,10 +5,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Hooop.Domain\Hooop.Domain.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
     <SupportedPlatform Include="browser" />
   </ItemGroup>
   <ItemGroup>
@@ -17,5 +13,8 @@
   <ItemGroup>
     <PackageReference Include="Bogus" Version="33.1.1" />
     <PackageReference Include="FluentValidation" Version="10.3.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Hooop.Domain\Hooop.Domain.csproj" />
   </ItemGroup>
 </Project>

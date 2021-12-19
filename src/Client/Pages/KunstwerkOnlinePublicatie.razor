@@ -218,7 +218,7 @@
 
         var responseCol = await CollectionService.GetDetailAsync(requestCol);
 
-        artwork.Collection = responseCol.Collection;
+        artwork.CollectionId = responseCol.Collection.Id;
 
         var response = await ArtService.CreateAsync(request);
         NavigationManager.NavigateTo("Kunstwerken");

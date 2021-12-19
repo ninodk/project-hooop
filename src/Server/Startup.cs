@@ -1,19 +1,17 @@
+using FluentValidation.AspNetCore;
+using Hooop.Persistence;
+using Hooop.Services;
+using Hooop.Shared.Artwork;
+using Hooop.Shared.Categories;
+using Hooop.Shared.Collections;
 using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.HttpsPolicy;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.ResponseCompression;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using System.Linq;
-using Hooop.Shared.Artwork;
-using Hooop.Services;
 using Microsoft.OpenApi.Models;
-using Hooop.Shared.Collections;
-using Hooop.Persistence;
-using Microsoft.EntityFrameworkCore;
 using System;
-using FluentValidation.AspNetCore;
 
 namespace Hooop.Server
 {
@@ -46,13 +44,17 @@ namespace Hooop.Server
                 options.EnableDetailedErrors();
                 options.EnableSensitiveDataLogging();
             });
-            services.AddScoped<IArtworkService, ArtworkService>();
-            services.AddControllers().AddFluentValidation(fv => fv.RegisterValidatorsFromAssemblyContaining<ArtworkDTO.Create.Validator>());
-            services.AddSwaggerGen(c => {
+
+            services.AddControllersWithViews().AddFluentValidation(fv => fv.RegisterValidatorsFromAssemblyContaining<ArtworkDTO.Create.Validator>());
+            services.AddSwaggerGen(c =>
+            {
                 c.CustomSchemaIds(x => $"{x.DeclaringType.Name}.{x.Name}");
                 c.SwaggerDoc("v1", new OpenApiInfo { Title = "Api", Version = "v1" });
             });
             services.AddRazorPages();
+            services.AddScoped<IArtworkService, ArtworkService>();
+            services.AddScoped<ICategoryService, FakeCategoryService>();
+            services.AddScoped<ICollectionService, FakeCollectionService>();
             services.AddCors(options => options.AddPolicy("AllowAllOrigins", builder => builder.AllowAnyOrigin()));
         }
 
@@ -60,7 +62,8 @@ namespace Hooop.Server
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ArtworkDbContext dbContext)
         {
-            if(env.IsDevelopment())
+
+            if (env.IsDevelopment())
             {
                 //Dit is het snelste zonder migratie te werken
                 dbContext.Database.EnsureDeleted();
@@ -69,7 +72,8 @@ namespace Hooop.Server
                 app.UseDeveloperExceptionPage();
                 app.UseWebAssemblyDebugging();
                 app.UseSwagger();
-                app.UseSwaggerUI(c => {
+                app.UseSwaggerUI(c =>
+                {
                     c.SwaggerEndpoint("/swagger/v1/swagger.json", "the api V1");
                 }
                 );

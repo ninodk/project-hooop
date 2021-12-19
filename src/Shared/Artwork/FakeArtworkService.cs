@@ -3,22 +3,16 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Bogus;
-using Hooop.Shared.Categories;
-using Hooop.Domain;
-using Hooop.Domain.Gallery;
-using Hooop.Domain.Auctions;
-using Hooop.Domain.Common;
-using Hooop.Shared.Collections;
-using Hooop.Domain.Users;
 
 namespace Hooop.Shared.Artwork
 {
-    public class FakeArtworkService : IArtworkService
+    public class FakeArtworkService
     {
-        private static readonly List<Domain.Gallery.Artwork> _artworks = new();
+        /*
+        ///private static readonly List<Artwork> _artworks = new();
         static FakeArtworkService()
         {
-            /*
+            
             var catId = 0;
             var categoryFaker = new Faker<CategoryDTO.Index>("nl")
                 .UseSeed(2021)
@@ -36,9 +30,10 @@ namespace Hooop.Shared.Artwork
 
             _artworks = artworkFaker.Generate(20);
         
-            */
+            
         }
 
+        
         public async Task<ArtworkResponse.GetIndex> GetIndexAsync(ArtworkRequest.GetIndex request)
         {
             await Task.Delay(100);
@@ -91,7 +86,7 @@ namespace Hooop.Shared.Artwork
 
             return response;
         }
-
+        
         public async Task<ArtworkResponse.GetDetail> GetDetailAsync(ArtworkRequest.GetDetail request)
         {
             await Task.Delay(100);
@@ -111,7 +106,7 @@ namespace Hooop.Shared.Artwork
 
             return response;
         }
-
+        
         public async Task<ArtworkResponse.Create> CreateAsync(ArtworkRequest.Create request)
         {
             await Task.Delay(100);
@@ -135,23 +130,24 @@ namespace Hooop.Shared.Artwork
                 );
 
             var collectie = model.Collection;
-            Collection collection = new Collection(collectie.Name, collectie.Description, collectie.LogoImage, collectie.FeatureImage, collectie.BannerImage, collectie.ExternalLink, user)
-            {
-                Id = collectie.Id
-            };
+            
+             Collection collection = new Collection(collectie.Name, collectie.Description, collectie.LogoImage, collectie.FeatureImage, collectie.BannerImage, collectie.ExternalLink, user)
+             {
+                 Id = collectie.Id
+             };
 
-            var artwork = new Domain.Gallery.Artwork(model.Name, model.Description, category, auction, Marketstatus.Listed, collection)
-            {
-                Id = _artworks.Count() + 1
-            };
+             var artwork = new Domain.Gallery.Artwork(model.Name, model.Description, category, auction, Marketstatus.Listed, collection)
+             {
+                 Id = _artworks.Count() + 1
+             };
 
-            _artworks.Add(artwork);
-            response.ArtworkId = artwork.Id;
+             _artworks.Add(artwork);
+             response.ArtworkId = artwork.Id;
 
-            return response;
+             return response;
         }
-
-        public async Task DeleteAsync(ArtworkRequest.Delete request)
+        
+            public async Task DeleteAsync(ArtworkRequest.Delete request)
         {
             throw new NotImplementedException();
         }
@@ -161,7 +157,7 @@ namespace Hooop.Shared.Artwork
             throw new NotImplementedException();
         }
 
-        /*
+        
         public async Task<Collection> CollectieOphalen (int collectieId)
         {
             await Task.Delay(100);
@@ -186,7 +182,8 @@ namespace Hooop.Shared.Artwork
 
             return new Collection(collectie2.Name, collectie2.Description, collectie2.LogoImage, collectie2.FeatureImage, collectie2.BannerImage, collectie2.ExternalLink, user);
         }
-    */
+    
+        */
     }
 
 }

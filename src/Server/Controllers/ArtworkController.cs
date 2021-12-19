@@ -1,9 +1,5 @@
 ﻿using Hooop.Shared.Artwork;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 
 namespace Hooop.Server.Controllers
@@ -25,13 +21,13 @@ namespace Hooop.Server.Controllers
             return artworkService.GetIndexAsync(request);
         }
 
-        [HttpGet("{ProductId}")]
+        [HttpGet("{ArtworkId}")]
         public Task<ArtworkResponse.GetDetail> GetDetailAsync([FromRoute] ArtworkRequest.GetDetail request)
         {
             return artworkService.GetDetailAsync(request);
         }
 
-        [HttpDelete("{ProductId}")]
+        [HttpDelete("{ArtworkId}")]
         public Task DeleteAsync([FromRoute] ArtworkRequest.Delete request)
         {
             return artworkService.DeleteAsync(request);

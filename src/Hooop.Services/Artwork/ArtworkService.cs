@@ -1,57 +1,47 @@
-﻿using Hooop.Shared.Artwork;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Hooop.Domain.Auctions;
+﻿using Hooop.Domain.Auctions;
 using Hooop.Domain.Common;
 using Hooop.Domain.Gallery;
 using Hooop.Domain.Users;
 using Hooop.Persistence;
+using Hooop.Shared.Artwork;
 using Microsoft.EntityFrameworkCore;
+using System;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace Hooop.Services
 {
     public class ArtworkService : IArtworkService
     {
-
-        private readonly ArtworkDbContext _dbContext;
-        private readonly DbSet<Artwork> _artworks;
-
         public ArtworkService(ArtworkDbContext dbContext)
         {
             _dbContext = dbContext;
             _artworks = dbContext.Artwork;
+            _categories = dbContext.Categories;
+            _collections = dbContext.Collections;
         }
+
+        private readonly ArtworkDbContext _dbContext;
+        private readonly DbSet<Artwork> _artworks;
+        private readonly DbSet<Category> _categories;
+        private readonly DbSet<Collection> _collections;
 
         public async Task<ArtworkResponse.Create> CreateAsync(ArtworkRequest.Create request)
         {
             ArtworkResponse.Create response = new();
-            Money prijs = new Money((decimal)request.Artwork.prijs);
-            AuctionStatus auctionStatus = AuctionStatus.Active;
-            var type = (AuctionType)request.Artwork.auctionType;
 
-            Auction auction = new Auction(prijs, type, auctionStatus, request.Artwork.Startdatum, request.Artwork.Einddatum);
-            var user = new Administrator(
-            new Username("Nino", "De Kerpel"),
-            new Address("Affligem", "Kerkweg 23", "1790", "Vlaams-Brabant", "Belgium"),
-            "nino.dekerpel@hooopgallery.com",
-            "+32492983964",
-            new DateTime(2000, 5, 3),
-            UserStatus.Active
-            );
-            Collection collection = new Collection(request.Artwork.Collection.Name, request.Artwork.Collection.Description, request.Artwork.Collection.LogoImage, request.Artwork.Collection.FeatureImage, request.Artwork.Collection.BannerImage, request.Artwork.Collection.ExternalLink, user)
-            {
-                Id = request.Artwork.Collection.Id
-            };
+            var model = request.Artwork;
 
-            var artwork = new Artwork(request.Artwork.Name, request.Artwork.Description, new Category("test", "test", "test"), auction, Marketstatus.Listed, collection);
+            Auction auction = new Auction(new Money((decimal)model.prijs), (AuctionType)model.auctionType, AuctionStatus.Active, model.Startdatum, model.Einddatum);
 
-            _artworks.Add(artwork);
-            // await _dbContext.Set<Artwork>().AddAsync(artwork);
+            var collection = await _collections.SingleOrDefaultAsync(c => c.Id == request.Artwork.CollectionId);
+            //1 veranderen door de gekozen categorie
+            var category = await _categories.SingleOrDefaultAsync(c => c.Id == 1);
+
+            var artwork = _artworks.Add(new Artwork(model.Name, model.Description, category, auction, Marketstatus.Listed, collection));
+
             await _dbContext.SaveChangesAsync();
-            response.ArtworkId = artwork.Id;
+            response.ArtworkId = artwork.Entity.Id;
             return response;
 
         }
@@ -67,7 +57,7 @@ namespace Hooop.Services
             ArtworkResponse.Edit response = new();
             var artwork = await GetArtworkById(request.ArtworkId).SingleOrDefaultAsync();
 
-            if(artwork is not null)
+            if (artwork is not null)
             {
                 var model = request.Artwork;
 
@@ -97,14 +87,14 @@ namespace Hooop.Services
             return response;
         }
 
-        
+
 
         public async Task<ArtworkResponse.GetIndex> GetIndexAsync(ArtworkRequest.GetIndex request)
         {
             ArtworkResponse.GetIndex response = new();
             var query = _artworks.AsQueryable().AsNoTracking();
 
-            if(!string.IsNullOrWhiteSpace(request.SearchName))
+            if (!string.IsNullOrWhiteSpace(request.SearchName))
                 query = query.Where(x => x.Name.Contains(request.SearchName));
 
             response.TotalAmount = query.Count();

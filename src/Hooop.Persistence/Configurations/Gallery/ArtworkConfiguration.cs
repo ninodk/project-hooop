@@ -19,7 +19,7 @@ namespace Hooop.Persistence.Configurations.Gallery
             builder.Property(p => p.Description).HasMaxLength(250).IsRequired();
             builder.Property(p => p.Marketstatus).IsRequired();
             builder.HasOne(p => p.Category).WithMany().IsRequired();
-            builder.HasOne(p => p.Auction).WithOne(p=>p.Artwork);
+           // builder.HasOne(p => p.Auction).WithOne();
           //  builder.HasOne(p => p.User).WithMany(p=>p.Artworks);
           //  builder.HasMany(p => p.Properties).WithMany(p=>p.n).IsRequired();
 

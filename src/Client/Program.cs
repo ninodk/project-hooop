@@ -13,6 +13,7 @@ using Hooop.Shared.Artwork;
 using Hooop.Shared.Collections;
 using Hooop.Shared.Categories;
 using Append.Blazor.Sidepanel;
+using Hooop.Client.Artwork;
 
 namespace Hooop.Client
 {
@@ -24,11 +25,12 @@ namespace Hooop.Client
             builder.RootComponents.Add<App>("#app");
             builder.Services.AddAuthorizationCore();
             builder.Services.AddScoped<AuthenticationStateProvider, FakeAuthenticationProvider>();
-            builder.Services.AddScoped<IArtworkService, FakeArtworkService>();
+            
             builder.Services.AddScoped<ICollectionService, FakeCollectionService>();
             builder.Services.AddScoped<ICategoryService, FakeCategoryService>();
             builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
             builder.Services.AddSidepanel();
+            builder.Services.AddScoped<IArtworkService, ArtworkService>();
             await builder.Build().RunAsync();
         }
     }

@@ -1,15 +1,6 @@
 ﻿using FluentValidation;
-using Hooop.Domain.Auctions;
-using Hooop.Domain.Common;
 using Hooop.Shared.Auction;
-using Hooop.Shared.Categories;
-using Hooop.Shared.Collections;
-using Hooop.Shared.User;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Hooop.Shared.Artwork
 {
@@ -50,8 +41,9 @@ namespace Hooop.Shared.Artwork
             //public int Id { get; internal set; }
             public Object foto { get; set; }
             public int CollectionId { get; set; }
-            public CollectionDTO.Detail Collection { get; set; }
-            public AuctionDTO.Detail Auction { get; set; }
+            public int CategoryId { get; set; }
+            //public CollectionDTO.Detail Collection { get; set; }
+            //public AuctionDTO.Detail Auction { get; set; }
 
             public Create()
             {
