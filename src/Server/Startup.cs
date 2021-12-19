@@ -1,5 +1,6 @@
 using FluentValidation.AspNetCore;
 using Hooop.Persistence;
+using Hooop.Persistence.Data;
 using Hooop.Services;
 using Hooop.Shared.Artwork;
 using Hooop.Shared.Categories;
@@ -55,20 +56,17 @@ namespace Hooop.Server
             services.AddScoped<IArtworkService, ArtworkService>();
             services.AddScoped<ICategoryService, FakeCategoryService>();
             services.AddScoped<ICollectionService, FakeCollectionService>();
+            services.AddScoped<HoopDataInitializer>();
             services.AddCors(options => options.AddPolicy("AllowAllOrigins", builder => builder.AllowAnyOrigin()));
         }
 
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
-        public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ArtworkDbContext dbContext)
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ArtworkDbContext dbContext, HoopDataInitializer init)
         {
 
             if (env.IsDevelopment())
             {
-                //Dit is het snelste zonder migratie te werken
-                //dbContext.Database.EnsureDeleted();
-                //dbContext.Database.EnsureCreated();
-
                 app.UseDeveloperExceptionPage();
                 app.UseWebAssemblyDebugging();
                 app.UseSwagger();
@@ -84,6 +82,8 @@ namespace Hooop.Server
                 // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
+
+            init.SeedData();
 
             app.UseHttpsRedirection();
             app.UseRouting();
