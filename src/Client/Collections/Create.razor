@@ -1,11 +1,12 @@
-﻿@page "/collections/create"
+﻿@*
+@page "/collections/create"
 @attribute [Authorize(Roles = "Administrator")]
 
 
 @code {
 
 }
-
+*@
 <EditForm Model="@collection" OnValidSubmit="@CreateCollectionAsync">
     <FluentValidationValidator />
     <ValidationSummary />
