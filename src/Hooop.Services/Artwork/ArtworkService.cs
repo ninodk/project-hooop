@@ -35,7 +35,7 @@ namespace Hooop.Services
             Auction auction = new Auction(new Money((decimal)model.prijs), (AuctionType)model.auctionType, AuctionStatus.Active, model.Startdatum, model.Einddatum);
 
             //1 veranderen door de gekozen collectie wanneer collectie via de api draait
-            var collection = await _collections.SingleOrDefaultAsync(c => c.Id == 1);
+            var collection = await _collections.SingleOrDefaultAsync(c => c.Id == request.Artwork.CollectionId);
             //1 veranderen door de gekozen categorie wanneer categorie via de api draait
             var category = await _categories.SingleOrDefaultAsync(c => c.Id == 1);
 

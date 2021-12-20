@@ -33,14 +33,16 @@ namespace Hooop.Client.Collections
             throw new NotImplementedException();
         }
 
-        public Task<CollectionResponse.GetDetail> GetDetailAsync(CollectionRequest.GetDetail request)
+        public async Task<CollectionResponse.GetDetail> GetDetailAsync(CollectionRequest.GetDetail request)
         {
-            throw new NotImplementedException();
+            var response = await client.GetFromJsonAsync<CollectionResponse.GetDetail>($"{endpoint}/{request.CollectionId}");
+            return response;
         }
 
-        public Task<CollectionResponse.GetIndex> GetIndexAsync(CollectionRequest.GetIndex request)
+        public async Task<CollectionResponse.GetIndex> GetIndexAsync(CollectionRequest.GetIndex request)
         {
-            throw new NotImplementedException();
+            var response = await client.GetFromJsonAsync<CollectionResponse.GetIndex>($"{endpoint}");
+            return response;
         }
 
         public async Task<CollectionResponse.GetList> GetListAsync()

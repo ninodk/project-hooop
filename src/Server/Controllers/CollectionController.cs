@@ -1,5 +1,6 @@
 ﻿using Hooop.Shared.Collections;
 using Microsoft.AspNetCore.Mvc;
+using System;
 using System.Threading.Tasks;
 
 namespace Hooop.Server.Controllers
@@ -21,13 +22,13 @@ namespace Hooop.Server.Controllers
             return collectionService.GetIndexAsync(request);
         }
 
-        [HttpGet("{ProductId}")]
+        [HttpGet("{CollectionId}")]
         public Task<CollectionResponse.GetDetail> GetDetailAsync([FromRoute] CollectionRequest.GetDetail request)
         {
             return collectionService.GetDetailAsync(request);
         }
 
-        [HttpDelete("{ProductId}")]
+        [HttpDelete("{CollectionId}")]
         public Task DeleteAsync([FromRoute] CollectionRequest.Delete request)
         {
             return collectionService.DeleteAsync(request);
@@ -48,6 +49,7 @@ namespace Hooop.Server.Controllers
         [HttpGet("list")]
         public Task<CollectionResponse.GetList> GetListAsync()
         {
+            Console.WriteLine("IN LIST");
             return collectionService.GetListAsync();
         }
     }

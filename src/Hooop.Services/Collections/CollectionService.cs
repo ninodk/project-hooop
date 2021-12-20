@@ -57,14 +57,38 @@ namespace Hooop.Services.Collections
             throw new NotImplementedException();
         }
 
-        public Task<CollectionResponse.GetDetail> GetDetailAsync(CollectionRequest.GetDetail request)
+        public async Task<CollectionResponse.GetDetail> GetDetailAsync(CollectionRequest.GetDetail request)
         {
-            throw new NotImplementedException();
+            Console.WriteLine("4e " + request.CollectionId);
+            CollectionResponse.GetDetail response = new();
+            response.Collection = _collections.Select(x => new CollectionDTO.Detail
+            {
+                Id = x.Id,
+                Name = x.Name,
+                Description = x.Description,
+                LogoImage = x.LogoImage,
+                FeatureImage = x.FeatureImage,
+                BannerImage = x.BannerImage,
+                ExternalLink = x.ExternalLink,
+                Username = x.User.GetUsername(),
+            }).SingleOrDefault(x => x.Id == request.CollectionId);
+            return response;
         }
 
-        public Task<CollectionResponse.GetIndex> GetIndexAsync(CollectionRequest.GetIndex request)
+        public async Task<CollectionResponse.GetIndex> GetIndexAsync(CollectionRequest.GetIndex request)
         {
-            throw new NotImplementedException();
+            CollectionResponse.GetIndex response = new();
+            response.Collections = _collections.Select(x => new CollectionDTO.Index
+            {
+                Id = x.Id,
+                Name = x.Name,
+                Description = x.Description,
+                LogoImage = x.LogoImage,
+                FeatureImage = x.FeatureImage,
+                BannerImage = x.BannerImage,
+                Username = x.User.GetUsername(),
+            }).ToList();
+            return response;
         }
 
         public async Task<CollectionResponse.GetList> GetListAsync()
@@ -78,5 +102,7 @@ namespace Hooop.Services.Collections
 
             return response;
         }
+
+        private IQueryable<Collection> GetCollectionById(int collectionId) => _collections.AsNoTracking().Where(p => p.Id == collectionId);
     }
 }
