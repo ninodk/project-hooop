@@ -1,5 +1,6 @@
 ﻿using Hooop.Shared.Collections;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Web;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -9,7 +10,7 @@ namespace Hooop.Client.Collections
     {
         [Inject] public ICollectionService CollectionService { get; set; }
         private List<CollectionDTO.Index> collections;
-        public bool IsRequestingAdd { get; set; } = false;
+        public bool IsRequestingAdd { get; set; }
         protected override async Task OnInitializedAsync()
         {
             CollectionRequest.GetIndex request = new();
@@ -20,5 +21,10 @@ namespace Hooop.Client.Collections
         {
             IsRequestingAdd = true;
         }
+        private void CancelAddRequest(MouseEventArgs e)
+        {
+            IsRequestingAdd = false;
+        }
+        
     }
 }
