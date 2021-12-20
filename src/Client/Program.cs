@@ -15,6 +15,7 @@ using Hooop.Shared.Categories;
 using Append.Blazor.Sidepanel;
 using Hooop.Client.Ordering;
 using Hooop.Client.Artwork;
+using Hooop.Client.Collections;
 
 namespace Hooop.Client
 {
@@ -27,13 +28,14 @@ namespace Hooop.Client
             builder.Services.AddAuthorizationCore();
             builder.Services.AddScoped<AuthenticationStateProvider, FakeAuthenticationProvider>();
             
-            builder.Services.AddScoped<ICollectionService, FakeCollectionService>();
+            
             builder.Services.AddScoped<ICategoryService, FakeCategoryService>();
             builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
             builder.Services.AddSidepanel();
             builder.Services.AddScoped<Cart>();
 
             builder.Services.AddScoped<IArtworkService, ArtworkService>();
+            builder.Services.AddScoped<ICollectionService, CollectionService>();
             await builder.Build().RunAsync();
         }
     }

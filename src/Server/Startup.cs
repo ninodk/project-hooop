@@ -14,6 +14,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.OpenApi.Models;
 using System;
 using Stripe;
+using Hooop.Services.Collections;
 
 namespace Hooop.Server
 {
@@ -62,7 +63,7 @@ namespace Hooop.Server
             services.AddRazorPages();
             services.AddScoped<IArtworkService, ArtworkService>();
             services.AddScoped<ICategoryService, FakeCategoryService>();
-            services.AddScoped<ICollectionService, FakeCollectionService>();
+            services.AddScoped<ICollectionService, CollectionService>();
             services.AddScoped<HoopDataInitializer>();
             services.AddCors(options => options.AddPolicy("AllowAllOrigins", builder => builder.AllowAnyOrigin()));
         }
