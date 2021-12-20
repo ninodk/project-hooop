@@ -13,6 +13,7 @@ using Hooop.Shared.Collections;
 using Hooop.Persistence;
 using Microsoft.EntityFrameworkCore;
 using System;
+using Stripe;
 
 namespace Hooop.Server
 {
@@ -31,6 +32,8 @@ namespace Hooop.Server
 
         public void ConfigureServices(IServiceCollection services)
         {
+            //stripe globaal
+            StripeConfiguration.ApiKey = Configuration["Stripe: SecretKey"];
             // for microsoftsql change UseMySql to UseSQL
             //Blobstorage gaat ook via hier zijn
             services.AddDbContext<ArtworkDbContext>(options =>
@@ -47,8 +50,6 @@ namespace Hooop.Server
                 options.EnableDetailedErrors();
                 options.EnableSensitiveDataLogging();
             });
-
-
 
             services.AddControllersWithViews();
             services.AddRazorPages();

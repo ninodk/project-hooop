@@ -23,6 +23,11 @@ namespace Hooop.Client.Ordering
             NotifyCartChanged();
         }
 
+        public List<Item> GetItem()
+        {
+            return items;
+        }
+
         public void RemoveItem(Item item)
         {
             items.Remove(item);
