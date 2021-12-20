@@ -1,42 +1,42 @@
 ﻿@page "/kunstwerkOnlinePublicatie"
 @using Hooop.Shared.Artwork
 @inject IArtworkService ArtService
-@inject ICollectionService ColService 
+@inject ICollectionService ColService
 
-    <!--<div class="bg-indigo-600">
-        <div class="max-w-7xl mx-auto py-3 px-3 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between flex-wrap">
-                <div class="w-0 flex-1 flex items-center">
-                    <span class="flex p-2 rounded-lg bg-indigo-800">-->
-                        <!-- Heroicon name: outline/speakerphone -->
-                        <!--<svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
-                        </svg>
-                    </span>
-                    <p class="ml-3 font-medium text-white truncate">
-                        <span class="md:hidden">
-                            Enkel titel, omschrijving, begin en einddatum en prijs werkt.
-                        </span>
-                        <span class="hidden md:inline">
-                            Enkel titel, omschrijving, begin en einddatum en prijs werkt.
-                        </span>
-                    </p>
-                </div>
-                <div class="order-2 flex-shrink-0 sm:order-3 sm:ml-3">
-                    <button type="button" class="-mr-1 flex p-2 rounded-md hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-white sm:-mr-2">
-                        <span class="sr-only">Dismiss</span>-->
-                        <!-- Heroicon name: outline/x -->
-                        <!--<svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                        </svg>
-                    </button>
-                </div>
+<!--<div class="bg-indigo-600">
+    <div class="max-w-7xl mx-auto py-3 px-3 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between flex-wrap">
+            <div class="w-0 flex-1 flex items-center">
+                <span class="flex p-2 rounded-lg bg-indigo-800">-->
+<!-- Heroicon name: outline/speakerphone -->
+<!--<svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+        </svg>
+    </span>
+    <p class="ml-3 font-medium text-white truncate">
+        <span class="md:hidden">
+            Enkel titel, omschrijving, begin en einddatum en prijs werkt.
+        </span>
+        <span class="hidden md:inline">
+            Enkel titel, omschrijving, begin en einddatum en prijs werkt.
+        </span>
+    </p>
+</div>
+<div class="order-2 flex-shrink-0 sm:order-3 sm:ml-3">
+    <button type="button" class="-mr-1 flex p-2 rounded-md hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-white sm:-mr-2">
+        <span class="sr-only">Dismiss</span>-->
+<!-- Heroicon name: outline/x -->
+<!--<svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
             </div>
         </div>
-    </div>-->
+    </div>
+</div>-->
 
 <EditForm Model="@artwork" OnValidSubmit="@CreateArtworkAsync">
-    <FluentValidationValidator/>
+    <FluentValidationValidator />
     <div class="min-w-full m-10 min-h-full">
         <div>
             <h1 class="text-xl font-semibold">Nieuw kunstwerk aanmaken</h1>
@@ -72,8 +72,12 @@
 
         <label class="pt-4">Kies Collectie</label>
         <div class="w-4/6 flex flex-row min-h-full my-3 space-x-3">
-            <button @onclick="collectieAanmakenClicked" type="button" class="w-24 h-24 border-2 border-gray-400 hover:border-yellow-800 bg-transparent hover:text-yellow-800 font-semibold rounded-md">Aanmaken</button>
+            <button @onclick="(() => ShowCreateComponent = true)" type="button" class="w-24 h-24 border-2 border-gray-400 hover:border-yellow-800 bg-transparent hover:text-yellow-800 font-semibold rounded-md">Aanmaken</button>
             <button @onclick="collectieKiezenClicked" type="button" class="w-24 h-24 border-2 border-gray-400 hover:border-yellow-800 bg-transparent hover:text-yellow-800 font-semibold rounded-md">Kies collectie</button>
+            @if (ShowCreateComponent)
+            {
+                <CreateCollection OnClickCallback="@CompleteAddRequest"></CreateCollection>
+            }
         </div>
 
         <div>
@@ -81,15 +85,15 @@
             {
                 <InputSelect @bind-Value="artwork.CollectionId">
                     @if (collections is null)
+                    {
+                    <option>Geen bestaande collecties gevonden.</option>
+                    }
+                    else
+                    @foreach (var collectie in collections)
                         {
-                        <option>Geen bestaande collecties gevonden.</option>
+                        <option value="@collectie.Id">@collectie.Name</option>
                         }
-                        else
-                        @foreach (var collectie in collections)
-                            {
-                            <option value="@collectie.Id">@collectie.Name</option>
-                            }
-                </InputSelect>
+            </InputSelect>
             }
         </div>
 
@@ -165,19 +169,25 @@
     [Inject] ICollectionService CollectionService { get; set; }
     [Inject] public ISidepanelService Sidepanel { get; set; }
 
+
     private bool veiling;
     private bool vastePrijs;
 
     private bool collectieAanmaken;
     private bool collectieKiezen;
 
+    private bool ShowCreateComponent { get; set; } = false;
     private void collectieAanmakenClicked()
     {
         collectieAanmaken = true;
         collectieKiezen = false;
-        Sidepanel.Open<CreateCollection>("Collectie", "Aanmaken");
+        //Sidepanel.Open<CreateCollection>("Collectie", "Aanmaken");
     }
-
+    private void CompleteAddRequest(MouseEventArgs e)
+    {
+        ShowCreateComponent = false;
+        NavigationManager.NavigateTo("kunstwerkOnlinePublicatie");
+    }
     private async Task collectieKiezenClicked()
     {
         collectieKiezen = true;
@@ -202,9 +212,9 @@
     private async Task CreateArtworkAsync()
     {
         ArtworkRequest.Create request = new()
-        {
-            Artwork = artwork
-        };
+            {
+                Artwork = artwork
+            };
 
         if (vastePrijs)
             artwork.auctionType = 1;
@@ -212,9 +222,9 @@
             artwork.auctionType = 2;
 
         CollectionRequest.GetDetail requestCol = new()
-        {
-            CollectionId = artwork.CollectionId
-        };
+            {
+                CollectionId = artwork.CollectionId
+            };
 
         var responseCol = await CollectionService.GetDetailAsync(requestCol);
 

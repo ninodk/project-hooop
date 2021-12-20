@@ -19,8 +19,9 @@ namespace Hooop.Client.Collections.Components
             {
                 Collection = collection
             };
+            await OnClickCallback.InvokeAsync();
             var response = await CollectionService.CreateAsync(request);
-            NavigationManager.NavigateTo($"collections/{response.CollectionId}");
+            //NavigationManager.NavigateTo($"collections/{response.CollectionId}");
         }
     }
 }

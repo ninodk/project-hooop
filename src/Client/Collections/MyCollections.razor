@@ -22,7 +22,7 @@ else
                     <button @onclick="AddButtonPressed">Toevoegen</button>
                     @if (IsRequestingAdd)
                     {
-                        <CreateCollection OnClickCallback="@CancelAddRequest"></CreateCollection>
+                        <CreateCollection OnClickCallback="@CompleteAddRequest"></CreateCollection>
                     }
                 </AuthorizeView>
             </div>

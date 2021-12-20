@@ -11,5 +11,6 @@ namespace Hooop.Client.Collections.Components
         {
             NavigationManager.NavigateTo($"collections/{collection.Id}");
         }
+
     }
 }
