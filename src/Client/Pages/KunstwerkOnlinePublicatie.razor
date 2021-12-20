@@ -212,9 +212,9 @@
     private async Task CreateArtworkAsync()
     {
         ArtworkRequest.Create request = new()
-            {
-                Artwork = artwork
-            };
+        {
+            Artwork = artwork
+        };
 
         if (vastePrijs)
             artwork.auctionType = 1;
@@ -222,9 +222,9 @@
             artwork.auctionType = 2;
 
         CollectionRequest.GetDetail requestCol = new()
-            {
-                CollectionId = artwork.CollectionId
-            };
+        {
+            CollectionId = artwork.CollectionId
+        };
 
         var responseCol = await CollectionService.GetDetailAsync(requestCol);
 

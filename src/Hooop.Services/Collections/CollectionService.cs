@@ -67,9 +67,16 @@ namespace Hooop.Services.Collections
             throw new NotImplementedException();
         }
 
-        public Task<CollectionResponse.GetList> GetListAsync()
+        public async Task<CollectionResponse.GetList> GetListAsync()
         {
-            throw new NotImplementedException();
+            CollectionResponse.GetList response = new();
+            response.CollectionList = _collections.Select(x => new CollectionDTO.List
+            {
+                Id = x.Id,
+                Name = x.Name,
+            }).ToList();
+
+            return response;
         }
     }
 }

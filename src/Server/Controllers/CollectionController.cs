@@ -44,5 +44,11 @@ namespace Hooop.Server.Controllers
         {
             return collectionService.EditAsync(request);
         }
+
+        [HttpGet("list")]
+        public Task<CollectionResponse.GetList> GetListAsync()
+        {
+            return collectionService.GetListAsync();
+        }
     }
 }

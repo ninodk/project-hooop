@@ -43,9 +43,10 @@ namespace Hooop.Client.Collections
             throw new NotImplementedException();
         }
 
-        public Task<CollectionResponse.GetList> GetListAsync()
+        public async Task<CollectionResponse.GetList> GetListAsync()
         {
-            throw new NotImplementedException();
+            var response = await client.GetFromJsonAsync<CollectionResponse.GetList>($"{endpoint}/list");
+            return response;
         }
     }
 }
