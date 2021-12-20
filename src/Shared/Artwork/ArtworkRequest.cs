@@ -10,6 +10,7 @@ namespace Hooop.Shared.Artwork
     {
         public class GetIndex
         {
+            public int ArtworkId { get; set; }
             public string SearchName { get; set; }
             public string Status { get; set; }
             public string Category { get; set; }
@@ -21,14 +22,29 @@ namespace Hooop.Shared.Artwork
 
         }
 
+        public class GetDetail
+        {
+            public int ArtworkId { get; set; }
+        }
+
+        public class Delete
+        {
+            public int ArtworkId { get; set; }
+        }
+
         public class Create
         {
             public ArtworkDTO.Create Artwork { get; set; }
         }
 
-        public class GetDetail
+
+
+
+
+        public class Edit
         {
-            public int Id { get; set; }
+            public int ArtworkId { get; set; }
+            public ArtworkDTO.Mutate Artwork { get; set; }
         }
     }
 }

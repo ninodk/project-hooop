@@ -2,6 +2,7 @@
 using Hooop.Shared.Categories;
 using Microsoft.AspNetCore.Components;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Hooop.Client.Categories
@@ -21,5 +22,6 @@ namespace Hooop.Client.Categories
         {
             Sidepanel.Open<Create>("Categorie", "Toevoegen");
         }
+        
     }
 }

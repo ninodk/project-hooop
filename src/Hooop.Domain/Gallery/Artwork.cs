@@ -5,6 +5,7 @@ using Hooop.Domain.Events;
 using Hooop.Domain.Users;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -23,7 +24,7 @@ namespace Hooop.Domain.Gallery
         public Category Category { get; set; }
         public Auction Auction { get; set; }
         public Marketstatus Marketstatus { get; set; }
-        public User User { get; set; }
+        //public User User { get; set; }
         public Collection Collectie { get; set; }
         
 
@@ -31,6 +32,7 @@ namespace Hooop.Domain.Gallery
         {
 
         }
+        /*
         public Artwork(string name, string description, Category category, Auction auction, Marketstatus marketstatus, User user)
         {
             Name = Guard.Against.Null(name, nameof(name));
@@ -40,7 +42,7 @@ namespace Hooop.Domain.Gallery
             Marketstatus = Guard.Against.Null(marketstatus, nameof(marketstatus));
             User = Guard.Against.Null(user, nameof(user));
         }
-
+        */
         public Artwork(string name, string description, int id)
         {
             Name = name;

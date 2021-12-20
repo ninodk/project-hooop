@@ -66,5 +66,28 @@ namespace Hooop.Shared.Categories
             response.CategoryId = category.Id;
             return response;
         }
+        public async Task<CategoryResponse.Edit> EditAsync(CategoryRequest.Edit request)
+        {
+            await Task.Delay(100);
+            CategoryResponse.Edit response = new();
+            var category = categories.SingleOrDefault(x => x.Id == request.CategoryId);
+            var model = request.Category;
+
+            //Mogelijk methode Product.Edit kan hier gebruikt worden
+            category.Name = model.Name;
+            category.FeatureImage = model.FeatureImage;
+            category.Description = model.Description;
+
+            response.CategoryId = category.Id;
+            return response;
+        }
+
+        public async Task DeleteAsync(CategoryRequest.Delete request)
+        {
+            await Task.Delay(100);
+            var p = categories.SingleOrDefault(x => x.Id == request.CategoryId);
+            categories.Remove(p);
+        }
+
     }
 }

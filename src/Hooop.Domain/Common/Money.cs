@@ -24,5 +24,10 @@ namespace Hooop.Domain.Common
         }
         public static implicit operator decimal(Money money) => money.Value;
         public static implicit operator Money(decimal value) => new Money(value);
+
+        public static explicit operator double(Money v)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

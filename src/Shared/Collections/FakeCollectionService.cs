@@ -1,13 +1,11 @@
-﻿using Bogus;
+﻿
 using Hooop.Domain.Common;
 using Hooop.Domain.Gallery;
 using Hooop.Domain.Users;
 using Hooop.Shared.Artwork;
-
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace Hooop.Shared.Collections
@@ -85,7 +83,7 @@ namespace Hooop.Shared.Collections
         {
             await Task.Delay(100);
             CollectionResponse.Create response = new();
-            
+
             var model = request.Collection;
             var user = new Administrator(
                 new Username("Nino", "De Kerpel"),
@@ -95,12 +93,12 @@ namespace Hooop.Shared.Collections
                 new DateTime(2000, 5, 3),
                 UserStatus.Active
                 );
-            var collection = new Collection(model.Name, model.Description, model.LogoImage, model.FeatureImage, model.BannerImage, model.ExternalLink, user )
+            var collection = new Collection(model.Name, model.Description, model.LogoImage, model.FeatureImage, model.BannerImage, model.ExternalLink, user)
             {
                 Id = collections.Max(x => x.Id) + 1
             };
             collections.Add(collection);
-            response.CollectionId = collection.Id; 
+            response.CollectionId = collection.Id;
             return response;
         }
 
@@ -116,27 +114,52 @@ namespace Hooop.Shared.Collections
 
             return response;
         }
+        public async Task<CollectionResponse.Edit> EditAsync(CollectionRequest.Edit request)
+        {
+            await Task.Delay(100);
+            CollectionResponse.Edit response = new();
+            var collection = collections.SingleOrDefault(x => x.Id == request.CollectionId);
+            var model = request.Collection;
+
+            collection.Name = model.Name;
+            collection.Description = model.Description;
+            collection.ExternalLink = model.ExternalLink;
+            collection.LogoImage = model.LogoImage;
+            collection.FeatureImage = model.FeatureImage;
+            collection.BannerImage = model.BannerImage;
+            //collection.User = model.User;
+            response.CollectionId = collection.Id;
+            return response;
+
+        }
+        public async Task DeleteAsync(CollectionRequest.Delete request)
+        {
+            await Task.Delay(100);
+            var c = collections.SingleOrDefault(x => x.Id == request.CollectionId);
+            collections.Remove(c);
+        }
+
         /*
-        public Task<CollectionDTO.Detail> GetDetailAsync(int collectionID)
-        {
-            return Task.FromResult(_collections.Single(x => x.Id == collectionID));
-        }
+public Task<CollectionDTO.Detail> GetDetailAsync(int collectionID)
+{
+   return Task.FromResult(_collections.Single(x => x.Id == collectionID));
+}
 
-        
 
-        public Task<IEnumerable<CollectionDTO.Index>> GetIndexAsync()
-        {
-            return Task.FromResult(_collections.Select(x => new CollectionDTO.Index
-            {
-                Id = x.Id,
-                Name = x.Name,
-                Description = x.Description,
-                FeatureImage = x.FeatureImage,
-                BannerImage = x.BannerImage,
-            }));
-        }
-        */
 
-        
+public Task<IEnumerable<CollectionDTO.Index>> GetIndexAsync()
+{
+   return Task.FromResult(_collections.Select(x => new CollectionDTO.Index
+   {
+       Id = x.Id,
+       Name = x.Name,
+       Description = x.Description,
+       FeatureImage = x.FeatureImage,
+       BannerImage = x.BannerImage,
+   }));
+}
+*/
+
+
     }
 }

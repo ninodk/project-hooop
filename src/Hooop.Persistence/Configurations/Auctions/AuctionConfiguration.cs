@@ -23,7 +23,7 @@ namespace Hooop.Persistence.Configurations.Auctions
                     .IsRequired();
             }).Navigation(p => p.Price).IsRequired();
            
-            builder.HasOne(a => a.Artwork).WithOne(x=>x.Auction).HasForeignKey<Artwork>(x=>x.Id);
+            //builder.HasOne(a => a.Artwork).WithOne(x=>x.Auction).HasForeignKey<Artwork>(x=>x.Id);
             builder.Property(a => a.AuctionStatus).IsRequired();
             builder.Property(a => a.AuctionType).IsRequired();
             builder.Property(a => a.StartDate).IsRequired();

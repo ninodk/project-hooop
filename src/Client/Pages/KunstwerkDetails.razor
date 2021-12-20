@@ -269,7 +269,7 @@ else
 
     protected override async Task OnInitializedAsync()
     {
-        ArtworkRequest.GetDetail request = new() { Id = id };
+        ArtworkRequest.GetDetail request = new() { ArtworkId = id };
         var response = await ArtService.GetDetailAsync(request);
         artwork = response.Artwork;
     }

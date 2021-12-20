@@ -18,7 +18,6 @@ namespace Hooop.Client.Collections
             };
             var response = await CollectionService.CreateAsync(request);
             NavigationManager.NavigateTo($"collections");
-            
         }
     }
 }
