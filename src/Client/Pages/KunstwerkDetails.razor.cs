@@ -36,6 +36,9 @@ namespace Hooop.Client.Pages
         [Inject] public NavigationManager NavigationManager { get; set; }
         private List<BidDTO.Index> bids;
 
+        private bool isBuying;
+        private bool isBidding;
+
         protected override async Task OnInitializedAsync()
         {
             ArtworkRequest.GetDetail request = new() { ArtworkId = id };
@@ -81,6 +84,26 @@ namespace Hooop.Client.Pages
             var responseArt = await ArtworkService.EditAsync(requestArt);
             NavigationManager.NavigateTo("/Kunstwerken");
             //NavigationManager.NavigateTo("/Kunstwerken/" + response.Id);
+        }
+
+        private void Bidding()
+        {
+            isBidding = true;
+        }
+
+        private void CancelBidding()
+        {
+            isBidding = false;
+        }
+
+        private void Buying()
+        {
+            isBuying = true;
+        }
+
+        private void CancelBuying()
+        {
+            isBuying = false;
         }
     }
 }
