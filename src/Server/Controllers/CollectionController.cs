@@ -49,7 +49,6 @@ namespace Hooop.Server.Controllers
         [HttpGet("list")]
         public Task<CollectionResponse.GetList> GetListAsync()
         {
-            Console.WriteLine("IN LIST");
             return collectionService.GetListAsync();
         }
     }

@@ -102,7 +102,5 @@ namespace Hooop.Services.Collections
 
             return response;
         }
-
-        private IQueryable<Collection> GetCollectionById(int collectionId) => _collections.AsNoTracking().Where(p => p.Id == collectionId);
     }
 }

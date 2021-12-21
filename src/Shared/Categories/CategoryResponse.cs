@@ -20,6 +20,10 @@ namespace Hooop.Shared.Categories
         {
             public int CategoryId { get; set; }
         }
+        public class GetList
+        {
+            public List<CategoryDTO.List> CategoryList { get; set; }
+        }
         public class Edit
         {
             public int CategoryId { get; set; }

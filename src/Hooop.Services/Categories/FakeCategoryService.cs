@@ -89,5 +89,9 @@ namespace Hooop.Shared.Categories
             categories.Remove(p);
         }
 
+        public Task<CategoryResponse.GetList> GetListAsync()
+        {
+            throw new NotImplementedException();
+        }
     }
 }
