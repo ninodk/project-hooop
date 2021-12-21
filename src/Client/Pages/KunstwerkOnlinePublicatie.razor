@@ -74,6 +74,7 @@
         <div class="w-4/6 flex flex-row min-h-full my-3 space-x-3">
             <button @onclick="(() => ShowCreateComponent = true)" type="button" class="w-24 h-24 border-2 border-gray-400 hover:border-yellow-800 bg-transparent hover:text-yellow-800 font-semibold rounded-md">Aanmaken</button>
             <button @onclick="collectieKiezenClicked" type="button" class="w-24 h-24 border-2 border-gray-400 hover:border-yellow-800 bg-transparent hover:text-yellow-800 font-semibold rounded-md">Kies collectie</button>
+            
             @if (ShowCreateComponent)
             {
                 <CreateCollection OnClickCallback="@CompleteAddRequest"></CreateCollection>
@@ -83,16 +84,15 @@
         <div>
             @if (collectieKiezen)
             {
-                <InputSelect @bind-Value="artwork.CollectionId">
-                    @if (collections is null)
+            <InputSelect @bind-Value="artwork.CollectionId">
+                <option value="0" disabled>Select...</option>
+                @if (collections is not null)
+                {
+                @foreach (var collectie in collections)
                     {
-                    <option>Geen bestaande collecties gevonden.</option>
-                    }
-                    else
-                    @foreach (var collectie in collections)
-                        {
-                        <option value="@collectie.Id">@collectie.Name</option>
-                        }
+                    <option value="@collectie.Id" @onselect="() => artwork.CollectionId = collectie.Id">@collectie.Name @collectie.Id</option>
+                }
+                }
             </InputSelect>
             }
         </div>
@@ -181,18 +181,18 @@
     {
         collectieAanmaken = true;
         collectieKiezen = false;
-        //Sidepanel.Open<CreateCollection>("Collectie", "Aanmaken");
     }
-    private void CompleteAddRequest(MouseEventArgs e)
+    private async Task CompleteAddRequest(MouseEventArgs e)
     {
         ShowCreateComponent = false;
         NavigationManager.NavigateTo("kunstwerkOnlinePublicatie");
+        var response = await CollectionService.GetListAsync();
+        collections = response.CollectionList;
     }
     private async Task collectieKiezenClicked()
     {
         collectieKiezen = true;
         collectieAanmaken = false;
-        Sidepanel.Close();
         var response = await CollectionService.GetListAsync();
         collections = response.CollectionList;
     }
@@ -225,10 +225,11 @@
         {
             CollectionId = artwork.CollectionId
         };
-
+        Console.WriteLine(requestCol.CollectionId);
+        Console.WriteLine(artwork.CollectionId);
         var responseCol = await CollectionService.GetDetailAsync(requestCol);
 
-        artwork.CollectionId = responseCol.Collection.Id;
+        //artwork.CollectionId = responseCol.Collection.Id;
 
         var response = await ArtService.CreateAsync(request);
         NavigationManager.NavigateTo("Kunstwerken");
