@@ -13,6 +13,12 @@ namespace Hooop.Shared.Categories
             public string FeatureImage { get; set; }
         }
 
+        public class List
+        {
+            public int Id { get; set; }
+            public string Name { get; set; }
+        }
+
         public class Detail : Index
         {
             public string Description { get; set; }
