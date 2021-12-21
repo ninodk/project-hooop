@@ -44,9 +44,17 @@ namespace Hooop.Services.Property
             throw new NotImplementedException();
         }
 
-        public Task<PropertyResponse.GetIndex> GetIndexAsync(PropertyRequest.GetIndex request)
+        public async Task<PropertyResponse.GetIndex> GetIndexAsync(PropertyRequest.GetIndex request)
         {
-            throw new NotImplementedException();
+            PropertyResponse.GetIndex response = new();
+            response.Properties = _properties.Where(x => x.ArtworkId == request.ArtworkId).Select(x => new PropertyDTO.Index
+            {
+                Id = x.Id,
+                Eigenschap = x.Eigenschap,
+                Unit = x.Unit,
+                ArtworkId = x.ArtworkId
+            }).ToList();
+            return response;
         }
     }
 }

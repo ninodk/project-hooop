@@ -20,12 +20,6 @@ namespace Hooop.Shared.Property
             public PropertyDTO.Create Property { get; set; }
             public int ArtworkId { get; set; }
         }
-        public class GetList
-        {
-            public int ArtworkId { get; set; }
-            public string Name { get; set; }
-            public string Unit { get; set; }
-        }
         public class Edit
         {
             public int ArtworkId { get; set; }

@@ -17,12 +17,6 @@ namespace Hooop.Shared.Property
             public int ArtworkId { get; set; }
         }
 
-        public class List
-        {
-            public string Eigenschap { get; set; }
-            public string Unit { get; set; }
-        }
-
         public class Create
         {
             public string Eigenschap { get; set; }

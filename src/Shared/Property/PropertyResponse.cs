@@ -17,10 +17,6 @@ namespace Hooop.Shared.Property
         {
             public int PropertyId { get; set; }
         }
-        public class GetList
-        {
-            public List<PropertyDTO.List> PropertyList { get; set; }
-        }
         public class Edit
         {
             public int PropertyId { get; set; }

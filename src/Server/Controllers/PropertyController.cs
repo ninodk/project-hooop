@@ -23,5 +23,11 @@ namespace Hooop.Server.Controllers
         {
             return propertyService.CreateAsync(request);
         }
+
+        [HttpGet("{ArtworkId}")]
+        public Task<PropertyResponse.GetIndex> GetIndexAsync([FromRoute] PropertyRequest.GetIndex request)
+        {
+            return propertyService.GetIndexAsync(request);
+        }
     }
 }

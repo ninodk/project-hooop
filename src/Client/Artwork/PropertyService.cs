@@ -33,9 +33,10 @@ namespace Hooop.Client.Artwork
             throw new NotImplementedException();
         }
 
-        public Task<PropertyResponse.GetIndex> GetIndexAsync(PropertyRequest.GetIndex request)
+        public async Task<PropertyResponse.GetIndex> GetIndexAsync(PropertyRequest.GetIndex request)
         {
-            throw new NotImplementedException();
+            var response = await client.GetFromJsonAsync<PropertyResponse.GetIndex>($"{endpoint}/{request.ArtworkId}");
+            return response;
         }
     }
 }
