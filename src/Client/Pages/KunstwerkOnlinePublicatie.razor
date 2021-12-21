@@ -70,106 +70,107 @@
         </div>
 
         <label class="pt-4">Kies Categorie</label>
-        <InputSelect @bind-Value="artwork.CategoryId">
-            <option value="0" disabled>Select...</option>
-            @if (categories is not null)
-            {
-                @foreach (var categorie in categories)
+        <div class="w-4/6 flex flex-row min-h-full my-3 space-x-3">
+            <InputSelect @bind-Value="artwork.CategoryId">
+                <option value="0" disabled>Select...</option>
+                @if (categories is not null)
                 {
-                    <option value="@categorie.Id" @onselect="() => artwork.CategoryId = categorie.Id">@categorie.Name @categorie.Id</option>
+                    @foreach (var categorie in categories)
+                    {
+                        <option value="@categorie.Id" @onselect="() => artwork.CategoryId = categorie.Id">@categorie.Name @categorie.Id</option>
+                    }
                 }
-            }
-        </InputSelect>
+            </InputSelect>
+            </div>
+            <label class="pt-4">Kies Collectie</label>
+            <div class="w-4/6 flex flex-row min-h-full my-3 space-x-3">
+                <button @onclick="(() => ShowCreateComponent = true)" type="button" class="w-24 h-24 border-2 border-gray-400 hover:border-yellow-800 bg-transparent hover:text-yellow-800 font-semibold rounded-md">Aanmaken</button>
+                <button @onclick="collectieKiezenClicked" type="button" class="w-24 h-24 border-2 border-gray-400 hover:border-yellow-800 bg-transparent hover:text-yellow-800 font-semibold rounded-md">Kies collectie</button>
 
-        <label class="pt-4">Kies Collectie</label>
-        <div class="w-4/6 flex flex-row min-h-full my-3 space-x-3">
-            <button @onclick="(() => ShowCreateComponent = true)" type="button" class="w-24 h-24 border-2 border-gray-400 hover:border-yellow-800 bg-transparent hover:text-yellow-800 font-semibold rounded-md">Aanmaken</button>
-            <button @onclick="collectieKiezenClicked" type="button" class="w-24 h-24 border-2 border-gray-400 hover:border-yellow-800 bg-transparent hover:text-yellow-800 font-semibold rounded-md">Kies collectie</button>
+                @if (ShowCreateComponent)
+                {
+                    <CreateCollection OnClickCallback="@CompleteAddRequest"></CreateCollection>
+                }
+            </div>
 
-            @if (ShowCreateComponent)
-            {
-                <CreateCollection OnClickCallback="@CompleteAddRequest"></CreateCollection>
-            }
-        </div>
-
-        <div>
-            @if (collectieKiezen)
-            {
-                <InputSelect @bind-Value="artwork.CollectionId">
-                    <option value="0" disabled>Select...</option>
-                    @if (collections is not null)
-                        {
-                        @foreach (var collectie in collections)
+            <div>
+                @if (collectieKiezen)
+                {
+                    <InputSelect @bind-Value="artwork.CollectionId">
+                        <option value="0" disabled>Select...</option>
+                        @if (collections is not null)
                             {
-                            <option value="@collectie.Id" @onselect="() => artwork.CollectionId = collectie.Id">@collectie.Name @collectie.Id</option>
+                            @foreach (var collectie in collections)
+                                {
+                                <option value="@collectie.Id" @onselect="() => artwork.CollectionId = collectie.Id">@collectie.Name @collectie.Id</option>
+                                }
                             }
-                        }
-                </InputSelect>
+                    </InputSelect>
+                }
+            </div>
+
+            <label class="pt-4">Eigenschappen</label>
+            <div class="flex flex-row space-x-5 w-2/5 my-3">
+                <input class="appearance-none border-b-2 rounded py-2 px-3 text-grey-darker w-1/4" placeholder="vb. Afmeting" type="text">
+                <input class="appearance-none border-b-2 rounded py-2 px-3 text-grey-darker w-1/4" placeholder="vb. M" type="text">
+            </div>
+
+            <label class="font-bold pt-4">Op de marktplaats plaatsen</label>
+            <div class="w-4/6 flex flex-row min-h-full my-3 space-x-3">
+                <button @onclick="vastePrijsClicked" type="button" class="w-24 h-24 border-2 border-gray-400 hover:border-yellow-800 bg-transparent hover:text-yellow-800 font-semibold rounded-md">Vaste prijs</button>
+                <button @onclick="veilingClicked" type="button" class="w-24 h-24 border-2 border-gray-400 hover:border-yellow-800 bg-transparent hover:text-yellow-800 font-semibold rounded-md">Veiling</button>
+            </div>
+
+            @if (vastePrijs)
+            {
+                <label class="font-bold pt-4">Startdatum</label>
+                <div class="relative my-3">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <svg class="w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg>
+                    </div>
+                    <InputDate TValue="DateTime" @bind-Value="artwork.Startdatum" class="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-auto pl-10 p-2.5" />
+                    <ValidationMessage For="@(() => artwork.Startdatum)" />
+                </div>
+
+                <label class="font-bold pt-4">Prijs</label>
+                <div class="w-4/6 my-3">
+                    <InputNumber TValue="double" @bind-Value="artwork.prijs" class="appearance-none border rounded py-2 px-3 text-grey-darker w-auto" placeholder="Voeg de prijs in voor één item" type="text" />
+                    <ValidationMessage For="@(() => artwork.prijs)" />
+                </div>
             }
-        </div>
 
-        <label class="pt-4">Eigenschappen</label>
-        <div class="flex flex-row space-x-5 w-2/5 my-3">
-            <input class="appearance-none border-b-2 rounded py-2 px-3 text-grey-darker w-1/4" placeholder="vb. Afmeting" type="text">
-            <input class="appearance-none border-b-2 rounded py-2 px-3 text-grey-darker w-1/4" placeholder="vb. M" type="text">
-        </div>
-
-        <label class="font-bold pt-4">Op de marktplaats plaatsen</label>
-        <div class="w-4/6 flex flex-row min-h-full my-3 space-x-3">
-            <button @onclick="vastePrijsClicked" type="button" class="w-24 h-24 border-2 border-gray-400 hover:border-yellow-800 bg-transparent hover:text-yellow-800 font-semibold rounded-md">Vaste prijs</button>
-            <button @onclick="veilingClicked" type="button" class="w-24 h-24 border-2 border-gray-400 hover:border-yellow-800 bg-transparent hover:text-yellow-800 font-semibold rounded-md">Veiling</button>
-        </div>
-
-        @if (vastePrijs)
-        {
-            <label class="font-bold pt-4">Startdatum</label>
-            <div class="relative my-3">
-                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <svg class="w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg>
+            @if (veiling)
+            {
+                <label class="font-bold pt-4">Startdatum</label>
+                <div class="relative my-3">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <svg class="w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg>
+                    </div>
+                    <InputDate TValue="DateTime" @bind-Value="artwork.Startdatum" class="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-auto pl-10 p-2.5" />
+                    <ValidationMessage For="@(() => artwork.Startdatum)" />
                 </div>
-                <InputDate TValue="DateTime" @bind-Value="artwork.Startdatum" class="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-auto pl-10 p-2.5" />
-                <ValidationMessage For="@(() => artwork.Startdatum)" />
-            </div>
 
-            <label class="font-bold pt-4">Prijs</label>
-            <div class="w-4/6 my-3">
-                <InputNumber TValue="double" @bind-Value="artwork.prijs" class="appearance-none border rounded py-2 px-3 text-grey-darker w-auto" placeholder="Voeg de prijs in voor één item" type="text" />
-                <ValidationMessage For="@(() => artwork.prijs)" />
-            </div>
-        }
-
-        @if (veiling)
-        {
-            <label class="font-bold pt-4">Startdatum</label>
-            <div class="relative my-3">
-                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <svg class="w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg>
+                <label class="font-bold pt-4">Einddatum</label>
+                <div class="relative my-3">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <svg class="w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg>
+                    </div>
+                    <InputDate TValue="DateTime" @bind-Value="artwork.Einddatum" class="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-auto pl-10 p-2.5" />
+                    <ValidationMessage For="@(() => artwork.Einddatum)" />
                 </div>
-                <InputDate TValue="DateTime" @bind-Value="artwork.Startdatum" class="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-auto pl-10 p-2.5" />
-                <ValidationMessage For="@(() => artwork.Startdatum)" />
-            </div>
 
-            <label class="font-bold pt-4">Einddatum</label>
-            <div class="relative my-3">
-                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <svg class="w-5 h-5 text-gray-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"></path></svg>
+                <label class="font-bold pt-4">Prijs</label>
+                <div class="w-4/6 my-3">
+                    <InputNumber TValue="double" @bind-Value="artwork.prijs" class="appearance-none border rounded py-2 px-3 text-grey-darker w-auto" placeholder="Voeg de prijs in voor één item" type="text" />
+                    <ValidationMessage For="@(() => artwork.prijs)" />
                 </div>
-                <InputDate TValue="DateTime" @bind-Value="artwork.Einddatum" class="bg-gray-50 border border-gray-300 text-gray-900 sm:text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-auto pl-10 p-2.5" />
-                <ValidationMessage For="@(() => artwork.Einddatum)" />
-            </div>
+            }
 
-            <label class="font-bold pt-4">Prijs</label>
-            <div class="w-4/6 my-3">
-                <InputNumber TValue="double" @bind-Value="artwork.prijs" class="appearance-none border rounded py-2 px-3 text-grey-darker w-auto" placeholder="Voeg de prijs in voor één item" type="text" />
-                <ValidationMessage For="@(() => artwork.prijs)" />
-            </div>
-        }
+            <button type="submit" class="bg-yellow-900 hover:bg-gray-100 text-white font-semibold py-2 px-4 border rounded shadow">
+                Bevestig
+            </button>
 
-        <button type="submit" class="bg-yellow-900 hover:bg-gray-100 text-white font-semibold py-2 px-4 border rounded shadow">
-            Bevestig
-        </button>
-
-    </div>
+        </div>
 </EditForm>
 
 @code {
@@ -193,10 +194,8 @@
 
     protected override async Task OnInitializedAsync()
     {
-        Console.WriteLine("ON INIT");
         var response = await CategoryService.GetListAsync();
         categories = response.CategoryList;
-        Console.WriteLine(categories.Count());
     }
     private void collectieAanmakenClicked()
     {
