@@ -41,7 +41,6 @@ namespace Hooop.Shared.Artwork
             public Object foto { get; set; }
             public int CollectionId { get; set; }
             public int CategoryId { get; set; }
-            //public Dictionary<string, string> Eigenschappen { get; set; }
 
             public Create()
             {

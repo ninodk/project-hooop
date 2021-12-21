@@ -114,7 +114,7 @@
         @if (properties.Count() != 0)
         {
             <div class="flex flex-row space-x-5 w-2/5 my-3">
-                <table class="table-auto">
+                <table class="table-auto w-full">
                     <tr>
                         <th>Naam</th>
                         <th>Unit</th>
@@ -130,11 +130,13 @@
             </div>
         }
 
-        <div class="flex flex-row space-x-5 w-2/5 my-3">
-            <InputText @bind-Value="property.Name" class="appearance-none border-b-2 rounded py-2 px-3 text-grey-darker w-1/4" placeholder="vb. Afmeting" type="text" />
-            <InputText @bind-Value="property.Unit" class="appearance-none border-b-2 rounded py-2 px-3 text-grey-darker w-1/4" placeholder="vb. M" type="text" />
-            <button @onclick="PropertyAanmakenClicked" type="button" class="w-24 h-24 border-2 border-gray-400 hover:border-yellow-800 bg-transparent hover:text-yellow-800 font-semibold rounded-md">toevoegen</button>
-        </div>
+    <div class="flex flex-row space-x-5 w-2/5 my-3">
+        <InputText @bind-Value="property.Name" class="appearance-none border-b-2 rounded py-2 px-3 text-grey-darker w-1/4" placeholder="vb. Afmeting" />
+        <ValidationMessage For="@(() => property.Name)" />
+        <InputText @bind-Value="property.Unit" class="appearance-none border-b-2 rounded py-2 px-3 text-grey-darker w-1/4" placeholder="vb. M" />
+        <ValidationMessage For="@(() => property.Unit)" />
+        <button @onclick="PropertyAanmakenClicked" type="button" class="w-24 h-24 border-2 border-gray-400 hover:border-yellow-800 bg-transparent hover:text-yellow-800 font-semibold rounded-md">toevoegen</button>
+    </div>
 
         <label class="font-bold pt-4">Op de marktplaats plaatsen</label>
         <div class="w-4/6 flex flex-row min-h-full my-3 space-x-3">
@@ -230,8 +232,11 @@
 
     private void PropertyAanmakenClicked()
     {
-        properties.Add(property);
-        property = new();
+        if(!String.IsNullOrEmpty(property.Name) && !String.IsNullOrEmpty(property.Unit))
+        {
+            properties.Add(property);
+            property = new();
+        }
     }
 
     private async Task CompleteAddRequest(MouseEventArgs e)
