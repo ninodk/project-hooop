@@ -67,6 +67,8 @@ namespace Hooop.Shared.Artwork
                     RuleFor(x => x.Einddatum)
                         .NotEmpty().WithMessage("De einddatum van een veiling mag niet leeg zijn.")
                         .GreaterThan(x => x.Startdatum).WithMessage("De einddatum van een veiling moet na de begindatum van een veiling vallen.");
+                    RuleFor(x => x.CategoryId)
+                        .NotEmpty().WithMessage("Gelieve een categorie te kiezen");
                 }
             }
         }

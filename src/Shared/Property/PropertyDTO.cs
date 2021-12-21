@@ -12,33 +12,35 @@ namespace Hooop.Shared.Property
         public class Index
         {
             public int Id { get; set; }
-            public string Name { get; set; }
+            public string Eigenschap { get; set; }
             public string Unit { get; set; }
             public int ArtworkId { get; set; }
         }
 
         public class List
         {
-            public string Name { get; set; }
+            public string Eigenschap { get; set; }
             public string Unit { get; set; }
         }
 
         public class Create
         {
-            public string Name { get; set; }
+            public string Eigenschap { get; set; }
             public string Unit { get; set; }
             public int ArtworkId { get; set; }
-        }
 
-        public class Validator : AbstractValidator<Create>
-        {
-            public Validator()
+            public class Validator : AbstractValidator<Create>
             {
-                RuleFor(x => x.Name)
-                    .Empty().WithMessage("Naam mag niet leeg zijn");
-                RuleFor(x => x.Unit)
-                    .Empty().WithMessage("De unit mag niet leeg zijn.");
+                public Validator()
+                {
+                    RuleFor(y => y.Eigenschap)
+                        .NotEmpty().WithMessage("Eigenschap mag niet leeg zijn");
+                    RuleFor(y => y.Unit)
+                        .NotEmpty().WithMessage("De unit mag niet leeg zijn.");
+                }
             }
         }
+
+        
     }
 }

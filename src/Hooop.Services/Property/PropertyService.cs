@@ -26,7 +26,7 @@ namespace Hooop.Services.Property
             PropertyResponse.Create response = new();
 
             var model = request.Property;
-            var property = _properties.Add(new Hooop.Domain.Gallery.Property(model.Name, model.Unit, request.ArtworkId));
+            var property = _properties.Add(new Hooop.Domain.Gallery.Property(model.Eigenschap, model.Unit, request.ArtworkId));
           
             await _dbContext.SaveChangesAsync();
 
