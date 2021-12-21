@@ -78,7 +78,7 @@
                 {
                     @foreach (var categorie in categories)
                     {
-                        <option value="@categorie.Id" @onselect="() => artwork.CategoryId = categorie.Id">@categorie.Name @categorie.Id</option>
+                        <option value="@categorie.Id" @onselect="() => artwork.CategoryId = categorie.Id">@categorie.Name</option>
                     }
                 }
             </InputSelect>
@@ -104,7 +104,7 @@
                         {
                         @foreach (var collectie in collections)
                             {
-                            <option value="@collectie.Id" @onselect="() => artwork.CollectionId = collectie.Id">@collectie.Name @collectie.Id</option>
+                            <option value="@collectie.Id" @onselect="() => artwork.CollectionId = collectie.Id">@collectie.Name</option>
                             }
                         }
                 </InputSelect>

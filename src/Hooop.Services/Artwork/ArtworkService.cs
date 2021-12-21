@@ -86,7 +86,9 @@ namespace Hooop.Services
                     EindDatum = x.Auction.EndDate,
                     AuctionType = x.Auction.AuctionType.ToString(),
                     CollectieName = x.Collectie.Name,
-                    CollectieId = x.Collectie.Id
+                    CollectieId = x.Collectie.Id,
+                    CategoryNaam = x.Category.Name,
+                    CategoryId = x.Category.Id
                 })
                 .SingleOrDefaultAsync();
             return response;
