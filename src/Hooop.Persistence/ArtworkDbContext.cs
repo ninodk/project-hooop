@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 using Hooop.Persistence.Configurations.Auctions;
 using Hooop.Persistence.Configurations.Gallery;
 using Hooop.Domain.Users;
+using Hooop.Domain.Events;
 
 namespace Hooop.Persistence
 {
@@ -17,6 +18,7 @@ namespace Hooop.Persistence
         public DbSet<Artwork> Artwork { get; set; }
         public DbSet<User> Users { get; set; }
         public DbSet<Collection> Collections { get; set; }
+        public DbSet<Bid> Bids { get; set; }
 
         public ArtworkDbContext(DbContextOptions<ArtworkDbContext> options) : base(options)
         {

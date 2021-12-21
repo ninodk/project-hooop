@@ -10,13 +10,13 @@ namespace Hooop.Shared.Auction
 
         }
 
-        public class Detail
+        public class Detail : Index
         {
-            public double prijs { get; set; }
-            public string auctionType { get; set; }
-            public string auctionStatus { get; set; }
-            public DateTime startDatum { get; set; }
-            public DateTime eindDatum { get; set; }
+            public double Price { get; set; }
+            public int AuctionType { get; set; }
+            public int AuctionStatus { get; set; }
+            public DateTime StartDate { get; set; }
+            public DateTime EndDate { get; set; }
         }
     }
 }

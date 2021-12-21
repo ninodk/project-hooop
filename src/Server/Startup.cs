@@ -5,6 +5,7 @@ using Hooop.Services;
 using Hooop.Shared.Artwork;
 using Hooop.Shared.Categories;
 using Hooop.Shared.Collections;
+using Hooop.Shared.Bid;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.EntityFrameworkCore;
@@ -16,6 +17,7 @@ using System;
 using Stripe;
 using Hooop.Services.Collections;
 using Hooop.Services.Categories;
+using Hooop.Services.Bid;
 
 namespace Hooop.Server
 {
@@ -54,6 +56,7 @@ namespace Hooop.Server
             });
 
             services.AddControllersWithViews().AddFluentValidation(fv => fv.RegisterValidatorsFromAssemblyContaining<ArtworkDTO.Create.Validator>());
+            services.AddControllersWithViews().AddFluentValidation(fv => fv.RegisterValidatorsFromAssemblyContaining<BidDTO.Create.Validator>());
             services.AddControllersWithViews();
             services.AddRazorPages();
             services.AddSwaggerGen(c =>
@@ -65,6 +68,7 @@ namespace Hooop.Server
             services.AddScoped<IArtworkService, ArtworkService>();
             services.AddScoped<ICategoryService, CategoryService>();
             services.AddScoped<ICollectionService, CollectionService>();
+            services.AddScoped<IBidService, BidService>();
             services.AddScoped<HoopDataInitializer>();
             services.AddCors(options => options.AddPolicy("AllowAllOrigins", builder => builder.AllowAnyOrigin()));
         }

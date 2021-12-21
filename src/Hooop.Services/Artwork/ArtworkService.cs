@@ -60,7 +60,7 @@ namespace Hooop.Services
             {
                 var model = request.Artwork;
 
-
+                artwork.Auction.Price = new Money((decimal)model.Price);
 
                 // hier moet er nog vanalles gebeuren
 

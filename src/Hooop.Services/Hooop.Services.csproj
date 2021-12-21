@@ -19,6 +19,7 @@
     <PackageReference Include="SendGrid" Version="9.25.1" />
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="Auction\" />
     <Folder Include="Common\" />
   </ItemGroup>
 </Project>

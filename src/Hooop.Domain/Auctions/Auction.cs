@@ -47,6 +47,9 @@ namespace Hooop.Domain.Auctions
             EndDate = endDate;
         }
 
-
+        public void AddBid(Bid b)
+        {
+            _bids.Add(b);
+        }
     }
 }
