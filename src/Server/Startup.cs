@@ -16,6 +16,8 @@ using System;
 using Stripe;
 using Hooop.Services.Collections;
 using Hooop.Services.Categories;
+using Hooop.Services.Property;
+using Hooop.Shared.Property;
 
 namespace Hooop.Server
 {
@@ -65,6 +67,7 @@ namespace Hooop.Server
             services.AddScoped<IArtworkService, ArtworkService>();
             services.AddScoped<ICategoryService, CategoryService>();
             services.AddScoped<ICollectionService, CollectionService>();
+            services.AddScoped<IPropertyService, PropertyService>();
             services.AddScoped<HoopDataInitializer>();
             services.AddCors(options => options.AddPolicy("AllowAllOrigins", builder => builder.AllowAnyOrigin()));
         }

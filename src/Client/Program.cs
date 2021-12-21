@@ -17,6 +17,7 @@ using Hooop.Client.Ordering;
 using Hooop.Client.Artwork;
 using Hooop.Client.Collections;
 using Hooop.Client.Categories;
+using Hooop.Shared.Property;
 
 namespace Hooop.Client
 {
@@ -38,6 +39,7 @@ namespace Hooop.Client
             builder.Services.AddScoped<IArtworkService, ArtworkService>();
             builder.Services.AddScoped<ICategoryService, CategoryService>();
             builder.Services.AddScoped<ICollectionService, CollectionService>();
+            builder.Services.AddScoped<IPropertyService, PropertyService>();
             await builder.Build().RunAsync();
         }
     }

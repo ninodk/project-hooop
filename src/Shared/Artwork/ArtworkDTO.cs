@@ -1,6 +1,9 @@
 ﻿using FluentValidation;
 using Hooop.Shared.Auction;
+using Hooop.Shared.Categories;
+using Hooop.Shared.Property;
 using System;
+using System.Collections.Generic;
 
 namespace Hooop.Shared.Artwork
 {
@@ -16,7 +19,7 @@ namespace Hooop.Shared.Artwork
 
         public class Detail : Index
         {
-            // public CategoryDTO.Index Category { get; set; }
+            public CategoryDTO.Index Category { get; set; }
             public AuctionDTO.Detail Auction { get; set; }
             public string Description { get; set; }
             public DateTime BeginDatum { get; set; }
@@ -35,12 +38,10 @@ namespace Hooop.Shared.Artwork
             public double prijs { get; set; }
             public string auctionStatus { get; set; }
             public int auctionType { get; set; }
-            //public int Id { get; internal set; }
             public Object foto { get; set; }
             public int CollectionId { get; set; }
             public int CategoryId { get; set; }
-            //public CollectionDTO.Detail Collection { get; set; }
-            //public AuctionDTO.Detail Auction { get; set; }
+            //public Dictionary<string, string> Eigenschappen { get; set; }
 
             public Create()
             {

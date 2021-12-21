@@ -17,6 +17,7 @@ namespace Hooop.Persistence
         public DbSet<Artwork> Artwork { get; set; }
         public DbSet<User> Users { get; set; }
         public DbSet<Collection> Collections { get; set; }
+        public DbSet<Property> Properties { get; set; }
 
         public ArtworkDbContext(DbContextOptions<ArtworkDbContext> options) : base(options)
         {
