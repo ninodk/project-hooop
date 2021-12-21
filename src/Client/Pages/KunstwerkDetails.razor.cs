@@ -6,6 +6,7 @@ using Hooop.Shared.Bid;
 using System.Collections.Generic;
 using System;
 using System.Threading.Tasks;
+using Hooop.Shared.Order;
 
 namespace Hooop.Client.Pages
 {
@@ -16,6 +17,7 @@ namespace Hooop.Client.Pages
         [Inject] public ISidepanelService Sidepanel { get; set; }
         [Inject] public IArtworkService ArtworkService { get; set; }
         [Inject] public IBidService BidService { get; set; }
+        [Inject] public IOrderService OrderService { get; set; }
         protected override void OnInitialized()
         {
             Cart.OnCartChanged += StateHasChanged;
@@ -35,6 +37,7 @@ namespace Hooop.Client.Pages
         [Parameter] public int id { get; set; }
         [Inject] public NavigationManager NavigationManager { get; set; }
         private List<BidDTO.Index> bids;
+        private OrderDTO.Create order = new();
 
         private bool isBuying;
         private bool isBidding;
@@ -52,9 +55,57 @@ namespace Hooop.Client.Pages
 
         private BidDTO.Create bod = new();
 
-        private void koopNuClicked()
+        private async void koopNuClicked()
         {
+            //NavigationManager.NavigateTo("/Winkelwagen");
 
+            //DIT ZOU OP EEN ORDER PAGE MOETEN KOMEN
+            order.Address = new AddressDTO.Index
+            {
+                Street = "Langestraat",
+                City = "Affligem",
+                Postalcode = "1790",
+                Province = "Vlaams-Brabant",
+                Country = "België"
+            };
+            order.DeliveryOption = 0;
+            order.DeliveryDate = DateTime.Now.AddDays(14);
+            var orderItem = new OrderItemDTO.Index
+            {
+                Artwork = artwork,
+                Quantity = 1
+            };
+            var orderLine = new OrderLineDTO.Detail
+            {
+                Id = 1234,
+                OrderItem = orderItem
+            };
+            order.OrderLines = new();
+            order.OrderLines.Add(orderLine);
+            order.Artwork = artwork;
+
+            OrderRequest.Create request = new()
+            {
+                Order = order
+            };
+
+            var responseOrder = await OrderService.CreateAsync(request);
+
+            var model = new ArtworkDTO.Mutate
+            {
+                Price = artwork.Price,
+                AuctionStatus = 2
+            };
+
+            ArtworkRequest.Edit requestArt = new()
+            {
+                ArtworkId = artwork.Id,
+                Artwork = model
+
+            };
+            var responseArt = await ArtworkService.EditAsync(requestArt);
+
+            NavigationManager.NavigateTo("/Kunstwerken");
         }
 
         private async void bodClicked()

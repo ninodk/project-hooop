@@ -16,7 +16,7 @@ namespace Hooop.Services
         public ArtworkService(ArtworkDbContext dbContext)
         {
             _dbContext = dbContext;
-            _artworks = dbContext.Artwork;
+            _artworks = dbContext.Artworks;
             _categories = dbContext.Categories;
             _collections = dbContext.Collections;
         }
@@ -61,6 +61,7 @@ namespace Hooop.Services
                 var model = request.Artwork;
 
                 artwork.Auction.Price = new Money((decimal)model.Price);
+                artwork.Auction.AuctionStatus = (AuctionStatus)model.AuctionStatus;
 
                 // hier moet er nog vanalles gebeuren
 

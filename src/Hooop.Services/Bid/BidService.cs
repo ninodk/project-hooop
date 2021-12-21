@@ -18,7 +18,7 @@ namespace Hooop.Services.Bid
         public BidService(ArtworkDbContext dbContext)
         {
             _dbContext = dbContext;
-            _artworks = dbContext.Artwork;
+            _artworks = dbContext.Artworks;
             _bids = dbContext.Bids;
         }
 

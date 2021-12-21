@@ -9,16 +9,18 @@ using Hooop.Persistence.Configurations.Auctions;
 using Hooop.Persistence.Configurations.Gallery;
 using Hooop.Domain.Users;
 using Hooop.Domain.Events;
+using Hooop.Domain.Events.Orders;
 
 namespace Hooop.Persistence
 {
     public class ArtworkDbContext : DbContext
     {
         public DbSet<Category> Categories { get; set; }
-        public DbSet<Artwork> Artwork { get; set; }
+        public DbSet<Artwork> Artworks { get; set; }
         public DbSet<User> Users { get; set; }
         public DbSet<Collection> Collections { get; set; }
         public DbSet<Bid> Bids { get; set; }
+        public DbSet<Order> Orders { get; set; }
 
         public ArtworkDbContext(DbContextOptions<ArtworkDbContext> options) : base(options)
         {

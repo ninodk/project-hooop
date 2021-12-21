@@ -2,7 +2,7 @@
 
 namespace Hooop.Shared.Auction
 {
-    public class AuctionDTO
+    public static class AuctionDTO
     {
         public class Index
         {

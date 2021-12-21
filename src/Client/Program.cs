@@ -13,6 +13,7 @@ using Hooop.Shared.Artwork;
 using Hooop.Shared.Collections;
 using Hooop.Shared.Categories;
 using Hooop.Shared.Bid;
+using Hooop.Shared.Order;
 using Append.Blazor.Sidepanel;
 using Hooop.Client.Ordering;
 using Hooop.Client.Artwork;
@@ -41,6 +42,7 @@ namespace Hooop.Client
             builder.Services.AddScoped<ICategoryService, CategoryService>();
             builder.Services.AddScoped<ICollectionService, CollectionService>();
             builder.Services.AddScoped<IBidService, BidService>();
+            builder.Services.AddScoped<IOrderService, OrderService>();
             await builder.Build().RunAsync();
         }
     }
