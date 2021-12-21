@@ -1,4 +1,5 @@
 ﻿using Hooop.Shared.Artwork;
+using Hooop.Shared.Property;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 
@@ -9,6 +10,7 @@ namespace Hooop.Server.Controllers
     public class ArtworkController : ControllerBase
     {
         private readonly IArtworkService artworkService;
+        
 
         public ArtworkController(IArtworkService artworkService)
         {

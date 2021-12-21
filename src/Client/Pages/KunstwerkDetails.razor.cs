@@ -5,6 +5,7 @@ using Hooop.Shared.Artwork;
 using System.Collections.Generic;
 using System;
 using System.Threading.Tasks;
+using Hooop.Shared.Property;
 
 namespace Hooop.Client.Pages
 {
@@ -14,6 +15,7 @@ namespace Hooop.Client.Pages
         [Inject] public Cart Cart { get; set; }
         [Inject] public ISidepanelService Sidepanel { get; set; }
         [Inject] public IArtworkService ArtworkService { get; set; }
+        [Inject] public IPropertyService PropertyService { get; set; }
         protected override void OnInitialized()
         {
             Cart.OnCartChanged += StateHasChanged;

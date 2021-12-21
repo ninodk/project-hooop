@@ -15,7 +15,7 @@ namespace Hooop.Domain.Gallery
     public class Artwork : Entity
     {
 
-        //public List<Property> Properties = new ();
+        public List<Property> Properties = new ();
        // private readonly List<Event> _events = new();
        // public IReadOnlyList<Event> Events => _events.AsReadOnly();
 
