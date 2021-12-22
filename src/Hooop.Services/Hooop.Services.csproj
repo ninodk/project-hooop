@@ -20,6 +20,5 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Common\" />
-    <Folder Include="Users\" />
   </ItemGroup>
 </Project>

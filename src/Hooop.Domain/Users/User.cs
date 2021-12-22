@@ -25,7 +25,7 @@ namespace Hooop.Domain.Users
         public string Phonenumber { get; set; }
         public DateTime DateOfBirth { get; set; }
         public UserStatus UserStatus { get; set; }
-
+        public string Role { get; set; }
         private User()
         {
 
@@ -38,6 +38,7 @@ namespace Hooop.Domain.Users
             Phonenumber = Guard.Against.Null(phonenumber, nameof(phonenumber));
             DateOfBirth = Guard.Against.Null(dateOfBirth, nameof(dateOfBirth));
             UserStatus = Guard.Against.Null(userStatus, nameof(userStatus));
+            Role = nameof(User);
         }
         public Event PlaceOrder(EventType eventType, Artwork artwork, DeliveryDate deliveryDate, DeliveryOption deliveryOption, Address shippingAddress)
         {

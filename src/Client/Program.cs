@@ -18,6 +18,8 @@ using Hooop.Client.Artwork;
 using Hooop.Client.Collections;
 using Hooop.Client.Categories;
 using Hooop.Shared.Property;
+using Hooop.Shared.User;
+using Hooop.Services.Users;
 
 namespace Hooop.Client
 {
@@ -40,6 +42,7 @@ namespace Hooop.Client
             builder.Services.AddScoped<ICategoryService, CategoryService>();
             builder.Services.AddScoped<ICollectionService, CollectionService>();
             builder.Services.AddScoped<IPropertyService, PropertyService>();
+            builder.Services.AddScoped<IUserService, FakeUserService>();
             await builder.Build().RunAsync();
         }
     }
