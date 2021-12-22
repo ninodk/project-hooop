@@ -25,7 +25,7 @@ namespace Hooop.Shared.Artwork
             public DateTime EindDatum { get; set; }
             public string AuctionType { get; set; }
             public string CollectieName { get; set; }
-            public int CollectieId { get; set; }
+            public int? CollectieId { get; set; }
             public string CategoryNaam { get; set; }
             public int CategoryId { get; set; }
         }
