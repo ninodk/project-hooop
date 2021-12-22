@@ -9,13 +9,16 @@
 }
 else
 {
-    <div class="inline-block min-w-full rounded-xl">
-        <table class="min-w-full table-fixed">
+    <div class="flex flex-row py-3 px-3">
+        <span>Aantal gebruikers: @users.Count</span>
+    </div>
+    <div class="flex flex-col min-w-full rounded-xl">
+        <table class="border-collapse min-w-full table-fixed">
             <thead>
-                <tr>
-                    <th class="px-3 py-1 ">Email</th>
-                    <th class="px-3 py-1">Firstname</th>
-                    <th class="px-3 py-1">Lastname</th>
+                <tr class="bg-yellow-900 text-white">
+                    <th class="px-3 py-1 ">E-mailadres</th>
+                    <th class="px-3 py-1">Naam</th>
+                    <th class="px-3 py-1">Gebruikersnaam</th>
                     <th class="px-3 py-1">Status</th>
                     <th class="px-3 py-1">Rol</th>
                     <th class="px-3 py-1">Beheer</th>
@@ -24,14 +27,14 @@ else
             <tbody>
                 @foreach (var user in users)
                 {
-                    <tr>
+                    <tr class="border-b-2 border-yellow-900 last:border-none">
                         <th class="px-3 py-1 font-normal">@user.Email</th>
-                        <td class="px-3 py-1">@user.FirstName</td>
-                        <td class="px-3 py-1">@user.LastName</td>
+                        <td class="px-3 py-1">@(user.FirstName + " " + user.LastName)</td>
+                        <td class="px-3 py-1">@(user.FirstName + "" + user.LastName)</td>
                         <td class="px-3 py-1">@user.Status</td>
                         <td class="px-3 py-1">@user.Role</td>
                         <td class="px-3 py-1">
-                            <button class="text-white text-xs bg-red-500 rounded-full px-1 py-1">Blokkeer</button>
+                            <button @onclick="BlockUser" class="text-white text-xs bg-red-500 rounded-full px-1 py-1">Blokkeer</button>
                         </td>
                     </tr>
                 }

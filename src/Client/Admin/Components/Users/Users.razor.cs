@@ -16,7 +16,9 @@ namespace Hooop.Client.Admin.Components.Users
             UserRequest.GetIndex request = new();
             var response = await UserService.GetIndexAsync(request);
             users = response.Users;
-
+        }
+        private void BlockUser()
+        {
 
         }
     }
