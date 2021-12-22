@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Components;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-namespace Hooop.Client.Admin.Components.Users
+namespace Hooop.Client.Admin.Components.UserManagement
 {
     public partial class Users
     {

@@ -32,7 +32,6 @@ namespace Hooop.Services.Users
                 FirstName = x.Name.Firstname,
                 LastName = x.Name.Lastname,
                 Status = x.UserStatus.ToString(),
-                Role = x.Role,
             }).ToList();
             return response;
         }

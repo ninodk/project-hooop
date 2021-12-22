@@ -8,7 +8,7 @@
         }
         public class Create
         {
-            public UserDTO.Create User { get; set; }
+            public UserDTO.Mutate User { get; set; }
         }
     }
 }
