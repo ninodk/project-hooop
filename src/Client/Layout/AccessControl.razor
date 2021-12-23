@@ -1,27 +1,22 @@
-﻿@using Microsoft.AspNetCore.Components.Authorization
+﻿@using Microsoft.AspNetCore.Components.WebAssembly.Authentication
 
 @inject NavigationManager Navigation
+@inject SignOutSessionStateManager SignOutManager
 
 <AuthorizeView>
     <Authorized>
-        <button class="button is-light" @onclick="BeginSignOut">
-            <strong>Uitloggen</strong>
-        </button>
+        Hello, @context.User.Identity.Name!
+        <a href="#" @onclick="BeginSignOut">Uitloggen</a>
     </Authorized>
     <NotAuthorized>
-        <a class="button is-primary" @onclick="BeginSignIn">
-            <strong>Inloggen</strong>
-        </a>
+        <a href="authentication/login">Inloggen</a>
     </NotAuthorized>
 </AuthorizeView>
 
-@code {
-    private Task BeginSignOut(MouseEventArgs args)
+@code{
+    private async Task BeginSignOut(MouseEventArgs args)
     {
-        throw new NotImplementedException("Logout is currently not supported.");
-    }
-    private Task BeginSignIn(MouseEventArgs args)
-    {
-        throw new NotImplementedException("Login is currently not supported.");
+        await SignOutManager.SetSignOutState();
+        Navigation.NavigateTo("authentication/logout");
     }
 }

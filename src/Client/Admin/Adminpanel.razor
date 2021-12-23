@@ -1,5 +1,5 @@
 ﻿@page "/adminpanel"
-
+@attribute [Authorize]
 @code {
     [Parameter] public string MenuOption { get; set; } = "Profiel";
 

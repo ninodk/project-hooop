@@ -1,24 +1,20 @@
-using System;
-using System.Net.Http;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using System.Text;
+using Append.Blazor.Sidepanel;
+using Hooop.Client.Artwork;
+using Hooop.Client.Categories;
+using Hooop.Client.Collections;
+using Hooop.Client.Ordering;
+using Hooop.Services.Users;
+using Hooop.Shared.Artwork;
+using Hooop.Shared.Categories;
+using Hooop.Shared.Collections;
+using Hooop.Shared.Property;
+using Hooop.Shared.User;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
-using Hooop.Client.Shared;
-using Microsoft.AspNetCore.Components.Authorization;
-using Hooop.Shared.Artwork;
-using Hooop.Shared.Collections;
-using Hooop.Shared.Categories;
-using Append.Blazor.Sidepanel;
-using Hooop.Client.Ordering;
-using Hooop.Client.Artwork;
-using Hooop.Client.Collections;
-using Hooop.Client.Categories;
-using Hooop.Shared.Property;
-using Hooop.Shared.User;
+using System;
+using System.Net.Http;
+using System.Threading.Tasks;
 using Hooop.Services.Users;
 using Hooop.Client.Infrastructure;
 
@@ -30,12 +26,15 @@ namespace Hooop.Client
         {
             var builder = WebAssemblyHostBuilder.CreateDefault(args);
             builder.RootComponents.Add<App>("#app");
-            builder.Services.AddAuthorizationCore();
-            builder.Services.AddScoped<AuthenticationStateProvider, FakeAuthenticationProvider>();
-            
-            
-            
+
             builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
+
+            builder.Services.AddOidcAuthentication(options =>
+            {
+                builder.Configuration.Bind("Auth0", options.ProviderOptions);
+                options.ProviderOptions.ResponseType = "code";
+            });
+
             builder.Services.AddSidepanel();
             builder.Services.AddScoped<Cart>();
 
