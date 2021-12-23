@@ -47,5 +47,11 @@ namespace Hooop.Client.Artwork
             var response = await client.GetFromJsonAsync<ArtworkResponse.GetIndex>($"{endpoint}?{queryParameters}");
             return response;
         }
+
+        public async Task<ArtworkResponse.GetIndex> GetLatestAsync()
+        {
+            var response = await client.GetFromJsonAsync<ArtworkResponse.GetIndex>($"{endpoint}/latest");
+            return response;
+        }
     }
 }

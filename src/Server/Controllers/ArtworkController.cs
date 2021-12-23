@@ -23,6 +23,12 @@ namespace Hooop.Server.Controllers
             return artworkService.GetIndexAsync(request);
         }
 
+        [HttpGet("latest")]
+        public Task<ArtworkResponse.GetIndex> GetLatestAsync()
+        {
+            return artworkService.GetLatestAsync();
+        }
+
         [HttpGet("{ArtworkId}")]
         public Task<ArtworkResponse.GetDetail> GetDetailAsync([FromRoute] ArtworkRequest.GetDetail request)
         {
