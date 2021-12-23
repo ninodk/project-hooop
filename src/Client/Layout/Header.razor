@@ -7,7 +7,7 @@
         </li>
         <li class="list-none">
             <NavLink class="nav-link" href="kunstwerken">
-                Kunstwerken
+                Ontdek
             </NavLink>
         </li>
         <li class="list-none">
@@ -40,5 +40,48 @@
                 Profiel
             </NavLink>
         </li>
+        <li class="origin-top-right absolute right-0 mr-3">
+            <div @onclick="ToggleDropdown">
+                <button type="button" class="bg-gray-800 flex text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
+                    <span class="sr-only">Open gebruikersmenu</span>
+                    <img class="h-11 w-11 rounded-full" src="/images/logoImage.jpg" alt="" />
+                </button>
+            </div>
+            @if (OpenDropDown)
+            {
+                <div class="origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg py-1 bg-white ring-1 ring-black ring-opacity-5 focus:outline-none" role="menu" aria-orientation="vertical" aria-labelledby="user-menu-button" tabindex="-1">
+                    <NavLink class="nav-link" href="kopersprofiel" @onclick="ToggleDropdown">
+                        Profiel
+                    </NavLink>
+                    <NavLink class="nav-link" href="adminpanel" @onclick="ToggleDropdown">
+                        Instellingen
+                    </NavLink>
+                    <NavLink class="nav-link" href="/" @onclick="ToggleDropdown">
+                        Uitloggen
+                    </NavLink>
+                </div>
+            }
+        </li>
     </ul>
 </div>
+@code {
+    private bool OpenDropDown { get; set; } = false;
+    private bool IsInside { get; set; }
+    private void ToggleDropdown()
+    {
+        OpenDropDown = !OpenDropDown;
+    }
+    private void MouseIn()
+    {
+        IsInside = true;
+    }
+    private void MouseOut()
+    {
+        IsInside = false;
+        ToggleDropdown();
+    }
+}
+
+
+
+
