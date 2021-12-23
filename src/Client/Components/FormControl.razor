@@ -1,0 +1,13 @@
+﻿
+
+@code {
+    [Parameter] public string Label { get; set; }
+    [Parameter] public RenderFragment Childcontent { get; set; }        
+}
+<div class="field">
+    <label class="label">@Label</label>
+    <div class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="Titel van het item">
+        @Childcontent
+    </div>
+</div>
+

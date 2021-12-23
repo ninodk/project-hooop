@@ -1,33 +1,30 @@
 ﻿@page "/"
-
+@using Hooop.Shared.Artwork
+@inject IArtworkService ArtService
 
 <div class="flex flex-row mt-24">
     <div class="">
         <h1 class="mb-3 text-4xl font-bold w-4/5">Ontdek, verzamel, en verkoop buitengewone kunstwerken</h1>
         <h2 class="mb-4 text-2xl">Op het meest universele kunstplatform</h2>
-        <button class="bg-yellow-700 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded">Ontdek</button>
-        <button class="bg-transparent hover:bg-yellow-600 text-yellow-700 font-semibold hover:text-white py-2 px-4 border border-yellow-700 hover:border-transparent rounded">Creëer</button>
+        <a href="kunstwerken" class="bg-yellow-700 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded">Ontdek</a>
+        <a href="KunstwerkOnlinePublicatie" class="bg-transparent hover:bg-yellow-600 text-yellow-700 font-semibold hover:text-white py-2 px-4 border border-yellow-700 hover:border-transparent rounded">Creëer</a>
         <h3 class="mt-5">Kom op de homepagina te staan!</h3>
     </div>
-    <div class="flex flex-wrap">
-        <div class="flex rounded-lg">
-            <div class="m-2 flex-1 bg-white shadow-md border border-gray-100-200 rounded-xl max-w-sm mb-5 md:w-1/2">
-                <img class="object-fill rounded-t-lg" src="/images/tourtafel.jpg" alt="Foto van de Tourtafel">
-                <div class="float-left">
-                    <img src="/images/profile.png" alt="Foto Jean-Marie" class="my-3 mx-2 rounded-full h-16 w-16 flex items-center justify-center">
-                </div>
-                <div class="mx-6 my-3 vertical-align-center">
-                    <p class="text-gray-600 text-lg font-bold">De tourtafel</p>
-                    <p class="font-normal text-base text-yellow-800 ">Jean-Marie Waelkens</p>
-                </div>
-                
+
+    <div class="m-2 bg-white shadow-md border border-gray-100-200 rounded-xl h-96 max-h-96 max-w-xs">
+        <div class="w-full h-max">
+            <img class="object-cover rounded-t-lg w-screen h-max" src="https://via.placeholder.com/200/" alt="Foto van de Tourtafel" />
+        </div>
+        <div class="flex flex-auto h-16">
+            <img src="https://via.placeholder.com/1/" alt="Foto Jean-Marie" class="object-center object-fill border my-2 mx-2 rounded-full h-12 w-12" />
+            <div class="w-max">
+                <p class="text-gray-600 text-lg font-bold w-max">De tourtafel</p>
+                <p class="font-normal text-base text-yellow-800 w-max">Jean-Marie Waelkens</p>
             </div>
         </div>
     </div>
+
 </div>
-
-
-
 
 <section class="pt-5 pb-5">
     <div class="container">
@@ -147,43 +144,95 @@
     </div>
 </div>
 
+<span class="ml-3 text-xl text-yellow-900">Recent toegevoegde kunstwerken</span>
 
-
-
-<div class="container">
-    <h3>Bladeren op categorie</h3>
-    <div class="items-center">
-        <div class=" justify-items-center flex flex-row items-center">
-
-
-            <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
-                <img src="/images/Rectangle 15.png" alt="rect15">
-                <h2 class="m-3 text-center font-bold">Digitale kunst</h2>
-            </div>
-            <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
-                <img src="/images/Rectangle 16.png" alt="rect16">
-                <h2 class="m-3 text-center font-bold">Sculptuur</h2>
-            </div>
-            <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
-                <img src="/images/Rectangle 17.png" alt="rect17">
-                <h2 class="m-3 text-center font-bold">Straatkunst</h2>
-            </div>
-        </div>
-        <div class=" justify-items-center flex flex-row items-center">
-
-            <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
-                <img src="/images/Rectangle 18.png" alt="rect18">
-                <h2 class="m-3 text-center font-bold">Schilderijen</h2>
-            </div>
-            <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
-                <img src="/images/Rectangle 19.png" alt="rect19">
-                <h2 class="m-3 text-center font-bold">Collecties</h2>
-            </div>
-            <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
-                <img src="/images/Rectangle 20.png" alt="rect20">
-                <h2 class="m-3 text-center font-bold">Restauratie</h2>
+<div class="flex justify-start content-between">
+    @if (latestArtworks is not null)
+    {
+        @foreach (var artwork in latestArtworks)
+        {
+            <div class="m-2 bg-white shadow-md border border-gray-100-200 rounded-xl h-96 max-h-96 max-w-xs">
+                <div class="flex place-content-center max-w-xs">
+                    <span class="w-max absolute bg-gray-600 rounded-b-lg px-3 py-1 text-sm font-semibold text-white mb-2">@artwork.Price.ToString("C")</span>
+                </div>
+                <div class="w-full h-max">
+                    <img class="object-cover rounded-t-lg w-screen h-max" src="https://via.placeholder.com/50/" alt="Foto van de Tourtafel" />
+                </div>
+                <div class="flex flex-auto h-16">
+                    <img src="https://via.placeholder.com/1/" alt="Foto Jean-Marie" class="object-center object-fill border my-2 mx-2 rounded-full h-12 w-12" />
+                    <div class="w-max">
+                        <p class="text-gray-600 text-lg font-bold w-max">@artwork.Name</p>
+                        <p class="font-normal text-base text-yellow-800 w-max">Jean-Marie Waelkens</p>
+                    </div>
+                </div>
             </div>
 
-        </div>
+        }
+    }
+    else
+    {
+        <p>Geen kunstwerken gevonden.</p>
+    }
+</div>
+<div class="flex place-content-center mt-10">
+    <div>
+        <button class="max-w-xs bg-transparent hover:bg-yellow-600 text-yellow-700 font-semibold hover:text-white py-2 px-4 border border-yellow-700 hover:border-transparent rounded">Bekijk alle kunstwerken</button>
     </div>
 </div>
+
+<span class="ml-3 text-xl text-yellow-900">Blader op categorie</span>
+<Categories></Categories>
+
+
+
+
+@*
+    <div class="w-full content-center">
+    <h3 class="content-center">Bladeren op categorie</h3>
+    <div class="items-center">
+    <div class="flex justify-between flex-row items-center">
+
+
+    <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
+    <img src="/images/Rectangle 15.png" alt="rect15">
+    <h2 class="m-3 text-center font-bold">Digitale kunst</h2>
+    </div>
+    <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
+    <img src="/images/Rectangle 16.png" alt="rect16">
+    <h2 class="m-3 text-center font-bold">Sculptuur</h2>
+    </div>
+    <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
+    <img src="/images/Rectangle 17.png" alt="rect17">
+    <h2 class="m-3 text-center font-bold">Straatkunst</h2>
+    </div>
+    </div>
+    <div class=" justify-between flex flex-row items-center">
+
+    <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
+    <img src="/images/Rectangle 18.png" alt="rect18">
+    <h2 class="m-3 text-center font-bold">Schilderijen</h2>
+    </div>
+    <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
+    <img src="/images/Rectangle 19.png" alt="rect19">
+    <h2 class="m-3 text-center font-bold">Collecties</h2>
+    </div>
+    <div class="m-2 flex-1 bg-white shadow-md border border-gray-200 rounded-lg max-w-sm mb-5">
+    <img src="/images/Rectangle 20.png" alt="rect20">
+    <h2 class="m-3 text-center font-bold">Restauratie</h2>
+    </div>
+
+    </div>
+    </div>
+    </div>
+*@
+
+@code {
+    [Inject] IArtworkService ArtworkService { get; set; }
+    private List<ArtworkDTO.Index> latestArtworks;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var response = await ArtworkService.GetLatestAsync();
+        latestArtworks = response.Artworks;
+    }
+}

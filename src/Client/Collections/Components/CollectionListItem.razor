@@ -1,0 +1,33 @@
+﻿<div class="flex rounded-lg">
+    <div class="m-2 flex-1 bg-white shadow-md border border-gray-100-200 rounded-lg max-w-sm mb-5 md:w-1/2" @onclick="NavigateToDetail">
+        @if (collection.FeatureImage is null)
+        {
+            <div class="pt-7">
+                <img src="/images/bannerImage.jpg" alt="@collection.Name" />
+            </div>
+            <div class="h-auto grid place-items-center">
+                <img class="object-cover transform -translate-y-1/2 rounded-full shadow-lg antialiased w-16 h-16" src="/images/logoImage.jpg" />
+            </div>
+        }
+        else
+        {
+            <div class="pt-7">
+                <img src="@collection.FeatureImage" alt="@collection.Name" />
+            </div>
+            <div class="h-auto grid place-items-center">
+                <img class="object-cover transform -translate-y-1/2 rounded-full shadow-lg antialiased w-16 h-16" src="@collection.LogoImage" />
+            </div>
+        }
+
+        <h2 class="m-3 text-center font-bold">
+            <a href="collections/@collection.Id" class="no-underline md:no-underline">@collection.Name</a>
+        </h2>
+        <div class="text-center font-semibold text-sm text-gray-600 my-2 whitespace-nowrap">
+            door
+            <p class="text-yellow-900 inline">
+                @collection.Username
+            </p>
+        </div>
+        <h3 class="m-3 text-base bg-center">@collection.Description</h3>
+    </div>
+</div>

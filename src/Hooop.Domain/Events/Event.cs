@@ -20,6 +20,11 @@ namespace Hooop.Domain.Events
         public DateTime Date { get; set; }
         public Artwork Artwork { get; set; }
 
+        public Event()
+        {
+
+        }
+
         public Event(EventType eventType, User from, Artwork artwork)
         {
             //Amount = Guard.Against.Null(amount, nameof(amount));

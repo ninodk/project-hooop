@@ -8,6 +8,8 @@
     <ExternalConsole>true</ExternalConsole>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Append.Blazor.Sidepanel" Version="1.0.1" />
+    <PackageReference Include="Blazored.FluentValidation" Version="2.0.3" />
     <PackageReference Include="Microsoft.AspNetCore.Components.Authorization" Version="5.0.11" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="5.0.10" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="5.0.10" PrivateAssets="all" />
@@ -15,12 +17,13 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Hooop.Services\Hooop.Services.csproj" />
     <ProjectReference Include="..\Shared\Hooop.Shared.csproj" />
-    <ProjectReference Include="..\Hooop.Domain\Hooop.Domain.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Collections\Components\" />
+    <Folder Include="Admin\Components\Gallery\Categories\" />
+    <Folder Include="Admin\Components\General\" />
   </ItemGroup>
 
 </Project>

@@ -1,0 +1,91 @@
+﻿<div class="fixed z-10 inset-0 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+        <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
+        <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+        <div class="my-5 md:max-w-4xl inline-block align-center bg-white rounded-xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+            <div class="bg-white px-4 py-3 sm:p-6 sm:pb-4">
+                <div class="">
+                    <EditForm Model="@collection" OnValidSubmit="@CreateCollectionAsync">
+                        <FluentValidationValidator />
+                        <ValidationSummary />
+                        <div class="min-w-full min-h-full">
+                            <div class="flex flex-col items-center text-gray-600">
+                                <div class="w-full my-2">
+                                    <h1 class="text-4xl font-semibold text-left">Nieuwe collectie aanmaken</h1>
+                                </div>
+                                <div class="w-full my-2">
+                                    <label class="text-lg font-medium">Logo</label>
+                                    <div class="pb-2">
+                                        <span class="text-gray-500 font-normal">PNG, JPG, JPEG, SVG of 3D Model. Max 100MB</span>
+                                    </div>
+                                    <label class="h-24 w-24 items-center px-4 py-6 border-dashed border-2 border-gray-400 rounded-full ">
+                                        <InputFile @bind-Value="collection.LogoImage" class="hidden"></InputFile>
+                                        <i value="image" name="image" class="fas fa-cloud-upload-alt fa-3x">
+                                            <img class="pb-2" src="/images/gallery.png" alt="picture icon" />
+                                        </i>
+                                    </label>
+                                </div>
+                                <div class="w-full my-2">
+                                    <label class="text-lg font-medium">Uitgelichte foto</label>
+                                    <span class="block text-gray-500 font-normal">Deze afbeelding zal gebruikt worden om uw collectie op de homepagina uit te lichten. </span>
+                                    <div class="border-gray-400 border my-3 p-8 rounded-md">
+                                        <div class="flex flex-col items-center">
+                                            <i class="fa fa-cloud-upload fa-3x text-gray-200">
+                                                <img class="h-24 w-24" src="/images/gallery.png" alt="picture icon" />
+                                            </i>
+                                            <InputFile @bind-Value="collection.FeatureImage" class="text-yellow-900 font-normal" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="w-full my-2">
+                                    <label class="text-lg font-medium">Omslagfoto</label>
+                                    <span class="block text-gray-500 font-normal">Deze afbeelding verschijnt bovenaan de pagina van uw collectie. </span>
+                                    <div class="border-gray-400 border my-3 p-8 rounded-md">
+                                        <div class="flex flex-col items-center">
+                                            <i class="fa fa-cloud-upload fa-3x text-gray-200">
+                                                <img class="h-24 w-24" src="/images/gallery.png" alt="picture icon" />
+                                            </i>
+                                            <InputFile @bind-Value="collection.FeatureImage" class="text-yellow-900 font-normal" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="w-full my-2">
+                                    <label class="text-lg font-medium">Naam</label>
+                                    <div class="control">
+                                        <InputText @bind-Value="collection.Name" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="Voorbeeld: Mona Lisa" />
+                                    </div>
+                                </div>
+                                <div class="w-full my-2">
+                                    <label class="text-lg font-medium">Beschrijving</label>
+                                    <div class="control">
+                                        <InputTextArea @bind-Value="collection.Description" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="" />
+                                    </div>
+                                </div>
+                                <div class="w-full my-2">
+                                    <label class="text-lg font-medium">Links</label>
+                                    <div class="control">
+                                        <InputText @bind-Value="collection.ExternalLink" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="https://example.com" />
+                                    </div>
+                                </div>
+                                @*
+                                    <div class="w-full my-2">
+                                    <button type="submit" class="py-2 px-5 bg-yellow-800 text-white border-2 border-yellow-800 rounded-md hover:text-yellow-800 hover:bg-transparent ">Bevestig</button>
+                                    </div>
+                                *@
+                                <div class="justify-content-center bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                                    <button type="submit" class="w-full justify-center rounded-full border border-transparent shadow-sm px-4 py-2 bg-yellow-800 text-base font-medium text-white hover:bg-yellow-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:bg-yellow-900 sm:ml-3 sm:w-auto sm:text-sm">
+                                        Bevestigen
+                                    </button>
+                                    <button type="reset" @onclick="OnClickCallback" class="w-full justify-center rounded-full border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">
+                                        Annuleren
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </EditForm>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

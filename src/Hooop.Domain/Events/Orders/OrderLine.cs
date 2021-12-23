@@ -10,7 +10,13 @@ namespace Hooop.Domain.Events.Orders
 {
     public class OrderLine : Entity
     {
+
         public OrderItem Item { get; }
+
+        private OrderLine()
+        {
+
+        }
         public OrderLine(OrderItem item)
         {
             Item = Guard.Against.Null(item, nameof(OrderItem));

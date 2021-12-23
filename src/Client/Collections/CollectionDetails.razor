@@ -1,72 +1,133 @@
-﻿@page "/collection/{id:int}"
+﻿@page "/collections/{Id:int}"
 
-@inject ICollectionService CollectionService
-
-
-@code {
-    [Parameter] public int Id { get; set; }
-    private CollectionDTO.Detail collection;
-    protected override async Task OnInitializedAsync()
+<AuthorizeView Roles="@Roles.Administrator">
+    <div class="flex flex-row-reverse py-2">
+        <button @onclick="RequestDelete" class="w-10 h-10 rounded-full px-2 py-2 ml-1 bg-red-500 hover:bg-red-600">
+            <img src="/images/delete.png" />
+        </button>
+        <button @onclick="OpenEditForm" class="w-10 h-10 rounded-full px-2 py-2 ml-1 bg-yellow-800 hover:bg-yellow-900">
+            <img src="/images/edit.png" />
+        </button>
+        <button @onclick="NavigateToCreateArtwork" class="rounded-full px-3 py-2 ml-1 bg-yellow-800 text-white hover:bg-yellow-900">Item toevoegen</button>
+        
+    </div>
+</AuthorizeView>
+@if (IsRequestingDelete)
+{
+    <div class="fixed z-10 inset-0 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity" aria-hidden="true"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-center bg-white rounded-xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+                <div class="bg-white px-4 py-3 sm:p-6 sm:pb-4">
+                    <div class="mt-3 sm:flex sm:items-start">
+                        <div class="mx-auto flex-shrink-0 flex items-center justify-center h-12 w-12 rounded-full bg-red-100 sm:mx-0 sm:h-10 sm:w-10">
+                            <svg class="h-6 w-6 text-red-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                            </svg>
+                        </div>
+                        <div class="text-left sm:mt-0 sm:ml-4 sm:text-left">
+                            <h3 class="text-lg leading-6 font-medium text-gray-900" id="modal-title">
+                                @collection.Name verwijderen?
+                            </h3>
+                            <div class="mt-2">
+                                <p class="text-sm text-gray-500">
+                                    Weet u zeker dat u uw collectie wilt verwijderen? Al uw gegevens zullen permanent worden verwijderd. Deze actie kan niet ongedaan worden gemaakt.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="justify-content-center bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                    <button type="submit" @onclick="DeleteCollectionAsync" class="w-full justify-center rounded-full border border-transparent shadow-sm px-4 py-2 bg-red-500 text-base font-medium text-white hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500 sm:ml-3 sm:w-auto sm:text-sm">
+                        Bevestigen
+                    </button>
+                    <button type="reset" @onclick="CancelDeleteRequest" class="w-full justify-center rounded-full border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">
+                        Annuleren
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<div class="flex flex-col items-center">
+    @if (collection?.BannerImage is null)
     {
-        collection = await CollectionService.GetDetailAsync(Id);
+        <div class="shadow-lg bg-yellow-900 w-full h-60 mb-3">
+            <img class="object-cover w-full h-60" src="/images/bannerImage.jpg" />
+            <div class="h-auto grid place-items-center">
+                <img class="object-cover transform -translate-y-1/2 rounded-full shadow-lg antialiased w-28 h-28" src="/images/logoImage.jpg" />
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="shadow-lg w-full h-60 mb-3">
+            <img class="object-cover w-full h-60" src="@collection?.BannerImage" />
+            <div class="h-auto grid place-items-center">
+                <img class="object-cover transform -translate-y-1/2 rounded-full shadow-lg antialiased w-28 h-28" src="@collection?.LogoImage" />
+            </div>
+        </div>
     }
 
-}
-<div class="flex flex-row-reverse py-4">
-    <div class="rounded-lg px-4 py-2 mx-3 hover:bg-yellow-900 hover:shadow-none hover:text-white">
-        <button>Item toevoegen</button>
-    </div>
-</div>
-
-<div class="flex flex-col items-center">
-    <div class="shadow-lg bg-yellow-900 min-w-full h-44 p-3">
-        <div class="h-auto grid place-items-center py-10">
-            <img class="transform translate-y-full rounded-full shadow-lg antialiased w-20" src="https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png" />
-        </div>
-    </div>
-    <div class="p-6 text-3xl text-black leading-tight pt-10">@collection.User.Name</div>
+    <div class="pt-5 pb-3 text-3xl text-black font-semibold">@collection?.Name</div>
     <div class="flex flex-row rounded-lg border-solid border-2 py-6 px-3">
         <div class="px-3 border-r-2">
-            <h3>Items</h3>
+            <h3>0 Items</h3>
         </div>
         <div class="px-3 border-r-2">
-            <h3>Eigenaars</h3>
+            <h3>0 Eigenaars</h3>
         </div>
-        <div class="pl-3">
-            <h3>Laagste prijs</h3>
+        <div class="px-3">
+            <h3>0.00 Laagste prijs</h3>
         </div>
-        <div class="px-3"></div>
     </div>
+    <div class="w-1/2 font-light text-lg py-3">
+        <p>@collection?.Description</p>
+    </div>
+    <a href="@collection?.ExternalLink">@collection?.ExternalLink</a>
 </div>
+
 <div class="grid place-items-center w-full p-5">
     <ul class="flex">
         <li class="mr-6">
             <NavLink class="nav-link font-bold" href=""> <span class="text-bold" aria-hidden="true"></span> Kunstwerken </NavLink>
         </li>
-        <li class="mr-6">
+        @*
+            <li class="mr-6">
             <NavLink class="nav-link" href=""> <span class="" aria-hidden="true"></span> Activiteit </NavLink>
-        </li>
+            </li>
+        *@
     </ul>
 </div>
 
-@if (collection == null)
+@if (true)
 {
-    <p><em>Loading ...</em></p>
+    <div class="flex flex-col items-center">
+        <p class="text-lg font-semibold">Geen kunstwerken gevonden. Creëer of voeg reeds bestaande toe!</p>
+    </div>
 }
 else
 {
-    <div class="flex flex-wrap">
+    @*
+        @foreach(var artwork in collection.Artworks)
+        {
+        <div class="flex flex-wrap">
         <div class="flex rounded-lg">
-            <div class="m-2 flex-1 bg-white shadow-md border border-gray-100-200 rounded-lg max-w-sm mb-5 md:w-1/2">
-                <div class="pt-7 bg-repeat">
-                    <img src="/images/ex-collection.png" alt="@collection.Name" />
-                </div>
-                <h2 class="m-3 text-center font-bold">
-                    <a href="collection/@collection.Id">Artwork</a>
-                </h2>
-                <h3 class="m-3 text-base bg-center">Beschrijving</h3>
-            </div>
+        <div class="m-2 flex-1 bg-white shadow-md border border-gray-100-200 rounded-lg max-w-sm mb-5 md:w-1/2">
+        <div class="pt-7 bg-repeat">
+        <img src="/images/ex-collection.png" alt="@artwork.Name" />
         </div>
-    </div>
+        <h2 class="m-3 text-center font-bold">
+        <a href="collection/@artwork.Id">@artwork.Name</a>
+        </h2>
+        <h3 class="m-3 text-base bg-center">@artwork.Description</h3>
+        </div>
+        </div>
+        </div>
+
+        }
+    *@
+
 
 }

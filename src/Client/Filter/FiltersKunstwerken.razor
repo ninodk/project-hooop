@@ -1,0 +1,102 @@
+﻿@using Hooop.Shared.Artwork
+@inject ICollectionService CollectionService
+
+<h2 class="text-lg font-bold p-2">FILTER</h2>
+
+<div class="bg-gray-100 shadow-md">
+
+    <div class="flex flex-col relative" x-data={show:true}>
+        <button @click="show=!show" class="inline-flex items-center py-1 px-2 bg-white border border-gray-100">
+            <p class="fontColorFam text-lg">Kunstwerknaam</p>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-1 absolute right-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+        </button>
+
+        <div x-show="show" class="p-2 border border-gray-100">
+            <input @bind="Filter.SearchName" class="appearance-none border-b-2 rounded py-2 px-3 text-grey-darker w-full" type="search" placeholder="Zoeken...">
+        </div>
+    </div>
+
+    <div class="flex flex-col relative" x-data={show:true}>
+        <button @click="show=!show" class="inline-flex items-center py-1 px-2 bg-white border border-gray-100">
+            <p class="fontColorFam text-lg">Status</p>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-1 absolute right-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+        </button>
+
+        <div x-show="show" class="p-2 border border-gray-100">
+            <select @bind="Filter.Status" class="border-b-2 rounded p-2 text-grey-darker block w-full">
+                <option value="Active">Actief</option>
+                <option value="NotActive">Inactief</option>
+                <option value="FixedPrice">Koop Nu</option>
+                <option value="TimedAuction">Op Veiling</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="flex flex-col relative" x-data={show:true}>
+        <button @click="show=!show" class="inline-flex items-center py-1 px-2 bg-white border border-gray-100">
+            <p class="fontColorFam text-lg">Prijs</p>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-1 absolute right-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+        </button>
+
+        <div x-show="show" class="p-2 border border-gray-100">
+            <div class="pb-2">
+                <label class="font-bold text-sm">Min. Prijs</label>
+                <input @bind="Filter.MinimumPrice" class="appearance-none border-b-2 rounded py-2 px-3 text-grey-darker w-full" type="number" placeholder="0,00" min="0">
+            </div>
+
+            <div class="pb-2">
+                <label class="font-bold text-sm">Max. Prijs</label>
+                <input @bind="Filter.MaximumPrice" class="appearance-none border-b-2 rounded py-2 px-3 text-grey-darker w-full" type="number" placeholder="0,00" min="0">
+            </div>
+        </div>
+    </div>
+
+    <div class="flex flex-col relative" x-data={show:true}>
+        <button @click="show=!show" class="inline-flex items-center py-1 px-2 bg-white border border-gray-100">
+            <p class="fontColorFam text-lg">Categorieën</p>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-1 absolute right-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+        </button>
+
+        <div x-show="show" class="p-2 border border-gray-100">
+            <select @bind="Filter.Category" class="border-b-2 rounded p-2 text-grey-darker block w-full">
+                <option value="">Selecteer</option>
+                <option value="sculptuur">Sculptuur</option>
+                <option value="schilderij">Schilderij</option>
+                <option value="digitaal">Digitale Kunst</option>
+                <option value="straatkunst">Straatkunst</option>
+                <option value="restauratie">Restauratie</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="flex flex-col relative" x-data={show:false}>
+        <button @click="show=!show" class="inline-flex items-center py-1 px-2 bg-white border border-gray-100">
+            <p class="fontColorFam text-lg">Collecties</p>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-1 absolute right-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+        </button>
+
+        <div x-show="show" class="p-2 border border-gray-100">
+            <select @bind="Filter.Collection" class="border-b-2 rounded p-2 text-grey-darker block w-full">
+                @if (collections is not null)
+                {
+
+                    @foreach (var collection in collections)
+                    {
+                        <option value="@collection?.Id">@collection?.Name</option>
+                    }
+                }
+            </select>
+        </div>
+    </div>
+
+</div>

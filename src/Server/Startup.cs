@@ -1,15 +1,25 @@
+using FluentValidation.AspNetCore;
+using Hooop.Persistence;
+using Hooop.Persistence.Data;
+using Hooop.Services;
+using Hooop.Shared.Artwork;
+using Hooop.Shared.Categories;
+using Hooop.Shared.Collections;
 using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.HttpsPolicy;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.ResponseCompression;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using System.Linq;
-using Hooop.Shared.Artwork;
-using Hooop.Services;
 using Microsoft.OpenApi.Models;
-using Hooop.Shared.Collections;
+using System;
+using Stripe;
+using Hooop.Services.Collections;
+using Hooop.Services.Categories;
+using Hooop.Services.Property;
+using Hooop.Shared.Property;
+using Hooop.Shared.User;
+using Hooop.Services.Users;
 
 namespace Hooop.Server
 {
@@ -24,28 +34,62 @@ namespace Hooop.Server
 
         // This method gets called by the runtime. Use this method to add services to the container.
         // For more information on how to configure your application, visit https://go.microsoft.com/fwlink/?LinkID=398940
+
+
         public void ConfigureServices(IServiceCollection services)
         {
-            services.AddScoped<IArtworkService, ArtworkService>();
-            services.AddScoped<ICollectionService, FakeCollectionService>();
+            //stripe globaal
+            StripeConfiguration.ApiKey = Configuration["Stripe: SecretKey"];
+            // for microsoftsql change UseMySql to UseSQL
+            //Blobstorage gaat ook via hier zijn
+            services.AddDbContext<ArtworkDbContext>(options =>
+            {
+                options.UseMySql(Configuration.GetConnectionString("HostedDevDBConnection"), MySqlServerVersion.LatestSupportedServerVersion,
+                sqlOptions =>
+                {
+                    sqlOptions.EnableRetryOnFailure(
+                    maxRetryCount: 10,
+                    maxRetryDelay: TimeSpan.FromSeconds(30),
+                    errorNumbersToAdd: null);
+                });
+                //enkel tijdens developmenttijd onderste 2 gebruiken, anders kan je sensitive data zien
+                options.EnableDetailedErrors();
+                options.EnableSensitiveDataLogging();
+            });
+
+            services.AddControllersWithViews().AddFluentValidation(fv => fv.RegisterValidatorsFromAssemblyContaining<ArtworkDTO.Create.Validator>());
             services.AddControllersWithViews();
             services.AddRazorPages();
             services.AddSwaggerGen(c =>
             {
-                //c.CustomSchemaIds(x => $"{x.DeclaringType.Name}.{x.Name}");
-                c.SwaggerDoc("v1", new OpenApiInfo { Title = "Hooop Gallery API", Version = "v0.1", Description = "An API for the Hooop Gallery" });
+                c.CustomSchemaIds(x => $"{x.DeclaringType.Name}.{x.Name}");
+                c.SwaggerDoc("v1", new OpenApiInfo { Title = "Api", Version = "v1" });
             });
+            services.AddRazorPages();
+            services.AddScoped<IArtworkService, ArtworkService>();
+            services.AddScoped<ICategoryService, CategoryService>();
+            services.AddScoped<ICollectionService, CollectionService>();
+            services.AddScoped<IPropertyService, PropertyService>();
+            services.AddScoped<IUserService, FakeUserService>();
+            services.AddScoped<HoopDataInitializer>();
+            services.AddCors(options => options.AddPolicy("AllowAllOrigins", builder => builder.AllowAnyOrigin()));
         }
 
+
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
-        public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ArtworkDbContext dbContext, HoopDataInitializer init)
         {
+
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();
                 app.UseWebAssemblyDebugging();
                 app.UseSwagger();
-                app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "Api v1"));
+                app.UseSwaggerUI(c =>
+                {
+                    c.SwaggerEndpoint("/swagger/v1/swagger.json", "the api V1");
+                }
+                );
             }
             else
             {
@@ -54,11 +98,15 @@ namespace Hooop.Server
                 app.UseHsts();
             }
 
+            init.SeedData();
+
             app.UseHttpsRedirection();
+            app.UseRouting();
+            //app.UseAuthorization();
             app.UseBlazorFrameworkFiles();
             app.UseStaticFiles();
 
-            app.UseRouting();
+
 
             app.UseEndpoints(endpoints =>
             {

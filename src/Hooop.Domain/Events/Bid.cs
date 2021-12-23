@@ -18,6 +18,12 @@ namespace Hooop.Domain.Events
         public Auction Auction { get; set; }
         */
         public Money Amount { get; set; }
+
+        public Bid()
+        {
+
+        }
+
         public Bid(EventType eventType, User from, Artwork artwork, Money amount)
             : base(eventType, from, artwork)
         {

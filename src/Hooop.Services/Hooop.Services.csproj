@@ -5,6 +5,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Hooop.Persistence\Hooop.Persistence.csproj" />
     <ProjectReference Include="..\Shared\Hooop.Shared.csproj" />
   </ItemGroup>
 
@@ -12,6 +13,12 @@
     <None Remove="Bogus" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="Azure.Storage.Blobs" Version="12.10.0" />
     <PackageReference Include="Bogus" Version="33.1.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Http" Version="2.2.2" />
+    <PackageReference Include="SendGrid" Version="9.25.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Common\" />
   </ItemGroup>
 </Project>

@@ -1,37 +1,33 @@
 ﻿using FluentValidation;
-using Hooop.Domain.Auctions;
-using Hooop.Domain.Common;
 using Hooop.Shared.Auction;
 using Hooop.Shared.Categories;
+using Hooop.Shared.Property;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Hooop.Shared.Artwork
 {
     public static class ArtworkDTO
     {
         public static AuctionDTO Auction;
-
-
-
         public class Index
         {
             public int Id { get; set; }
             public string Name { get; set; }
-            public string Description { get; set; }
+            public double Price { get; set; }
         }
 
         public class Detail : Index
         {
-           // public CategoryDTO.Index Category { get; set; }
             public AuctionDTO.Detail Auction { get; set; }
-            public double Prijs { get; set; }
+            public string Description { get; set; }
             public DateTime BeginDatum { get; set; }
             public DateTime EindDatum { get; set; }
-           
+            public string AuctionType { get; set; }
+            public string CollectieName { get; set; }
+            public int? CollectieId { get; set; }
+            public string CategoryNaam { get; set; }
+            public int CategoryId { get; set; }
         }
 
         public class Create
@@ -42,10 +38,10 @@ namespace Hooop.Shared.Artwork
             public DateTime Einddatum { get; set; }
             public double prijs { get; set; }
             public string auctionStatus { get; set; }
-            public string auctionType { get; set; }
-            public int Id { get; internal set; }
+            public int auctionType { get; set; }
             public Object foto { get; set; }
-           // public CategoryDTO Category { get; set; }
+            public int CollectionId { get; set; }
+            public int CategoryId { get; set; }
 
             public Create()
             {
@@ -57,11 +53,38 @@ namespace Hooop.Shared.Artwork
             {
                 public Validator()
                 {
-                    RuleFor(x => x.Name).NotEmpty().Length(1, 250);
-                    RuleFor(x => x.Description).NotEmpty().Length(1, 250);
-                    RuleFor(x => x.Startdatum).NotEmpty().Must(date => date > DateTime.Now.Date);
+                    RuleFor(x => x.Name)
+                        .NotEmpty().WithMessage("De titel van een kunstwerk mag niet leeg zijn.")
+                        .Length(1, 30).WithMessage("De titel van een kunstwerk moet tussen de 1 en 30 karakters bevatten.");
+                    RuleFor(x => x.Description)
+                        .NotEmpty().WithMessage("De beschrijving van een kunstwerk mag niet leeg zijn.")
+                        .Length(1, 250).WithMessage("De beschrijving van een kunstwerk moet tussen de 1 en 250 karakters bevatten.");
+                    RuleFor(x => x.Startdatum)
+                        .NotEmpty().WithMessage("De startdatum van een kunstwerk mag niet leeg zijn.")
+                        .Must(date => date >= DateTime.Today).WithMessage("De startdatum mag niet in het verleden liggen.");
+                    RuleFor(x => x.prijs)
+                        .NotEmpty().WithMessage("De prijs van een kunstwerk mag niet leeg zijn.")
+                        .Must(prijs => prijs > 0).WithMessage("De prijs van een kunstwerk mag niet 0 of negatief zijn.");
+                    RuleFor(x => x.Einddatum)
+                        .NotEmpty().WithMessage("De einddatum van een veiling mag niet leeg zijn.")
+                        .GreaterThan(x => x.Startdatum).WithMessage("De einddatum van een veiling moet na de begindatum van een veiling vallen.");
+                    RuleFor(x => x.CategoryId)
+                        .NotEmpty().WithMessage("Gelieve een categorie te kiezen");
                 }
             }
+        }
+
+        public class Mutate
+        {
+            public int Id { get; set; }
+            public string Name { get; set; }
+            public double Price { get; set; }
+            public string Description { get; set; }
+            public DateTime BeginDatum { get; set; }
+            public DateTime EindDatum { get; set; }
+            public string AuctionType { get; set; }
+            public int AuctionId { get; set; }
+            public string CollectieName { get; set; }
         }
     }
 }

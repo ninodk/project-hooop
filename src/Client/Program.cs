@@ -11,6 +11,15 @@ using Hooop.Client.Shared;
 using Microsoft.AspNetCore.Components.Authorization;
 using Hooop.Shared.Artwork;
 using Hooop.Shared.Collections;
+using Hooop.Shared.Categories;
+using Append.Blazor.Sidepanel;
+using Hooop.Client.Ordering;
+using Hooop.Client.Artwork;
+using Hooop.Client.Collections;
+using Hooop.Client.Categories;
+using Hooop.Shared.Property;
+using Hooop.Shared.User;
+using Hooop.Services.Users;
 
 namespace Hooop.Client
 {
@@ -22,10 +31,19 @@ namespace Hooop.Client
             builder.RootComponents.Add<App>("#app");
             builder.Services.AddAuthorizationCore();
             builder.Services.AddScoped<AuthenticationStateProvider, FakeAuthenticationProvider>();
+            
+            
+            
             builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
+            builder.Services.AddSidepanel();
+            builder.Services.AddScoped<Cart>();
 
-            builder.Services.AddScoped<IArtworkService, FakeArtworkService>();
-            builder.Services.AddScoped<ICollectionService, FakeCollectionService>();
+            builder.Services.AddScoped<IArtworkService, ArtworkService>();
+            builder.Services.AddScoped<ICategoryService, CategoryService>();
+            builder.Services.AddScoped<ICollectionService, CollectionService>();
+            builder.Services.AddScoped<IPropertyService, PropertyService>();
+            builder.Services.AddScoped<IUserService, FakeUserService>();
+            //builder.Services.AddScoped<IUserService, UserService>();
             await builder.Build().RunAsync();
         }
     }

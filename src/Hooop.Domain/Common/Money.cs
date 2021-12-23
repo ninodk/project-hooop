@@ -10,6 +10,10 @@ namespace Hooop.Domain.Common
     public class Money : ValueObject
     {
         public decimal Value { get; }
+        private Money()
+        {
+
+        }
         public Money(decimal value)
         {
             Value = value;
@@ -20,5 +24,8 @@ namespace Hooop.Domain.Common
         }
         public static implicit operator decimal(Money money) => money.Value;
         public static implicit operator Money(decimal value) => new Money(value);
+
+        public static explicit operator double(Money v) => (double)v.Value;
+        
     }
 }

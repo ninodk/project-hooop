@@ -34,7 +34,7 @@ namespace Hooop.Client.Shared
 
         public override Task<AuthenticationState> GetAuthenticationStateAsync()
         {
-            return Task.FromResult(new AuthenticationState(Anonymous));
+            return Task.FromResult(new AuthenticationState(Administrator));
         }
     }
 }

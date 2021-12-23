@@ -7,8 +7,12 @@ namespace Hooop.Shared.Categories
 {
     public interface ICategoryService
     {
-        Task<IEnumerable<CategoryDTO.Index>> GetIndexAsync();
-        Task<CategoryDTO.Detail> GetDetailAsync(int id);
+        Task<CategoryResponse.GetIndex> GetIndexAsync(CategoryRequest.GetIndex request);
+        Task<CategoryResponse.GetDetail> GetDetailAsync(CategoryRequest.GetDetail request);
+        Task<CategoryResponse.Create> CreateAsync(CategoryRequest.Create request);
+        Task<CategoryResponse.Edit> EditAsync(CategoryRequest.Edit request);
+        Task<CategoryResponse.GetList> GetListAsync();
+        Task DeleteAsync(CategoryRequest.Delete request);
 
     }
 }
