@@ -40,5 +40,20 @@ namespace Hooop.Services.Users
         {
             throw new NotImplementedException();
         }
+
+        public Task<UserResponse.Edit> EditAsync(UserRequest.Edit request)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task DeleteAsync(UserRequest.Delete request)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<UserResponse.GetDetail> GetDetailAsync(UserRequest.GetDetail request)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

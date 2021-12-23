@@ -6,9 +6,22 @@
         {
             
         }
+        public class GetDetail
+        {
+            public int UserId { get; set; }
+        }
         public class Create
         {
             public UserDTO.Mutate User { get; set; }
+        }
+        public class Edit
+        {
+            public int UserId { get; set; }
+            public UserDTO.Mutate User { get; set; }
+        }
+        public class Delete
+        {
+            public int UserId { get; set; }
         }
     }
 }

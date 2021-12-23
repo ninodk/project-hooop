@@ -43,6 +43,7 @@ namespace Hooop.Client
             builder.Services.AddScoped<ICollectionService, CollectionService>();
             builder.Services.AddScoped<IPropertyService, PropertyService>();
             builder.Services.AddScoped<IUserService, FakeUserService>();
+            //builder.Services.AddScoped<IUserService, UserService>();
             await builder.Build().RunAsync();
         }
     }

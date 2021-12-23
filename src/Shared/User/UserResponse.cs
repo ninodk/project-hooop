@@ -12,9 +12,21 @@ namespace Hooop.Shared.User
         {
             public List<UserDTO.Index> Users { get; set; } = new();
         }
+        public class GetDetail
+        {
+            public UserDTO.Detail User { get; set; }
+        }
         public class Create
         {
             public string Auth0UserId { get; set; }
+        }
+        public class Edit
+        {
+            public int UserId { get; set; }
+        }
+        public class Delete
+        {
+
         }
     }
 }
