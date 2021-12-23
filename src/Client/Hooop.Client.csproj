@@ -24,7 +24,6 @@
   <ItemGroup>
     <Folder Include="Admin\Components\Gallery\Categories\" />
     <Folder Include="Admin\Components\General\" />
-    <Folder Include="Users\Components\" />
   </ItemGroup>
 
 </Project>

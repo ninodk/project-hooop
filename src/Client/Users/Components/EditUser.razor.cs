@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Components;
 using System.Threading.Tasks;
 
-namespace Hooop.Client.Users
+namespace Hooop.Client.Users.Components
 {
     public partial class EditUser
     {
