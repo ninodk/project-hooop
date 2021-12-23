@@ -1,4 +1,21 @@
-﻿<div class="flex flex-row px-2 py-2 shadow-lg w-full sticky top-0 z-50 bg-white">
+﻿@code {
+    private bool OpenDropDown { get; set; } = false;
+    private bool IsInside { get; set; }
+    private void ToggleDropdown()
+    {
+        OpenDropDown = !OpenDropDown;
+    }
+    private void MouseIn()
+    {
+        IsInside = true;
+    }
+    private void MouseOut()
+    {
+        IsInside = false;
+        ToggleDropdown();
+    }
+}
+<div class="navbar fixed flex flex-row px-2 py-2 shadow-lg w-full sticky top-0 z-50 bg-yellow-900 text-white">
     <ul class="inline-flex">
         <li class="list-none">
             <NavLink class="nav-link" href="/">
@@ -40,16 +57,16 @@
                 Profiel
             </NavLink>
         </li>
-        <li class="origin-top-right absolute right-0 mr-3">
+        <li class="origin-top-right absolute right-0 mr-3 align-middle">
             <div @onclick="ToggleDropdown">
                 <button type="button" class="bg-gray-800 flex text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
                     <span class="sr-only">Open gebruikersmenu</span>
-                    <img class="h-11 w-11 rounded-full" src="/images/logoImage.jpg" alt="" />
+                    <img class="h-10 w-10 rounded-full" src="/images/logoImage.jpg" alt="" />
                 </button>
             </div>
             @if (OpenDropDown)
             {
-                <div class="origin-top-right absolute right-0 mt-2 w-48 rounded-md shadow-lg py-1 bg-white ring-1 ring-black ring-opacity-5 focus:outline-none" role="menu" aria-orientation="vertical" aria-labelledby="user-menu-button" tabindex="-1">
+                <div class="text-yellow-900 bg-gray-100 origin-top-right absolute right-0 mt-3 w-48 rounded-md shadow-lg py-1 bg-white ring-1 ring-black ring-opacity-5 focus:outline-none" role="menu" aria-orientation="vertical" aria-labelledby="user-menu-button" tabindex="-1">
                     <NavLink class="nav-link" href="kopersprofiel" @onclick="ToggleDropdown">
                         Profiel
                     </NavLink>
@@ -64,23 +81,7 @@
         </li>
     </ul>
 </div>
-@code {
-    private bool OpenDropDown { get; set; } = false;
-    private bool IsInside { get; set; }
-    private void ToggleDropdown()
-    {
-        OpenDropDown = !OpenDropDown;
-    }
-    private void MouseIn()
-    {
-        IsInside = true;
-    }
-    private void MouseOut()
-    {
-        IsInside = false;
-        ToggleDropdown();
-    }
-}
+
 
 
 
