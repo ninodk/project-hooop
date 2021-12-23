@@ -123,5 +123,20 @@ namespace Hooop.Services
             return response;
         }
         private IQueryable<Artwork> GetArtworkById(int artworkId) => _artworks.AsNoTracking().Where(p => p.Id == artworkId);
+
+        public async Task<ArtworkResponse.GetIndex> GetLatestAsync()
+        {
+            Console.WriteLine("In LATEST ASYNC");
+            ArtworkResponse.GetIndex response = new();
+
+            response.Artworks = await _artworks.AsNoTracking().OrderByDescending(x => x.Auction.StartDate).Select(x => new ArtworkDTO.Index 
+            {
+                Id = x.Id,
+                Name = x.Name,
+                Price = (double)x.Auction.Price.Value
+            }).Take(4).ToListAsync();
+
+            return response;
+        }
     }
 }

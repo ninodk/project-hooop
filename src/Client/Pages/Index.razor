@@ -1,5 +1,6 @@
 ﻿@page "/"
-
+@using Hooop.Shared.Artwork
+@inject IArtworkService ArtService
 
 <div class="flex flex-row mt-24">
     <div class="">
@@ -24,9 +25,6 @@
     </div>
 
 </div>
-
-
-
 
 <section class="pt-5 pb-5">
     <div class="container">
@@ -147,59 +145,29 @@
 </div>
 
 <span class="ml-3 text-xl text-yellow-900">Recent toegevoegde kunstwerken</span>
+
 <div class="flex justify-between">
-
-    <div class="m-2 bg-white shadow-md border border-gray-100-200 rounded-xl h-96 max-h-96 max-w-xs">
-        <div class="w-full h-max">
-            <img class="object-cover rounded-t-lg w-screen h-max" src="https://via.placeholder.com/50/" alt="Foto van de Tourtafel" />
-        </div>
-        <div class="flex flex-auto h-16">
-            <img src="https://via.placeholder.com/1/" alt="Foto Jean-Marie" class="object-center object-fill border my-2 mx-2 rounded-full h-12 w-12" />
-            <div class="w-max">
-                <p class="text-gray-600 text-lg font-bold w-max">De tourtafel</p>
-                <p class="font-normal text-base text-yellow-800 w-max">Jean-Marie Waelkens</p>
+@if(latestArtworks is not null) 
+{ 
+    @foreach (var artwork in latestArtworks)
+    {
+        <div class="m-2 bg-white shadow-md border border-gray-100-200 rounded-xl h-96 max-h-96 max-w-xs">
+            <div class="w-full h-max">
+                <img class="object-cover rounded-t-lg w-screen h-max" src="https://via.placeholder.com/50/" alt="Foto van de Tourtafel" />
+            </div>
+            <div class="flex flex-auto h-16">
+                <img src="https://via.placeholder.com/1/" alt="Foto Jean-Marie" class="object-center object-fill border my-2 mx-2 rounded-full h-12 w-12" />
+                <div class="w-max">
+                    <p class="text-gray-600 text-lg font-bold w-max">@artwork.Name</p>
+                    <p class="font-normal text-base text-yellow-800 w-max">Jean-Marie Waelkens</p>
+                </div>
             </div>
         </div>
-    </div>
-
-    <div class="m-2 bg-white shadow-md border border-gray-100-200 rounded-xl h-96 max-h-96 max-w-xs">
-        <div class="w-full h-max">
-            <img class="object-cover rounded-t-lg w-screen h-max" src="https://via.placeholder.com/50/" alt="Foto van de Tourtafel" />
-        </div>
-        <div class="flex flex-auto h-16">
-            <img src="https://via.placeholder.com/1/" alt="Foto Jean-Marie" class="object-center object-fill border my-2 mx-2 rounded-full h-12 w-12" />
-            <div class="w-max">
-                <p class="text-gray-600 text-lg font-bold w-max">De tourtafel</p>
-                <p class="font-normal text-base text-yellow-800 w-max">Jean-Marie Waelkens</p>
-            </div>
-        </div>
-    </div>
-
-    <div class="m-2 bg-white shadow-md border border-gray-100-200 rounded-xl h-96 max-h-96 max-w-xs">
-        <div class="w-full h-max">
-            <img class="object-cover rounded-t-lg w-screen h-max" src="https://via.placeholder.com/50/" alt="Foto van de Tourtafel" />
-        </div>
-        <div class="flex flex-auto h-16">
-            <img src="https://via.placeholder.com/1/" alt="Foto Jean-Marie" class="object-center object-fill border my-2 mx-2 rounded-full h-12 w-12" />
-            <div class="w-max">
-                <p class="text-gray-600 text-lg font-bold w-max">De tourtafel</p>
-                <p class="font-normal text-base text-yellow-800 w-max">Jean-Marie Waelkens</p>
-            </div>
-        </div>
-    </div>
-
-    <div class="m-2 bg-white shadow-md border border-gray-100-200 rounded-xl h-96 max-h-96 max-w-xs">
-        <div class="w-full h-max">
-            <img class="object-cover rounded-t-lg w-screen h-max" src="https://via.placeholder.com/50/" alt="Foto van de Tourtafel" />
-        </div>
-        <div class="flex flex-auto h-16">
-            <img src="https://via.placeholder.com/1/" alt="Foto Jean-Marie" class="object-center object-fill border my-2 mx-2 rounded-full h-12 w-12" />
-            <div class="w-max">
-                <p class="text-gray-600 text-lg font-bold w-max">De tourtafel</p>
-                <p class="font-normal text-base text-yellow-800 w-max">Jean-Marie Waelkens</p>
-            </div>
-        </div>
-    </div>
+    }
+} else
+{
+    <p>Geen kunstwerken gevonden.</p>
+}
 </div>
 <div class="flex place-content-center mt-10">
     <div>
@@ -252,3 +220,14 @@
     </div>
     </div>
 *@
+
+@code {
+    [Inject] IArtworkService ArtworkService { get; set; }
+    private List<ArtworkDTO.Index> latestArtworks;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var response = await ArtworkService.GetLatestAsync();
+        latestArtworks = response.Artworks;
+    }
+}
