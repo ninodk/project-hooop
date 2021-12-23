@@ -30,9 +30,10 @@ namespace Hooop.Client.Artwork
             throw new NotImplementedException();
         }
 
-        public Task<ArtworkResponse.Edit> EditAsync(ArtworkRequest.Edit request)
+        public async Task<ArtworkResponse.Edit> EditAsync(ArtworkRequest.Edit request)
         {
-            throw new NotImplementedException();
+            var response = await client.PutAsJsonAsync(endpoint, request);
+            return await response.Content.ReadFromJsonAsync<ArtworkResponse.Edit>();
         }
 
         public async Task<ArtworkResponse.GetDetail> GetDetailAsync(ArtworkRequest.GetDetail request)

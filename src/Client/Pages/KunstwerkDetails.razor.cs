@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System;
 using System.Threading.Tasks;
 using Hooop.Shared.Order;
+using Hooop.Shared.Auction;
 
 namespace Hooop.Client.Pages
 {
@@ -17,6 +18,7 @@ namespace Hooop.Client.Pages
         [Inject] public ISidepanelService Sidepanel { get; set; }
         [Inject] public IArtworkService ArtworkService { get; set; }
         [Inject] public IBidService BidService { get; set; }
+        [Inject] public IAuctionService AuctionService { get; set; }
         [Inject] public IOrderService OrderService { get; set; }
         protected override void OnInitialized()
         {
@@ -91,19 +93,19 @@ namespace Hooop.Client.Pages
 
             var responseOrder = await OrderService.CreateAsync(request);
 
-            var model = new ArtworkDTO.Mutate
+            var model = new AuctionDTO.Mutate
             {
                 Price = artwork.Price,
-                AuctionStatus = 2
+                //AuctionStatus = 2
             };
 
-            ArtworkRequest.Edit requestArt = new()
+            AuctionRequest.Edit requestAuc = new()
             {
-                ArtworkId = artwork.Id,
-                Artwork = model
+                AuctionId = artwork.Auction.Id,
+                Auction = model
 
             };
-            var responseArt = await ArtworkService.EditAsync(requestArt);
+            var responseArt = await AuctionService.EditAsync(requestAuc);
 
             NavigationManager.NavigateTo("/Kunstwerken");
         }
@@ -120,19 +122,18 @@ namespace Hooop.Client.Pages
 
             var response = await BidService.CreateAsync(request);
 
-
-            var model = new ArtworkDTO.Mutate
+            var model = new AuctionDTO.Mutate
             {
-                Price = bod.Amount
+                Price = bod.Amount,
+                NewBidId = response.Id
             };
 
-            ArtworkRequest.Edit requestArt = new()
+            AuctionRequest.Edit requestAuc = new()
             {
-                ArtworkId = artwork.Id,
-                Artwork = model
-
+                AuctionId = artwork.Auction.Id,
+                Auction = model
             };
-            var responseArt = await ArtworkService.EditAsync(requestArt);
+            var responseAuc = await AuctionService.EditAsync(requestAuc);
             NavigationManager.NavigateTo("/Kunstwerken");
             //NavigationManager.NavigateTo("/Kunstwerken/" + response.Id);
         }

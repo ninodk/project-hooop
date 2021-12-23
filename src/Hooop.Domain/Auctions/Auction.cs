@@ -18,7 +18,8 @@ namespace Hooop.Domain.Auctions
         public IReadOnlyList<Bid> Bids => _bids.AsReadOnly();
 
         public Money Price { get; set; }
-        //public Artwork Artwork { get; set; }
+        public Artwork Artwork { get; set; }
+        public int ArtworkId { get; set; }
         public AuctionType AuctionType { get; set; }
         /*
          * enum AuctionStatus verdwijnt in de implementatie en wordt vervangen door property Marketstatus bij Artwork
@@ -45,6 +46,16 @@ namespace Hooop.Domain.Auctions
             AuctionStatus = Guard.Against.Null(auctionStatus, nameof(auctionStatus));
             StartDate = startDate;
             EndDate = endDate;
+        }
+
+        public Auction(Money price, AuctionType auctionType, AuctionStatus auctionStatus, DateTime startDate, DateTime endDate, Artwork artwork)
+        {
+            Price = Guard.Against.Null(price, nameof(price));
+            AuctionType = auctionType;
+            AuctionStatus = Guard.Against.Null(auctionStatus, nameof(auctionStatus));
+            StartDate = startDate;
+            EndDate = endDate;
+            Artwork = artwork;
         }
 
         public void AddBid(Bid b)

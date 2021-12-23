@@ -4,6 +4,7 @@ using Hooop.Domain.Gallery;
 using Hooop.Domain.Users;
 using Hooop.Persistence;
 using Hooop.Shared.Artwork;
+using Hooop.Shared.Auction;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Linq;
@@ -19,12 +20,14 @@ namespace Hooop.Services
             _artworks = dbContext.Artworks;
             _categories = dbContext.Categories;
             _collections = dbContext.Collections;
+            _bids = dbContext.Bids;
         }
 
         private readonly ArtworkDbContext _dbContext;
         private readonly DbSet<Artwork> _artworks;
         private readonly DbSet<Category> _categories;
         private readonly DbSet<Collection> _collections;
+        private readonly DbSet<Domain.Events.Bid> _bids;
 
         public async Task<ArtworkResponse.Create> CreateAsync(ArtworkRequest.Create request)
         {
@@ -32,7 +35,7 @@ namespace Hooop.Services
 
             var model = request.Artwork;
 
-            Auction auction = new Auction(new Money((decimal)model.prijs), (AuctionType)model.auctionType, AuctionStatus.Active, model.Startdatum, model.Einddatum);
+            Domain.Auctions.Auction auction = new Domain.Auctions.Auction(new Money((decimal)model.prijs), (AuctionType)model.auctionType, AuctionStatus.Active, model.Startdatum, model.Einddatum);
 
             var collection = await _collections.SingleOrDefaultAsync(c => c.Id == request.Artwork.CollectionId);
             var category = await _categories.SingleOrDefaultAsync(c => c.Id == request.Artwork.CategoryId);
@@ -54,14 +57,13 @@ namespace Hooop.Services
         public async Task<ArtworkResponse.Edit> EditAsync(ArtworkRequest.Edit request)
         {
             ArtworkResponse.Edit response = new();
-            var artwork = await GetArtworkById(request.ArtworkId).SingleOrDefaultAsync();
+            var artwork = await GetArtworkById(request.ArtworkId)
+                .Select(x => new Artwork(x.Name, x.Description, x.Id, x.Category, x.Auction, x.Marketstatus, x.Collectie))
+                .SingleOrDefaultAsync();
 
             if (artwork is not null)
             {
                 var model = request.Artwork;
-
-                artwork.Auction.Price = new Money((decimal)model.Price);
-                artwork.Auction.AuctionStatus = (AuctionStatus)model.AuctionStatus;
 
                 // hier moet er nog vanalles gebeuren
 
@@ -87,7 +89,17 @@ namespace Hooop.Services
                     EindDatum = x.Auction.EndDate,
                     AuctionType = x.Auction.AuctionType.ToString(),
                     CollectieName = x.Collectie.Name,
-                    CollectieId = x.Collectie.Id
+                    CollectieId = x.Collectie.Id,
+                    CategoryId = x.Category.Id,
+                    Auction = new AuctionDTO.Detail
+                    {
+                        Id = x.Auction.Id,
+                        Price = (double)x.Auction.Price.Value,
+                        StartDate = x.Auction.StartDate,
+                        EndDate = x.Auction.EndDate,
+                        AuctionStatus = (int)x.Auction.AuctionStatus,
+                        AuctionType = (int)x.Auction.AuctionType
+                    }
                 })
                 .SingleOrDefaultAsync();
             return response;

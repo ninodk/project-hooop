@@ -22,7 +22,7 @@ namespace Hooop.Persistence.Configurations.Events
                     .HasColumnName("Amount")
                     .IsRequired();
             }).Navigation(p => p.Amount).IsRequired();
-            builder.HasOne(e => e.Auction).WithMany().IsRequired();
+            builder.HasOne(b => b.Auction).WithMany(a => a.Bids).IsRequired();
         }
     }
 }

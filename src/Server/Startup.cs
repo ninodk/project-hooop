@@ -6,6 +6,7 @@ using Hooop.Shared.Artwork;
 using Hooop.Shared.Categories;
 using Hooop.Shared.Collections;
 using Hooop.Shared.Bid;
+using Hooop.Shared.Auction;
 using Hooop.Shared.Order;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -19,6 +20,7 @@ using Stripe;
 using Hooop.Services.Collections;
 using Hooop.Services.Categories;
 using Hooop.Services.Bid;
+using Hooop.Services.Auction;
 using Hooop.Services.Order;
 
 namespace Hooop.Server
@@ -71,6 +73,7 @@ namespace Hooop.Server
             services.AddScoped<ICategoryService, CategoryService>();
             services.AddScoped<ICollectionService, CollectionService>();
             services.AddScoped<IBidService, BidService>();
+            services.AddScoped<IAuctionService, AuctionService>();
             services.AddScoped<IOrderService, Services.Order.OrderService>();
             services.AddScoped<HoopDataInitializer>();
             services.AddCors(options => options.AddPolicy("AllowAllOrigins", builder => builder.AllowAnyOrigin()));

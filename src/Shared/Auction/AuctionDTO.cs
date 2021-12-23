@@ -18,5 +18,11 @@ namespace Hooop.Shared.Auction
             public DateTime StartDate { get; set; }
             public DateTime EndDate { get; set; }
         }
+
+        public class Mutate
+        {
+            public double Price { get; set; }
+            public int NewBidId { get; set; }
+        }
     }
 }

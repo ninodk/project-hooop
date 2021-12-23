@@ -10,6 +10,7 @@ using Hooop.Persistence.Configurations.Gallery;
 using Hooop.Domain.Users;
 using Hooop.Domain.Events;
 using Hooop.Domain.Events.Orders;
+using Hooop.Domain.Auctions;
 
 namespace Hooop.Persistence
 {
@@ -20,6 +21,7 @@ namespace Hooop.Persistence
         public DbSet<User> Users { get; set; }
         public DbSet<Collection> Collections { get; set; }
         public DbSet<Bid> Bids { get; set; }
+        public DbSet<Auction> Auctions { get; set; }
         public DbSet<Order> Orders { get; set; }
 
         public ArtworkDbContext(DbContextOptions<ArtworkDbContext> options) : base(options)

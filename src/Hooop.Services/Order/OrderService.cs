@@ -35,7 +35,9 @@ namespace Hooop.Services.Order
 
             var model = request.Order;
 
-            var auction = new Auction(new Money((decimal)model.Artwork.Price), AuctionType.TimedAuction, AuctionStatus.Active, model.Artwork.BeginDatum, model.Artwork.EindDatum);
+            var artwork = await _artworks.SingleOrDefaultAsync(a => a.Id == request.Order.Artwork.Id);
+
+            //var auction = new Auction(new Money((decimal)model.Artwork.Price), AuctionType.TimedAuction, AuctionStatus.Active, model.Artwork.BeginDatum, model.Artwork.EindDatum);
             var user = new Administrator(
                 new Username("Matheus", "Oliveira"),
                 new Address("Affligem", "Langestraat 123", "1790", "Vlaams-Brabant", "Belgium"),
@@ -48,8 +50,6 @@ namespace Hooop.Services.Order
             var date = new DeliveryDate(model.DeliveryDate);
             var address = new Address(model.Address.City, model.Address.Street, model.Address.Postalcode, model.Address.Province, model.Address.Country);
             //var item = new 
-
-            var artwork = await _artworks.SingleOrDefaultAsync(a => a.Id == request.Order.Artwork.Id);
 
             var newOrder = _orders.Add(new Domain.Events.Orders.Order(Domain.Events.EventType.Purchased, user, artwork, date, option, address));
 

@@ -23,6 +23,8 @@ namespace Hooop.Shared.Artwork
             public string AuctionType { get; set; }
             public string CollectieName { get; set; }
             public int CollectieId { get; set; }
+            public int CategoryId { get; set; }
+
         }
 
         public class Create

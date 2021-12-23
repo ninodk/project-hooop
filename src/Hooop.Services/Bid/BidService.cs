@@ -19,12 +19,19 @@ namespace Hooop.Services.Bid
         {
             _dbContext = dbContext;
             _artworks = dbContext.Artworks;
+            _auctions = dbContext.Auctions;
             _bids = dbContext.Bids;
+            _categories = dbContext.Categories;
+            _collections = dbContext.Collections;
         }
 
         private readonly ArtworkDbContext _dbContext;
         private readonly DbSet<Artwork> _artworks;
         private readonly DbSet<Domain.Events.Bid> _bids;
+        private readonly DbSet<Category> _categories;
+        private readonly DbSet<Collection> _collections;
+        private readonly DbSet<Domain.Auctions.Auction> _auctions;
+
 
         public async Task<BidResponse.GetIndex> GetIndexAsync(BidRequest.GetIndex request)
         {
@@ -48,7 +55,11 @@ namespace Hooop.Services.Bid
 
             var model = request.Bid;
 
-            var auction = new Auction(new Money((decimal)model.Artwork.Price), AuctionType.TimedAuction, AuctionStatus.Active, model.Artwork.BeginDatum, model.Artwork.EindDatum);
+            var collection = await _collections.SingleOrDefaultAsync(c => c.Id == request.Bid.Artwork.CollectieId);
+            var category = await _categories.SingleOrDefaultAsync(c => c.Id == request.Bid.Artwork.CategoryId);
+            var auction = await _auctions.SingleOrDefaultAsync(a => a.Id == request.Bid.Auction.Id);
+            var artwork = await _artworks.SingleOrDefaultAsync(a => a.Id == request.Bid.Artwork.Id);
+
             var user = new Administrator(
                 new Username("Matheus", "Oliveira"),
                 new Address("Affligem", "Langestraat 123", "1790", "Vlaams-Brabant", "Belgium"),
@@ -59,8 +70,6 @@ namespace Hooop.Services.Bid
                 );
             var amount = new Money((decimal)model.Amount);
             var type = (EventType)model.EventType;
-
-            var artwork = await _artworks.SingleOrDefaultAsync(a => a.Id == request.Bid.Artwork.Id);
 
             var newBid = _bids.Add(new Domain.Events.Bid(type, user, artwork, amount, auction));
 
