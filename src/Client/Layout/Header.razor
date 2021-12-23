@@ -18,43 +18,28 @@
 <div class="navbar fixed flex flex-row px-2 py-2 shadow-lg w-full sticky top-0 z-50 bg-yellow-900 text-white">
     <ul class="inline-flex">
         <li class="list-none">
-            <NavLink class="nav-link" href="/">
+            <NavLink class="nav-link focus:bg-white focus:text-yellow-900 px-3 py-2 rounded-md text-sm font-medium" href="/">
                 Home
             </NavLink>
         </li>
         <li class="list-none">
-            <NavLink class="nav-link" href="kunstwerken">
+            <NavLink class="nav-link focus:bg-white focus:text-yellow-900 hover:bg-yellow-900 hover:text-white px-3 py-2 rounded-md text-sm font-medium" href="kunstwerken">
                 Ontdek
             </NavLink>
         </li>
         <li class="list-none">
-            <NavLink class="nav-link" href="kunstwerkOnlinePublicatie">
+            <NavLink class="nav-link focus:bg-white focus:text-yellow-900 px-3 py-2 rounded-md text-sm font-medium" href="kunstwerkOnlinePublicatie">
                 Creeer
             </NavLink>
         </li>
         <li class="list-none">
-            <NavLink class="nav-link" href="collections">
-                Mijn collecties
-            </NavLink>
-        </li>
-        <li class="list-none">
-            <NavLink class="nav-link" href="registreren">
+            <NavLink class="nav-link focus:bg-white focus:text-yellow-900 px-3 py-2 rounded-md text-sm font-medium" href="registreren">
                 Registreren
             </NavLink>
         </li>
         <li class="list-none">
-            <NavLink class="nav-link" href="over">
+            <NavLink class="nav-link focus:bg-white focus:text-yellow-900 px-3 py-2 rounded-md text-sm font-medium" href="over">
                 Over
-            </NavLink>
-        </li>
-        <li class="list-none">
-            <NavLink class="nav-link" href="adminpanel">
-                Adminpanel
-            </NavLink>
-        </li>
-        <li class="list-none">
-            <NavLink class="nav-link" href="kopersprofiel">
-                Profiel
             </NavLink>
         </li>
         <li class="origin-top-right absolute right-0 mr-3 align-middle">
@@ -68,7 +53,10 @@
             {
                 <div class="text-yellow-900 bg-gray-100 origin-top-right absolute right-0 mt-3 w-48 rounded-md shadow-lg py-1 bg-white ring-1 ring-black ring-opacity-5 focus:outline-none" role="menu" aria-orientation="vertical" aria-labelledby="user-menu-button" tabindex="-1">
                     <NavLink class="nav-link" href="kopersprofiel" @onclick="ToggleDropdown">
-                        Profiel
+                        Mijn profiel
+                    </NavLink>
+                    <NavLink class="nav-link" href="collections" @onclick="ToggleDropdown">
+                        Mijn collecties
                     </NavLink>
                     <NavLink class="nav-link" href="adminpanel" @onclick="ToggleDropdown">
                         Instellingen
