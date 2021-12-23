@@ -1,128 +1,133 @@
 ﻿<EditForm Model="@user" OnValidSubmit="@EditUserAsync">
     <FluentValidationValidator />
     <ValidationSummary />
-    <div class="min-w-full min-h-full">
-        <div class="flex flex-col items-center text-gray-600">
-            <div class="w-full my-2">
-                <label class="text-lg font-medium">Profielfoto</label>
-                <div class="pb-2">
-                    <span class="text-gray-500 font-normal">PNG, JPG, JPEG, SVG of 3D Model. Max 100MB</span>
-                </div>
-                <label class="h-24 w-24 items-center px-4 py-6 border-dashed border-2 border-gray-400 rounded-full ">
-                    <InputFile @bind-Value="user.ProfilePic" class="hidden"></InputFile>
-                    <i value="image" name="image" class="fas fa-cloud-upload-alt fa-3x">
-                        <img class="pb-2" src="/images/gallery.png" alt="picture icon" />
-                    </i>
-                </label>
-            </div>
-            <div class="w-full my-2">
-                <label class="text-lg font-medium">Omslagfoto</label>
-                <span class="block text-gray-500 font-normal">Deze afbeelding verschijnt bovenaan de pagina van uw profiel. </span>
-                <div class="border-gray-400 border my-3 p-8 rounded-md">
-                    <div class="flex flex-col items-center">
-                        <i class="fa fa-cloud-upload fa-3x text-gray-200">
-                            <img class="h-24 w-24" src="/images/gallery.png" alt="picture icon" />
-                        </i>
-                        <InputFile @bind-Value="user.BannerImage" class="text-yellow-900 font-normal" />
+    <div class="container mx-auto">
+        <div class="min-w-full min-h-full">
+            <div class="grid grid-col-3 grid-rows-11 gap-x-2 gap-y-5 text-gray-600">
+                <span class="col-span-3 font-bold text-2xl pt-4">Over mij</span>
+                <div class="col-span-2">
+                    <label class="text-lg font-medium">Gebruikersnaam</label>
+                    <div class="control">
+                        <InputText @bind-Value="user.Username" class="appearance-none border rounded w-full py-2 px-3 text-gray-darker" placeholder="Voorbeeld: Picasso" />
+                        <ValidationMessage For="@(() => user.Username)" />
                     </div>
                 </div>
-            </div>
-            <div class="w-full my-2">
-                <label class="text-lg font-medium">Gebruikersnaam</label>
-                <div class="control">
-                    <InputText @bind-Value="user.Username" class="appearance-none border rounded w-full py-2 px-3 text-gray-darker" placeholder="Voorbeeld: Picasso" />
-                    <ValidationMessage For="@(() => user.Username)" />
+                <div class="col-start-3 row-span-3">
+                    <label class="text-lg font-medium">Profielfoto</label>
+                    <div class="pb-2">
+                        <span class="text-gray-500 font-normal">PNG, JPG, JPEG, SVG of 3D Model. Max 100MB</span>
+                    </div>
+                    <label class="h-24 w-24 items-center px-4 py-6 border-dashed border-2 border-gray-400 rounded-full ">
+                        <InputFile @bind-Value="user.ProfilePic" class="hidden"></InputFile>
+                        <i value="image" name="image" class="fas fa-cloud-upload-alt fa-3x">
+                            <img class="pb-2" src="/images/gallery.png" alt="picture icon" />
+                        </i>
+                    </label>
                 </div>
-            </div>
-            <div class="w-full my-2">
-                <label class="text-lg font-medium">Voornaam</label>
-                <div class="control">
-                    <InputText @bind-Value="user.Firstname" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="Voorbeeld: Jan" />
-                    <ValidationMessage For="@(() => user.Firstname)" />
+                <div class="col-span-2">
+                    <label class="text-lg font-medium">E-mailadres</label>
+                    <div class="control">
+                        <InputText type="email" @bind-Value="user.Email" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="Voorbeeld: janjanssens@outlook.com" />
+                        <ValidationMessage For="@(() => user.Email)" />
+                    </div>
                 </div>
-            </div>
-            <div class="w-full my-2">
-                <label class="text-lg font-medium">Achternaam</label>
-                <div class="control">
-                    <InputText @bind-Value="user.Lastname" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="Voorbeeld: Janssens" />
-                    <ValidationMessage For="@(() => user.Lastname)" />
+                <div class="col-start-1">
+                    <label class="text-lg font-medium">Voornaam</label>
+                    <div class="control">
+                        <InputText @bind-Value="user.Firstname" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="Voorbeeld: Jan" />
+                        <ValidationMessage For="@(() => user.Firstname)" />
+                    </div>
                 </div>
-            </div>
-            <div class="w-full my-2">
-                <label class="text-lg font-medium">Geboortedatum</label>
-                <div class="control">
-                    <InputDate TValue="DateTime" @bind-Value="user.DateOfBirth" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" />
-                    <ValidationMessage For="@(() => user.DateOfBirth)" />
+                <div class="col-start-2">
+                    <label class="text-lg font-medium">Achternaam</label>
+                    <div class="control">
+                        <InputText @bind-Value="user.Lastname" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="Voorbeeld: Janssens" />
+                        <ValidationMessage For="@(() => user.Lastname)" />
+                    </div>
                 </div>
-            </div>
-            <div class="w-full my-2">
-                <label class="text-lg font-medium">Bio</label>
-                <div class="control">
-                    <InputTextArea @bind-Value="user.Bio" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="Schrijf iets over jezelf" />
-                    @*<ValidationMessage For="@(() => user.Bio)" />*@
+                <div class="col-start-1">
+                    <label class="text-lg font-medium">Geboortedatum</label>
+                    <div class="control">
+                        <InputDate TValue="DateTime" @bind-Value="user.DateOfBirth" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" />
+                        <ValidationMessage For="@(() => user.DateOfBirth)" />
+                    </div>
                 </div>
-            </div>
-            <div class="w-full my-2">
-                <label class="text-lg font-medium">E-mailadres</label>
-                <div class="control">
-                    <InputText type="email" @bind-Value="user.Email" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="Voorbeeld: janjanssens@outlook.com" />
-                    <ValidationMessage For="@(() => user.Email)" />
+                <div class="col-start-2">
+                    <label class="text-lg font-medium">Telefoonnummer</label>
+                    <div class="control">
+                        <InputText @bind-Value="user.Phonenumber" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" />
+                        <ValidationMessage For="@(() => user.Phonenumber)" />
+                    </div>
                 </div>
-            </div>
-            <div class="w-full my-2">
-                <label class="text-lg font-medium">Telefoonnummer</label>
-                <div class="control">
-                    <InputText @bind-Value="user.Phonenumber" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" />
-                    <ValidationMessage For="@(() => user.Phonenumber)" />
+                <div class="col-start-3 row-span-3">
+                    <label class="text-lg font-medium">Omslagfoto</label>
+                    <span class="block text-gray-500 font-normal">Deze afbeelding verschijnt bovenaan de pagina van uw profiel. </span>
+                    <div class="border-gray-400 border my-3 p-8 rounded-md">
+                        <div class="flex flex-col items-center">
+                            <i class="fa fa-cloud-upload fa-3x text-gray-200">
+                                <img class="h-24 w-24" src="/images/gallery.png" alt="picture icon" />
+                            </i>
+                            <InputFile @bind-Value="user.BannerImage" class="text-yellow-900 font-normal" />
+                        </div>
+                    </div>
                 </div>
-            </div>
-            <div class="w-full my-2">
-                <label class="text-lg font-medium">Wachtwoord</label>
-                <div class="control">
-                    <InputText type="password" @bind-Value="user.Password" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" />
-                    <ValidationMessage For="@(() => user.Password)" />
+                <div class="col-span-2 row-span-2">
+                    <label class="text-lg font-medium">Bio</label>
+                    <div class="h-full">
+                        <InputTextArea @bind-Value="user.Bio" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="Schrijf iets over jezelf" />
+                        @*<ValidationMessage For="@(() => user.Bio)" />*@
+                    </div>
                 </div>
-            </div>
-            <div class="w-full my-2">
-                <label class="text-lg font-medium">Bevestig wachtwoord</label>
-                <div class="control">
-                    <InputText type="confirm" @bind-Value="user.Password" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" />
-                    <ValidationMessage For="@(() => user.Password)" />
+                <span class="col-span-3 font-bold text-2xl">Beveiliging</span>
+                <div class="col-start-1">
+                    <label class="text-lg font-medium">Wachtwoord</label>
+                    <div class="control">
+                        <InputText type="password" @bind-Value="user.Password" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" />
+                        <ValidationMessage For="@(() => user.Password)" />
+                    </div>
                 </div>
-            </div>
-            <div class="w-full my-2">
-                <label class="text-lg font-medium">Stad</label>
-                <div class="control">
-                    <InputText @bind-Value="user.City" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" />
-                    <ValidationMessage For="@(() => user.City)" />
+                <div class="col-start-2">
+                    <label class="text-lg font-medium">Bevestig wachtwoord</label>
+                    <div class="control">
+                        <InputText type="confirm" @bind-Value="user.Password" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" />
+                        <ValidationMessage For="@(() => user.Password)" />
+                    </div>
                 </div>
-            </div>
-            <div class="w-full my-2">
-                <label class="text-lg font-medium">Straat</label>
-                <div class="control">
-                    <InputText @bind-Value="user.Street" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" />
-                    <ValidationMessage For="@(() => user.Street)" />
+                <span class="col-span-3 font-bold text-2xl">Adresgegevens</span>
+                <div class="col-start-1 col-span-2">
+                    <label class="text-lg font-medium">Straat</label>
+                    <div class="control">
+                        <InputText @bind-Value="user.Street" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" />
+                        <ValidationMessage For="@(() => user.Street)" />
+                    </div>
                 </div>
-            </div>
-            <div class="w-full my-2">
-                <label class="text-lg font-medium">Postcode</label>
-                <div class="control">
-                    <InputText @bind-Value="user.Postalcode" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" />
-                    <ValidationMessage For="@(() => user.Postalcode)" />
+                <div class="col-start-3">
+                    <label class="text-lg font-medium">Stad</label>
+                    <div class="control">
+                        <InputText @bind-Value="user.City" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" />
+                        <ValidationMessage For="@(() => user.City)" />
+                    </div>
                 </div>
-            </div>
-            <div class="w-full my-2">
-                <label class="text-lg font-medium">Provincie</label>
-                <div class="control">
-                    <InputText @bind-Value="user.Province" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" />
-                    <ValidationMessage For="@(() => user.Province)" />
+                <div class="col-start-1">
+                    <label class="text-lg font-medium">Postcode</label>
+                    <div class="control">
+                        <InputText @bind-Value="user.Postalcode" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" />
+                        <ValidationMessage For="@(() => user.Postalcode)" />
+                    </div>
                 </div>
-            </div>
-            <div class="w-full my-2">
-                <label class="text-lg font-medium">Land</label>
-                <div class="control">
-                    <InputText @bind-Value="user.Country" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" />
-                    <ValidationMessage For="@(() => user.Country)" />
+                <div class="col-start-2">
+                    <label class="text-lg font-medium">Provincie</label>
+                    <div class="control">
+                        <InputText @bind-Value="user.Province" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" />
+                        <ValidationMessage For="@(() => user.Province)" />
+                    </div>
+                </div>
+                <div class="col-start-3">
+                    <label class="text-lg font-medium">Land</label>
+                    <div class="control">
+                        <InputText @bind-Value="user.Country" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" />
+                        <ValidationMessage For="@(() => user.Country)" />
+                    </div>
                 </div>
             </div>
             <div class="justify-content-center bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
