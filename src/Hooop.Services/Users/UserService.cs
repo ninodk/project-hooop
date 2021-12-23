@@ -23,6 +23,10 @@ namespace Hooop.Services.Users
         {
             throw new NotImplementedException(); ;   
         }
+        public Task<UserResponse.GetDetail> GetDetailAsync(UserRequest.GetDetail request)
+        {
+            throw new NotImplementedException();
+        }
         public Task<UserResponse.Create> CreateAsync(UserRequest.Create request)
         {
             throw new NotImplementedException();
@@ -35,5 +39,7 @@ namespace Hooop.Services.Users
         {
             throw new NotImplementedException();
         }
+
+        
     }
 }
