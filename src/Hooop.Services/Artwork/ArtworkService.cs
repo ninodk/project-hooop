@@ -19,12 +19,14 @@ namespace Hooop.Services
             _artworks = dbContext.Artwork;
             _categories = dbContext.Categories;
             _collections = dbContext.Collections;
+            _uitgelicht = dbContext.Uitgelicht;
         }
 
         private readonly ArtworkDbContext _dbContext;
         private readonly DbSet<Artwork> _artworks;
         private readonly DbSet<Category> _categories;
         private readonly DbSet<Collection> _collections;
+        private readonly DbSet<Uitgelicht> _uitgelicht;
 
         public async Task<ArtworkResponse.Create> CreateAsync(ArtworkRequest.Create request)
         {
@@ -135,6 +137,23 @@ namespace Hooop.Services
                 Name = x.Name,
                 Price = (double)x.Auction.Price.Value
             }).Take(4).ToListAsync();
+
+            return response;
+        }
+
+        public async Task<ArtworkResponse.GetIndex> GetUitgelichtAsync()
+        {
+            //ID OPHALEN
+            int uitgelicht = _uitgelicht.SingleOrDefault().ArtworkId;
+
+            ArtworkResponse.GetIndex response = new();
+
+            response.Artworks = await GetArtworkById(uitgelicht).Select(x => new ArtworkDTO.Index
+            {
+                Id = x.Id,
+                Name = x.Name,
+                Price = (double)x.Auction.Price.Value
+            }).Take(1).ToListAsync();
 
             return response;
         }

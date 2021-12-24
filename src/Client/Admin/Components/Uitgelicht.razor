@@ -1,0 +1,31 @@
+﻿@code {
+
+}
+@if(artwork is not null)
+{
+    <div class="max-w-screen m-2 flex place-content-center">
+  <div>
+    <div class="max-w-xs m-2 flex place-content-center">
+      <span class="w-max">Huidig uitgelicht kunstwerk</span>
+    </div>
+
+    <div class="m-2 bg-white shadow-md border border-gray-100-200 rounded-xl h-96 max-h-96 max-w-xs">
+      <div class="flex place-content-center max-w-xs">
+        <span class="w-max absolute bg-gray-600 rounded-b-lg px-3 py-1 text-sm font-semibold text-white mb-2">@artwork.Price.ToString("C")</span>
+      </div>
+      <div class="w-full h-max">
+        <img class="object-cover rounded-t-lg w-screen h-max" src="https://via.placeholder.com/50/" alt="Foto van de Tourtafel" />
+      </div>
+      <div class="flex flex-auto h-16">
+        <img src="https://via.placeholder.com/1/" alt="Foto Jean-Marie" class="object-center object-fill border my-2 mx-2 rounded-full h-12 w-12" />
+        <div class="w-max">
+          <p class="text-gray-600 text-lg font-bold w-max">@artwork.Name</p>
+          <p class="font-normal text-base text-yellow-800 w-max">Jean-Marie Waelkens</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+}
+
+
