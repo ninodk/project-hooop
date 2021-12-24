@@ -10,7 +10,7 @@ namespace Hooop.Services.Common
         private readonly string connectionString;
         private const string containerName = "images";
 
-        public string StorageBaseUri => "https://hooopblobstorage.blob.core.windows.net/images";
+        public string StorageBaseUri => "https://hooopblobstorage.blob.core.windows.net/images/";
 
         public BlobStorageService(IConfiguration configuration)
         {

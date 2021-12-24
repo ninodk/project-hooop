@@ -15,6 +15,7 @@ namespace Hooop.Shared.Artwork
             public int Id { get; set; }
             public string Name { get; set; }
             public double Price { get; set; }
+            public string ImageUrl { get; set; }
         }
 
         public class Detail : Index
@@ -28,7 +29,7 @@ namespace Hooop.Shared.Artwork
             public int? CollectieId { get; set; }
             public string CategoryNaam { get; set; }
             public int CategoryId { get; set; }
-            public string Image { get; set; }
+            
         }
 
         public class Create

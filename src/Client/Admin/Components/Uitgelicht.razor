@@ -12,7 +12,7 @@
         <span class="w-max absolute bg-gray-600 rounded-b-lg px-3 py-1 text-sm font-semibold text-white mb-2">@artwork.Price.ToString("C")</span>
       </div>
       <div class="w-full h-max">
-        <img class="object-cover rounded-t-lg w-screen h-max" src="https://via.placeholder.com/50/" alt="Foto van de Tourtafel" />
+        <img class="object-cover rounded-t-lg w-screen h-max" src="@artwork.ImageUrl" alt="@artwork.Name" />
       </div>
       <div class="flex flex-auto h-16">
         <img src="https://via.placeholder.com/1/" alt="Foto Jean-Marie" class="object-center object-fill border my-2 mx-2 rounded-full h-12 w-12" />
@@ -56,7 +56,7 @@
                     @foreach (var artwork in artworks)
                     {
                         <div @onclick="(() => ChangeUitgelicht(artwork.Id))" class="bg-white shadow-md border border-gray-200 rounded-lg">
-                            <img src="/images/tourtafel.jpg" alt="@artwork.Name">
+                            <img src="@artwork.ImageUrl" alt="@artwork.Name">
                             <h2 class="m-2 font-bold">
                                 <a>@artwork.Name</a>
                             </h2>

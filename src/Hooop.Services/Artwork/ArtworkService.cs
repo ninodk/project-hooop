@@ -100,7 +100,7 @@ namespace Hooop.Services
                     CollectieId = x.Collectie.Id,
                     CategoryNaam = x.Category.Name,
                     CategoryId = x.Category.Id,
-                    Image = x.ImageUrl
+                    ImageUrl = x.ImageUrl
                 })
                 .SingleOrDefaultAsync();
             return response;
@@ -126,7 +126,8 @@ namespace Hooop.Services
             {
                 Id = x.Id,
                 Name = x.Name,
-                Price = (double)x.Auction.Price.Value
+                Price = (double)x.Auction.Price.Value,
+                ImageUrl = x.ImageUrl
             }).ToListAsync();
 
 
@@ -138,14 +139,14 @@ namespace Hooop.Services
 
         public async Task<ArtworkResponse.GetIndex> GetLatestAsync()
         {
-            Console.WriteLine("In LATEST ASYNC");
             ArtworkResponse.GetIndex response = new();
 
             response.Artworks = await _artworks.AsNoTracking().OrderByDescending(x => x.Auction.StartDate).Select(x => new ArtworkDTO.Index 
             {
                 Id = x.Id,
                 Name = x.Name,
-                Price = (double)x.Auction.Price.Value
+                Price = (double)x.Auction.Price.Value,
+                ImageUrl = x.ImageUrl
             }).Take(4).ToListAsync();
 
             return response;
@@ -163,7 +164,8 @@ namespace Hooop.Services
                 {
                     Id = x.Id,
                     Name = x.Name,
-                    Price = (double)x.Auction.Price.Value
+                    Price = (double)x.Auction.Price.Value,
+                    ImageUrl = x.ImageUrl
                 }).SingleOrDefaultAsync();
 
                 return response;
@@ -188,7 +190,8 @@ namespace Hooop.Services
                 {
                     Id = x.Id,
                     Name = x.Name,
-                    Price = (double)x.Auction.Price.Value
+                    Price = (double)x.Auction.Price.Value,
+                    ImageUrl = x.ImageUrl
                 }).SingleOrDefaultAsync();
 
                 _dbContext.Entry(uitgelicht).State = EntityState.Modified;
