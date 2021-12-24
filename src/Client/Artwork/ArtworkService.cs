@@ -59,5 +59,11 @@ namespace Hooop.Client.Artwork
             var response = await client.GetFromJsonAsync<ArtworkResponse.GetUitgelicht>($"{endpoint}/uitgelicht");
             return response;
         }
+
+        public async Task<ArtworkResponse.GetUitgelicht> EditUitgelichtAsync(int artworkId)
+        {
+            var response = await client.PutAsJsonAsync($"{endpoint}/uitgelicht", artworkId);
+            return await response.Content.ReadFromJsonAsync<ArtworkResponse.GetUitgelicht>();
+        }
     }
 }

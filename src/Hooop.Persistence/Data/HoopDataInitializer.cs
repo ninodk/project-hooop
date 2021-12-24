@@ -21,7 +21,7 @@ namespace Hooop.Persistence.Data
 
         public void SeedData()
         {
-           // _dbContext.Database.EnsureDeleted();
+            _dbContext.Database.EnsureDeleted();
             if (_dbContext.Database.EnsureCreated())
             {
                 SeedCategorie();

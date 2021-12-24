@@ -162,5 +162,42 @@ namespace Hooop.Services
                 return response;
             }
         }
+
+        public async Task<ArtworkResponse.GetUitgelicht> EditUitgelichtAsync(int artworkId)
+        {
+            ArtworkResponse.GetUitgelicht response = new();
+
+            var uitgelicht = _uitgelicht.SingleOrDefault();
+
+            if (uitgelicht is not null)
+            {
+                //HIER BESTAAT ER AL EEN UITGELICHT
+                uitgelicht.ArtworkId = artworkId;
+
+                response.Artwork = await GetArtworkById(uitgelicht.ArtworkId).Select(x => new ArtworkDTO.Index
+                {
+                    Id = x.Id,
+                    Name = x.Name,
+                    Price = (double)x.Auction.Price.Value
+                }).SingleOrDefaultAsync();
+
+                _dbContext.Entry(uitgelicht).State = EntityState.Modified;
+                await _dbContext.SaveChangesAsync();
+            } else
+            {
+                //WAT MOET ER GEBEUREN ALS ER NOG GEEN UITGELICHT IS
+                Uitgelicht nieuweUitgelicht = new Uitgelicht(artworkId);
+                response.Artwork = await GetArtworkById(nieuweUitgelicht.ArtworkId).Select(x => new ArtworkDTO.Index
+                {
+                    Id = x.Id,
+                    Name = x.Name,
+                    Price = (double)x.Auction.Price.Value
+                }).SingleOrDefaultAsync();
+
+                _uitgelicht.Add(nieuweUitgelicht);
+                await _dbContext.SaveChangesAsync();
+            }
+            return response;
+        }
     }
 }

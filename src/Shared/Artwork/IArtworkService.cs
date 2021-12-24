@@ -15,5 +15,6 @@ namespace Hooop.Shared.Artwork
         Task DeleteAsync(ArtworkRequest.Delete request);
         Task<ArtworkResponse.Create> CreateAsync(ArtworkRequest.Create request);
         Task<ArtworkResponse.Edit> EditAsync(ArtworkRequest.Edit request);
+        Task<ArtworkResponse.GetUitgelicht> EditUitgelichtAsync(int artworkId);
     }
 }

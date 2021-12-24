@@ -54,7 +54,8 @@ namespace Hooop.Client.Admin.Components
 
         private async Task ChangeUitgelicht(int artworkId)
         {
-            artwork = ArtworkService.Get
+            var response = await ArtworkService.EditUitgelichtAsync(artworkId);
+            artwork = response.Artwork;
             Console.WriteLine(artworkId);
         }
     }
