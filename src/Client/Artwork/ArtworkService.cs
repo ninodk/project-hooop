@@ -1,4 +1,5 @@
 ﻿using Hooop.Client.Extensions;
+using Hooop.Client.Infrastructure;
 using Hooop.Shared.Artwork;
 using System;
 using System.Collections.Generic;
@@ -12,16 +13,18 @@ namespace Hooop.Client.Artwork
     public class ArtworkService : IArtworkService
     {
 
-        private readonly HttpClient client;
+        private readonly HttpClient authenticatedClient;
+        private readonly PublicClient publicClient;
         private const string endpoint = "api/artwork";
-        public ArtworkService(HttpClient client)
+        public ArtworkService(HttpClient authenticatedClient, PublicClient publicClient)
         {
-            this.client = client;
+            this.authenticatedClient = authenticatedClient;
+            this.publicClient = publicClient;
         }
 
         public async Task<ArtworkResponse.Create> CreateAsync(ArtworkRequest.Create request)
         {
-            var response = await client.PostAsJsonAsync(endpoint, request);
+            var response = await authenticatedClient.PostAsJsonAsync(endpoint, request);
             return await response.Content.ReadFromJsonAsync<ArtworkResponse.Create>();
         }
 
@@ -37,20 +40,20 @@ namespace Hooop.Client.Artwork
 
         public async Task<ArtworkResponse.GetDetail> GetDetailAsync(ArtworkRequest.GetDetail request)
         {
-            var response = await client.GetFromJsonAsync<ArtworkResponse.GetDetail>($"{endpoint}/{request.ArtworkId}");
+            var response = await publicClient.Client.GetFromJsonAsync<ArtworkResponse.GetDetail>($"{endpoint}/{request.ArtworkId}");
             return response;
         }
 
         public async Task<ArtworkResponse.GetIndex> GetIndexAsync(ArtworkRequest.GetIndex request)
         {
             var queryParameters = request.GetQueryString();
-            var response = await client.GetFromJsonAsync<ArtworkResponse.GetIndex>($"{endpoint}?{queryParameters}");
+            var response = await publicClient.Client.GetFromJsonAsync<ArtworkResponse.GetIndex>($"{endpoint}?{queryParameters}");
             return response;
         }
 
         public async Task<ArtworkResponse.GetIndex> GetLatestAsync()
         {
-            var response = await client.GetFromJsonAsync<ArtworkResponse.GetIndex>($"{endpoint}/latest");
+            var response = await publicClient.Client.GetFromJsonAsync<ArtworkResponse.GetIndex>($"{endpoint}/latest");
             return response;
         }
 
