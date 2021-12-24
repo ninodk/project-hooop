@@ -42,7 +42,7 @@ namespace Hooop.Services
             var collection = await _collections.SingleOrDefaultAsync(c => c.Id == request.Artwork.CollectionId);
             var category = await _categories.SingleOrDefaultAsync(c => c.Id == request.Artwork.CategoryId);
 
-            var imageFilename = Guid.NewGuid().ToString();
+            var imageFilename =  Guid.NewGuid().ToString();
             var imagePath = $"{storageService.StorageBaseUri}{imageFilename}";
 
             var artwork = _artworks.Add(new Artwork(model.Name, model.Description, category, auction, Marketstatus.Listed, collection, imagePath));
@@ -99,7 +99,8 @@ namespace Hooop.Services
                     CollectieName = x.Collectie.Name,
                     CollectieId = x.Collectie.Id,
                     CategoryNaam = x.Category.Name,
-                    CategoryId = x.Category.Id
+                    CategoryId = x.Category.Id,
+                    Image = x.ImageUrl
                 })
                 .SingleOrDefaultAsync();
             return response;

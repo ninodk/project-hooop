@@ -21,6 +21,7 @@ using Hooop.Shared.Property;
 using Hooop.Shared.User;
 using Hooop.Services.Users;
 using Hooop.Services.Common;
+using Microsoft.Extensions.Azure;
 
 namespace Hooop.Server
 {
