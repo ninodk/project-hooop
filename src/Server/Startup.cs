@@ -20,6 +20,7 @@ using Hooop.Services.Property;
 using Hooop.Shared.Property;
 using Hooop.Shared.User;
 using Hooop.Services.Users;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Hooop.Services.Common;
 using Microsoft.Extensions.Azure;
 
@@ -60,13 +61,23 @@ namespace Hooop.Server
             });
 
             services.AddControllersWithViews().AddFluentValidation(fv => fv.RegisterValidatorsFromAssemblyContaining<ArtworkDTO.Create.Validator>());
-            services.AddControllersWithViews();
-            services.AddRazorPages();
+            //services.AddControllersWithViews();
+            
             services.AddSwaggerGen(c =>
             {
                 c.CustomSchemaIds(x => $"{x.DeclaringType.Name}.{x.Name}");
                 c.SwaggerDoc("v1", new OpenApiInfo { Title = "Api", Version = "v1" });
             });
+            services.AddAuthentication(options =>
+            {
+                options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+            }).AddJwtBearer(options =>
+            {
+                options.Authority = Configuration["Auth0:Authority"];
+                options.Audience = Configuration["Auth0:ApiIdentifier"];
+            });
+
             services.AddRazorPages();
             services.AddScoped<IArtworkService, ArtworkService>();
             services.AddScoped<ICategoryService, CategoryService>();
@@ -104,12 +115,13 @@ namespace Hooop.Server
             init.SeedData();
 
             app.UseHttpsRedirection();
-            app.UseRouting();
-            //app.UseAuthorization();
             app.UseBlazorFrameworkFiles();
             app.UseStaticFiles();
 
+            app.UseRouting();
 
+            app.UseAuthentication();
+            app.UseAuthorization();
 
             app.UseEndpoints(endpoints =>
             {
