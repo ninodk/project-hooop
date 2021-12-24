@@ -20,6 +20,7 @@ using Hooop.Services.Property;
 using Hooop.Shared.Property;
 using Hooop.Shared.User;
 using Hooop.Services.Users;
+using Hooop.Services.Common;
 
 namespace Hooop.Server
 {
@@ -71,6 +72,7 @@ namespace Hooop.Server
             services.AddScoped<ICollectionService, CollectionService>();
             services.AddScoped<IPropertyService, PropertyService>();
             services.AddScoped<IUserService, FakeUserService>();
+            services.AddScoped<IStorageService, BlobStorageService>();
             services.AddScoped<HoopDataInitializer>();
             services.AddCors(options => options.AddPolicy("AllowAllOrigins", builder => builder.AllowAnyOrigin()));
         }

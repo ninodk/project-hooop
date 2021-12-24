@@ -42,6 +42,7 @@ namespace Hooop.Shared.Artwork
             public Object foto { get; set; }
             public int CollectionId { get; set; }
             public int CategoryId { get; set; }
+            public int ImageAmount { get; set; }
 
             public Create()
             {
@@ -70,6 +71,8 @@ namespace Hooop.Shared.Artwork
                         .GreaterThan(x => x.Startdatum).WithMessage("De einddatum van een veiling moet na de begindatum van een veiling vallen.");
                     RuleFor(x => x.CategoryId)
                         .NotEmpty().WithMessage("Gelieve een categorie te kiezen");
+                    RuleFor(x => x.ImageAmount).GreaterThanOrEqualTo(1)
+                        .WithMessage("Gelieve een foto toe te voegen.");
                 }
             }
         }
