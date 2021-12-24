@@ -19,12 +19,14 @@ namespace Hooop.Services
             _artworks = dbContext.Artwork;
             _categories = dbContext.Categories;
             _collections = dbContext.Collections;
+            _uitgelicht = dbContext.Uitgelicht;
         }
 
         private readonly ArtworkDbContext _dbContext;
         private readonly DbSet<Artwork> _artworks;
         private readonly DbSet<Category> _categories;
         private readonly DbSet<Collection> _collections;
+        private readonly DbSet<Uitgelicht> _uitgelicht;
 
         public async Task<ArtworkResponse.Create> CreateAsync(ArtworkRequest.Create request)
         {
@@ -136,6 +138,65 @@ namespace Hooop.Services
                 Price = (double)x.Auction.Price.Value
             }).Take(4).ToListAsync();
 
+            return response;
+        }
+
+        public async Task<ArtworkResponse.GetUitgelicht> GetUitgelichtAsync()
+        {
+            //ID OPHALEN
+            Uitgelicht uitgelicht = _uitgelicht.SingleOrDefault();
+            ArtworkResponse.GetUitgelicht response = new();
+            if (uitgelicht is not null)
+            {
+  
+                response.Artwork = await GetArtworkById(uitgelicht.ArtworkId).Select(x => new ArtworkDTO.Index
+                {
+                    Id = x.Id,
+                    Name = x.Name,
+                    Price = (double)x.Auction.Price.Value
+                }).SingleOrDefaultAsync();
+
+                return response;
+            } else
+            {
+                return response;
+            }
+        }
+
+        public async Task<ArtworkResponse.GetUitgelicht> EditUitgelichtAsync(int artworkId)
+        {
+            ArtworkResponse.GetUitgelicht response = new();
+
+            var uitgelicht = _uitgelicht.SingleOrDefault();
+
+            if (uitgelicht is not null)
+            {
+                //HIER BESTAAT ER AL EEN UITGELICHT
+                uitgelicht.ArtworkId = artworkId;
+
+                response.Artwork = await GetArtworkById(uitgelicht.ArtworkId).Select(x => new ArtworkDTO.Index
+                {
+                    Id = x.Id,
+                    Name = x.Name,
+                    Price = (double)x.Auction.Price.Value
+                }).SingleOrDefaultAsync();
+
+                _dbContext.Entry(uitgelicht).State = EntityState.Modified;
+                await _dbContext.SaveChangesAsync();
+            } else
+            {
+                //WAT MOET ER GEBEUREN ALS ER NOG GEEN UITGELICHT IS
+                Uitgelicht nieuweUitgelicht = new Uitgelicht(artworkId);
+                response.Artwork = await GetArtworkById(nieuweUitgelicht.ArtworkId).Select(x => new ArtworkDTO.Index
+                {
+                    Id = x.Id,
+                    Name = x.Name,
+                    Price = (double)x.Auction.Price.Value
+                }).SingleOrDefaultAsync();
+
+                _uitgelicht.Add(nieuweUitgelicht);
+                await _dbContext.SaveChangesAsync();
+            }
             return response;
         }
     }

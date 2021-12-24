@@ -52,5 +52,17 @@ namespace Hooop.Server.Controllers
         {
             return artworkService.EditAsync(request);
         }
+
+        [HttpGet("uitgelicht")]
+        public Task<ArtworkResponse.GetUitgelicht> GetUitgelichtAsync()
+        {
+            return artworkService.GetUitgelichtAsync();
+        }
+
+        [HttpPut("uitgelicht")]
+        public Task<ArtworkResponse.GetUitgelicht> EditUitgelichtAsync([FromBody] int artworkId)
+        {
+            return artworkService.EditUitgelichtAsync(artworkId);
+        }
     }
 }
