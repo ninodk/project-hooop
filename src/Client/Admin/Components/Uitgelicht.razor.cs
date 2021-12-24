@@ -12,7 +12,7 @@ namespace Hooop.Client.Admin.Components
         protected override async Task OnInitializedAsync()
         {
             var response = await ArtworkService.GetUitgelichtAsync();
-            artwork = response.Artworks[0];
+            artwork = response.Artwork;
         }
     }
 }

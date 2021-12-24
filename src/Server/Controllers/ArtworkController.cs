@@ -54,7 +54,7 @@ namespace Hooop.Server.Controllers
         }
 
         [HttpGet("uitgelicht")]
-        public Task<ArtworkResponse.GetIndex> GetUitgelichtAsync()
+        public Task<ArtworkResponse.GetUitgelicht> GetUitgelichtAsync()
         {
             return artworkService.GetUitgelichtAsync();
         }

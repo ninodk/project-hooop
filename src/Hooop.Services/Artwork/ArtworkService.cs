@@ -141,21 +141,28 @@ namespace Hooop.Services
             return response;
         }
 
-        public async Task<ArtworkResponse.GetIndex> GetUitgelichtAsync()
+        public async Task<ArtworkResponse.GetUitgelicht> GetUitgelichtAsync()
         {
             //ID OPHALEN
-            int uitgelicht = _uitgelicht.SingleOrDefault().ArtworkId;
-
-            ArtworkResponse.GetIndex response = new();
-
-            response.Artworks = await GetArtworkById(uitgelicht).Select(x => new ArtworkDTO.Index
+            Uitgelicht uitgelicht = _uitgelicht.SingleOrDefault();
+            ArtworkResponse.GetUitgelicht response = new();
+            if (uitgelicht is not null)
             {
-                Id = x.Id,
-                Name = x.Name,
-                Price = (double)x.Auction.Price.Value
-            }).Take(1).ToListAsync();
+  
+                response.Artwork = await GetArtworkById(uitgelicht.ArtworkId).Select(x => new ArtworkDTO.Index
+                {
+                    Id = x.Id,
+                    Name = x.Name,
+                    Price = (double)x.Auction.Price.Value
+                }).SingleOrDefaultAsync();
 
-            return response;
+                return response;
+            } else
+            {
+                return response;
+            }
+
+            
         }
     }
 }

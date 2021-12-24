@@ -54,9 +54,9 @@ namespace Hooop.Client.Artwork
             return response;
         }
 
-        public async Task<ArtworkResponse.GetIndex> GetUitgelichtAsync()
+        public async Task<ArtworkResponse.GetUitgelicht> GetUitgelichtAsync()
         {
-            var response = await client.GetFromJsonAsync<ArtworkResponse.GetIndex>($"{endpoint}/latest");
+            var response = await client.GetFromJsonAsync<ArtworkResponse.GetUitgelicht>($"{endpoint}/uitgelicht");
             return response;
         }
     }
