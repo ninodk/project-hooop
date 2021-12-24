@@ -92,6 +92,7 @@ namespace Hooop.Server
             services.AddScoped<IPropertyService, PropertyService>();
             services.AddScoped<IUserService, FakeUserService>();
             services.AddScoped<IStorageService, BlobStorageService>();
+            services.AddScoped<IUserService, UserService>();
             services.AddScoped<HoopDataInitializer>();
             services.AddCors(options => options.AddPolicy("AllowAllOrigins", builder => builder.AllowAnyOrigin()));
         }

@@ -20,7 +20,7 @@ namespace Hooop.Client.Users
         public async Task<UserResponse.GetIndex> GetIndexAsync(UserRequest.GetIndex request)
         {
             var queryParameters = request.GetQueryString();
-            var response = await publicClient.Client.GetFromJsonAsync<UserResponse.GetIndex>($"{endpoint}?{queryParameters}");
+            var response = await authenticatedClient.GetFromJsonAsync<UserResponse.GetIndex>($"{endpoint}?{queryParameters}");
             return response;
         }
         public Task<UserResponse.GetDetail> GetDetailAsync(UserRequest.GetDetail request)

@@ -10,17 +10,16 @@ namespace Hooop.Client.Admin.Components.UserManagement
     public partial class Users
     {
         [Inject] public IUserService UserService { get; set; }
-        [Inject] HttpClient Http { get; set; }
-        //private List<UserDTO.Index> users { get; set; }
-        private IEnumerable<UserDTO.Index>? users;
+        private List<UserDTO.Index> users;
         protected override async Task OnInitializedAsync()
         {
-            users = await Http.GetFromJsonAsync<UserDTO.Index[]>("user");
-            /*
+            await GetUsersAsync();
+        }
+        private async Task GetUsersAsync()
+        {
             UserRequest.GetIndex request = new();
             var response = await UserService.GetIndexAsync(request);
             users = response.Users;
-            */
         }
         private void BlockUser()
         {

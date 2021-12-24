@@ -7,20 +7,22 @@ namespace Hooop.Shared.User
     {
         public class Index
         {
-            public int UserId { get; set; }
+            public string UserId { get; set; }
             public string Email { get; set; }
             public string FirstName { get; set; }
             public string LastName { get; set; }
+            public string Username { get; set; }
             public string Status { get; set; }
             public string Role { get; set; }
         }
         public class Detail : Index
         {
             public string ProfileImage { get; set; }
-            public string BannerImage { get; set; }
-            public string Bio { get; set; }
             public string Phonenumber { get; set; }
             public DateTime DateOfBirth { get; set; }
+            //User metadata
+            public string BannerImage { get; set; }
+            public string Bio { get; set; }
             public string City { get; set; }
             public string Street { get; set; }
             public string Postalcode { get; set; }

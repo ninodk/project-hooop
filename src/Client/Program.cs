@@ -4,7 +4,8 @@ using Hooop.Client.Categories;
 using Hooop.Client.Collections;
 using Hooop.Client.Infrastructure;
 using Hooop.Client.Ordering;
-using Hooop.Services.Users;
+using Hooop.Client.Users;
+//using Hooop.Services.Users;
 using Hooop.Shared.Artwork;
 using Hooop.Shared.Categories;
 using Hooop.Shared.Collections;
@@ -50,6 +51,7 @@ namespace Hooop.Client
             builder.Services.AddScoped<ICategoryService, CategoryService>();
             builder.Services.AddScoped<ICollectionService, CollectionService>();
             builder.Services.AddScoped<IPropertyService, PropertyService>();
+            builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<IUserService, FakeUserService>();
             builder.Services.AddHttpClient<StorageService>();
 

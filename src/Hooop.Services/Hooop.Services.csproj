@@ -13,6 +13,7 @@
     <None Remove="Bogus" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="Auth0Net.DependencyInjection" Version="1.5.0" />
     <PackageReference Include="Azure.Storage.Blobs" Version="12.10.0" />
     <PackageReference Include="Bogus" Version="34.0.1" />
     <PackageReference Include="Microsoft.AspNetCore.Http" Version="2.2.2" />

@@ -1,27 +1,34 @@
-﻿using Hooop.Domain.Users;
+﻿using Auth0.ManagementApi;
+using Auth0.ManagementApi.Models;
+using Auth0.ManagementApi.Paging;
 using Hooop.Persistence;
 using Hooop.Shared.User;
-using Microsoft.EntityFrameworkCore;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace Hooop.Services.Users
 {
     public class UserService : IUserService
     {
-        private readonly ArtworkDbContext _dbContext;
-        private readonly DbSet<User> _users;
-        public UserService(ArtworkDbContext dbContext)
+        private readonly ManagementApiClient _managementApiClient;
+        public UserService(ManagementApiClient managementApiClient)
         {
-            _dbContext = dbContext;
-            _users = dbContext.Users;
+            _managementApiClient = managementApiClient;
         }
-        public Task<UserResponse.GetIndex> GetIndexAsync(UserRequest.GetIndex request)
+        public async Task<UserResponse.GetIndex> GetIndexAsync(UserRequest.GetIndex request)
         {
-            throw new NotImplementedException(); ;   
+            UserResponse.GetIndex response = new();
+            var users = await _managementApiClient.Users.GetAllAsync(new GetUsersRequest(), new PaginationInfo());
+            response.Users = users.Select(x => new UserDTO.Index
+            {
+                Email = x.Email,
+                FirstName = x.FirstName,
+                LastName = x.LastName,
+                Username = x.UserName,
+                //Status = (x.Blocked ?? false).ToString(),
+            }).ToList();
+            return response;
         }
         public Task<UserResponse.GetDetail> GetDetailAsync(UserRequest.GetDetail request)
         {
@@ -40,6 +47,6 @@ namespace Hooop.Services.Users
             throw new NotImplementedException();
         }
 
-        
+
     }
 }

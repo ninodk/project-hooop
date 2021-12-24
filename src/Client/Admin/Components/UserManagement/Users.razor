@@ -16,7 +16,8 @@ else
         <table class="border-collapse min-w-full table-fixed">
             <thead>
                 <tr class="bg-yellow-900 text-white">
-                    <th class="px-3 py-1 ">E-mailadres</th>
+                    <th class="px-3 py-1">User ID</th>
+                    <th class="px-3 py-1">E-mailadres</th>
                     <th class="px-3 py-1">Naam</th>
                     <th class="px-3 py-1">Gebruikersnaam</th>
                     <th class="px-3 py-1">Status</th>
@@ -28,11 +29,12 @@ else
                 @foreach (var user in users)
                 {
                     <tr class="border-b-2 border-yellow-900 last:border-none">
-                        <th class="px-3 py-1 font-normal">@user.Email</th>
-                        <td class="px-3 py-1">@(user.FirstName + " " + user.LastName)</td>
-                        <td class="px-3 py-1">@(user.FirstName + "" + user.LastName)</td>
+                        <th class="px-3 py-1 font-normal">@user?.UserId</th>
+                        <th class="px-3 py-1 font-normal">@user?.Email</th>
+                        <td class="px-3 py-1">@(user?.FirstName + " " + user.LastName)</td>
+                        <td class="px-3 py-1">@user?.Username</td>
                         <td class="px-3 py-1">@user?.Status</td>
-                        <td class="px-3 py-1">@user?.Role</td>
+                        <td class="px-3 py-1">@user?.Role</td>  
                         <td class="px-3 py-1">
                             <button @onclick="BlockUser" class="text-white text-xs bg-red-500 rounded-full px-1 py-1">Blokkeer</button>
                         </td>

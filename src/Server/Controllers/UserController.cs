@@ -1,11 +1,6 @@
-﻿using Auth0.ManagementApi;
-using Auth0.ManagementApi.Models;
-using Auth0.ManagementApi.Paging;
-using Hooop.Shared.User;
+﻿using Hooop.Shared.User;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 
 namespace Hooop.Server.Controllers
@@ -15,23 +10,16 @@ namespace Hooop.Server.Controllers
     [Authorize(Roles = "Administrator")]
     public class UserController : ControllerBase
     {
-        private readonly ManagementApiClient _managementApiClient;
-        public UserController(ManagementApiClient managementApiClient)
+        private readonly IUserService userService;
+        public UserController(IUserService userService)
         {
-            _managementApiClient = managementApiClient;
+            this.userService = userService;
+        }
+        [HttpGet]
+        public Task<UserResponse.GetIndex> GetIndexAsync([FromQuery] UserRequest.GetIndex request)
+        {
+            return userService.GetIndexAsync(request);
         }
 
-        [HttpGet]
-        public async Task<IEnumerable<UserDTO.Index>> GetUsers()
-        {
-            var users = await _managementApiClient.Users.GetAllAsync(new GetUsersRequest(), new PaginationInfo());
-            return users.Select(x => new UserDTO.Index
-            {
-                Email = x.Email,
-                FirstName = x.FirstName,
-                LastName = x.LastName,
-                
-            });
-        }
     }
 }
