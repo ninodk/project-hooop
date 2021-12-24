@@ -27,23 +27,34 @@
                 Ontdek
             </NavLink>
         </li>
-        <li class="list-none">
-            <NavLink class="nav-link focus:bg-white focus:text-yellow-900 px-3 py-2 rounded-md text-sm font-medium" href="kunstwerkOnlinePublicatie">
-                Creeer
-            </NavLink>
-        </li>
-        <li class="list-none">
-            <NavLink class="nav-link focus:bg-white focus:text-yellow-900 px-3 py-2 rounded-md text-sm font-medium" href="registreren">
-                Registreren
-            </NavLink>
-        </li>
+        <AuthorizeView Roles="Artist">
+            <NotAuthorized>
+                <li class="list-none">
+                    <NavLink class="nav-link focus:bg-white focus:text-yellow-900 px-3 py-2 rounded-md text-sm font-medium" href="kunstwerkOnlinePublicatie">
+                        Creeer
+                    </NavLink>
+                </li>
+            </NotAuthorized>
+            <NotAuthorized>
+                <li class="list-none">
+                    <NavLink class="nav-link focus:bg-white focus:text-yellow-900 px-3 py-2 rounded-md text-sm font-medium" href="registreren">
+                        Registreren
+                    </NavLink>
+                </li>
+            </NotAuthorized>
+        </AuthorizeView>
         <li class="list-none">
             <NavLink class="nav-link focus:bg-white focus:text-yellow-900 px-3 py-2 rounded-md text-sm font-medium" href="over">
                 Over
             </NavLink>
         </li>
+        <li class="list-none">
+            <div class="absolute right-1">
+                <AccessControl />
+            </div>
+        </li>
         <li class="origin-top-right absolute right-0 mr-3 align-middle">
-            <AccessControl />
+
             <div @onclick="ToggleDropdown">
                 <button type="button" class="bg-gray-800 flex text-sm rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
                     <span class="sr-only">Open gebruikersmenu</span>

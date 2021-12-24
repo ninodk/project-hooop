@@ -2,6 +2,7 @@ using Append.Blazor.Sidepanel;
 using Hooop.Client.Artwork;
 using Hooop.Client.Categories;
 using Hooop.Client.Collections;
+using Hooop.Client.Infrastructure;
 using Hooop.Client.Ordering;
 using Hooop.Services.Users;
 using Hooop.Shared.Artwork;
@@ -9,6 +10,7 @@ using Hooop.Shared.Categories;
 using Hooop.Shared.Collections;
 using Hooop.Shared.Property;
 using Hooop.Shared.User;
+using Microsoft.AspNetCore.Components.WebAssembly.Authentication;
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -27,14 +29,19 @@ namespace Hooop.Client
             var builder = WebAssemblyHostBuilder.CreateDefault(args);
             builder.RootComponents.Add<App>("#app");
 
-            builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.HostEnvironment.BaseAddress) });
+            builder.Services.AddHttpClient("AuthenticatedServerAPI", client => client.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress))
+                .AddHttpMessageHandler<BaseAddressAuthorizationMessageHandler>();
 
+            builder.Services.AddScoped(sp => sp.GetRequiredService<IHttpClientFactory>()
+                   .CreateClient("AuthenticatedServerAPI"));
+
+            builder.Services.AddHttpClient<PublicClient>(client => client.BaseAddress = new Uri(builder.HostEnvironment.BaseAddress));
             builder.Services.AddOidcAuthentication(options =>
             {
                 builder.Configuration.Bind("Auth0", options.ProviderOptions);
                 options.ProviderOptions.ResponseType = "code";
                 options.ProviderOptions.AdditionalProviderParameters.Add("audience", builder.Configuration["Auth0:Audience"]);
-            });
+            }).AddAccountClaimsPrincipalFactory<ArrayClaimsPrincipalFactory<RemoteUserAccount>>();
 
             builder.Services.AddSidepanel();
             builder.Services.AddScoped<Cart>();

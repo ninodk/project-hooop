@@ -1,5 +1,6 @@
 ﻿using Hooop.Shared.Artwork;
 using Hooop.Shared.Property;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 

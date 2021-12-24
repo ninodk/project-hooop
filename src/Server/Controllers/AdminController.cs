@@ -6,9 +6,8 @@ using System.Threading.Tasks;
 
 namespace Hooop.Server.Controllers
 {
-    [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
+    [Route("api/[controller]")]
     public class AdminController : ControllerBase
     {
         private readonly ICategoryService categoryService;

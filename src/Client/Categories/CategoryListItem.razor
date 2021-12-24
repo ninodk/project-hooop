@@ -1,7 +1,7 @@
 ﻿<div class="cursor-pointer m-2 bg-white shadow-md border border-gray-200 rounded-xl mb-3" @onclick="Toggle">
     <img class="object-fill rounded-t-lg" src="@Category.FeatureImage" alt="@Category.FeatureImage">
     <h2 class="m-3 text-center font-bold">@Category.Name</h2>
-    <AuthorizeView Roles="@Roles.Administrator">
+    <AuthorizeView Roles="Administrator">
         @if (categoryOptions)
         {
             @if (isRequestingDelete)
