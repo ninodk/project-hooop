@@ -161,8 +161,6 @@ namespace Hooop.Services
             {
                 return response;
             }
-
-            
         }
     }
 }
