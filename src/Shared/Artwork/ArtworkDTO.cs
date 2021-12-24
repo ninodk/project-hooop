@@ -15,6 +15,7 @@ namespace Hooop.Shared.Artwork
             public int Id { get; set; }
             public string Name { get; set; }
             public double Price { get; set; }
+            public string ImageUrl { get; set; }
         }
 
         public class Detail : Index
@@ -28,6 +29,7 @@ namespace Hooop.Shared.Artwork
             public int? CollectieId { get; set; }
             public string CategoryNaam { get; set; }
             public int CategoryId { get; set; }
+            
         }
 
         public class Create
@@ -39,9 +41,10 @@ namespace Hooop.Shared.Artwork
             public double prijs { get; set; }
             public string auctionStatus { get; set; }
             public int auctionType { get; set; }
-            public Object foto { get; set; }
+            public string imageName { get; set; }
             public int CollectionId { get; set; }
             public int CategoryId { get; set; }
+            public int ImageAmount { get; set; }
 
             public Create()
             {
@@ -70,6 +73,8 @@ namespace Hooop.Shared.Artwork
                         .GreaterThan(x => x.Startdatum).WithMessage("De einddatum van een veiling moet na de begindatum van een veiling vallen.");
                     RuleFor(x => x.CategoryId)
                         .NotEmpty().WithMessage("Gelieve een categorie te kiezen");
+                    RuleFor(x => x.ImageAmount).GreaterThanOrEqualTo(1)
+                        .WithMessage("Gelieve een foto toe te voegen.");
                 }
             }
         }

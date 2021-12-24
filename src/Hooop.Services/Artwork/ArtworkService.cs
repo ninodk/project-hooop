@@ -3,6 +3,7 @@ using Hooop.Domain.Common;
 using Hooop.Domain.Gallery;
 using Hooop.Domain.Users;
 using Hooop.Persistence;
+using Hooop.Services.Common;
 using Hooop.Shared.Artwork;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -13,13 +14,14 @@ namespace Hooop.Services
 {
     public class ArtworkService : IArtworkService
     {
-        public ArtworkService(ArtworkDbContext dbContext)
+        public ArtworkService(ArtworkDbContext dbContext, IStorageService storageService)
         {
             _dbContext = dbContext;
             _artworks = dbContext.Artwork;
             _categories = dbContext.Categories;
             _collections = dbContext.Collections;
             _uitgelicht = dbContext.Uitgelicht;
+            this.storageService = storageService;
         }
 
         private readonly ArtworkDbContext _dbContext;
@@ -27,6 +29,7 @@ namespace Hooop.Services
         private readonly DbSet<Category> _categories;
         private readonly DbSet<Collection> _collections;
         private readonly DbSet<Uitgelicht> _uitgelicht;
+        private readonly IStorageService storageService;
 
         public async Task<ArtworkResponse.Create> CreateAsync(ArtworkRequest.Create request)
         {
@@ -39,10 +42,16 @@ namespace Hooop.Services
             var collection = await _collections.SingleOrDefaultAsync(c => c.Id == request.Artwork.CollectionId);
             var category = await _categories.SingleOrDefaultAsync(c => c.Id == request.Artwork.CategoryId);
 
-            var artwork = _artworks.Add(new Artwork(model.Name, model.Description, category, auction, Marketstatus.Listed, collection));
+            var imageFilename =  Guid.NewGuid().ToString();
+            var imagePath = $"{storageService.StorageBaseUri}{imageFilename}";
 
+            var artwork = _artworks.Add(new Artwork(model.Name, model.Description, category, auction, Marketstatus.Listed, collection, imagePath));
             await _dbContext.SaveChangesAsync();
+
+            var uploadUri = storageService.CreateUploadUri(imageFilename);
+
             response.ArtworkId = artwork.Entity.Id;
+            response.UploadUri = uploadUri;
             return response;
 
         }
@@ -90,7 +99,8 @@ namespace Hooop.Services
                     CollectieName = x.Collectie.Name,
                     CollectieId = x.Collectie.Id,
                     CategoryNaam = x.Category.Name,
-                    CategoryId = x.Category.Id
+                    CategoryId = x.Category.Id,
+                    ImageUrl = x.ImageUrl
                 })
                 .SingleOrDefaultAsync();
             return response;
@@ -116,7 +126,8 @@ namespace Hooop.Services
             {
                 Id = x.Id,
                 Name = x.Name,
-                Price = (double)x.Auction.Price.Value
+                Price = (double)x.Auction.Price.Value,
+                ImageUrl = x.ImageUrl
             }).ToListAsync();
 
 
@@ -128,14 +139,14 @@ namespace Hooop.Services
 
         public async Task<ArtworkResponse.GetIndex> GetLatestAsync()
         {
-            Console.WriteLine("In LATEST ASYNC");
             ArtworkResponse.GetIndex response = new();
 
             response.Artworks = await _artworks.AsNoTracking().OrderByDescending(x => x.Auction.StartDate).Select(x => new ArtworkDTO.Index 
             {
                 Id = x.Id,
                 Name = x.Name,
-                Price = (double)x.Auction.Price.Value
+                Price = (double)x.Auction.Price.Value,
+                ImageUrl = x.ImageUrl
             }).Take(4).ToListAsync();
 
             return response;
@@ -153,7 +164,8 @@ namespace Hooop.Services
                 {
                     Id = x.Id,
                     Name = x.Name,
-                    Price = (double)x.Auction.Price.Value
+                    Price = (double)x.Auction.Price.Value,
+                    ImageUrl = x.ImageUrl
                 }).SingleOrDefaultAsync();
 
                 return response;
@@ -178,7 +190,8 @@ namespace Hooop.Services
                 {
                     Id = x.Id,
                     Name = x.Name,
-                    Price = (double)x.Auction.Price.Value
+                    Price = (double)x.Auction.Price.Value,
+                    ImageUrl = x.ImageUrl
                 }).SingleOrDefaultAsync();
 
                 _dbContext.Entry(uitgelicht).State = EntityState.Modified;
