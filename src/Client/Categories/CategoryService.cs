@@ -32,10 +32,10 @@ namespace Hooop.Client.Categories
             throw new NotImplementedException();
         }
 
-        public Task<CategoryResponse.Edit> EditAsync(CategoryRequest.Edit request)
+        public async Task<CategoryResponse.Edit> EditAsync(CategoryRequest.Edit request)
         {
-            //authenticatedClient
-            throw new NotImplementedException();
+            var response = await client.PutAsJsonAsync($"{endpoint}", request);
+            return await response.Content.ReadFromJsonAsync<CategoryResponse.Edit>();
         }
 
         public async Task<CategoryResponse.GetDetail> GetDetailAsync(CategoryRequest.GetDetail request)
@@ -54,6 +54,12 @@ namespace Hooop.Client.Categories
         {
             var response = await publicClient.Client.GetFromJsonAsync<CategoryResponse.GetList>($"{endpoint}/list");
             return response;
+        }
+
+        public async Task<CategoryResponse.Edit> EditImageAsync(CategoryRequest.Edit request)
+        {
+            var response = await client.PutAsJsonAsync($"{endpoint}", request);
+            return await response.Content.ReadFromJsonAsync<CategoryResponse.Edit>();
         }
     }
 }

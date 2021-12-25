@@ -41,7 +41,6 @@ namespace Hooop.Shared.Artwork
             public double prijs { get; set; }
             public string auctionStatus { get; set; }
             public int auctionType { get; set; }
-            public string imageName { get; set; }
             public int CollectionId { get; set; }
             public int CategoryId { get; set; }
             public int ImageAmount { get; set; }

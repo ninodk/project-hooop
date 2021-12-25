@@ -34,7 +34,7 @@ namespace Hooop.Shared.Categories
                 public Validator()
                 {
                     RuleFor(x => x.Name).NotEmpty().Length(1,250);
-                    RuleFor(x => x.FeatureImage).NotEmpty();
+                    RuleFor(x => x.FeatureImage).NotEmpty().WithMessage("Afbeelding is verplicht.");
                     RuleFor(x => x.Description).NotEmpty().Length(1, 250);
                 }
             }
