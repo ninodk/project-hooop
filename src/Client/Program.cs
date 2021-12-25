@@ -1,20 +1,3 @@
-using System;
-using System.Net.Http;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using System.Text;
-using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
-using Hooop.Client.Shared;
-using Microsoft.AspNetCore.Components.Authorization;
-using Hooop.Shared.Artwork;
-using Hooop.Shared.Collections;
-using Hooop.Shared.Categories;
-using Hooop.Shared.Bid;
-using Hooop.Shared.Auction;
-using Hooop.Shared.Order;
 using Append.Blazor.Sidepanel;
 using Hooop.Client.Artwork;
 using Hooop.Client.Categories;
@@ -22,12 +5,21 @@ using Hooop.Client.Collections;
 using Hooop.Client.Infrastructure;
 using Hooop.Client.Ordering;
 using Hooop.Client.Users;
+//using Hooop.Services.Users;
+using Hooop.Shared.Artwork;
+using Hooop.Shared.Categories;
+using Hooop.Shared.Collections;
 using Hooop.Shared.Property;
 using Hooop.Shared.User;
 using Microsoft.AspNetCore.Components.WebAssembly.Authentication;
+using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using System;
+using System.Net.Http;
+using System.Threading.Tasks;
 using Hooop.Services.Users;
-using Hooop.Client.Bid;
-using Hooop.Client.Auction;
+using Hooop.Client.Infrastructure;
 
 namespace Hooop.Client
 {
@@ -62,9 +54,8 @@ namespace Hooop.Client
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<IUserService, FakeUserService>();
             builder.Services.AddHttpClient<StorageService>();
-            builder.Services.AddScoped<IBidService, BidService>();
-            builder.Services.AddScoped<IAuctionService, AuctionService>();
-            builder.Services.AddScoped<IOrderService, OrderService>();
+
+            //builder.Services.AddScoped<IUserService, UserService>();
             await builder.Build().RunAsync();
         }
     }

@@ -46,36 +46,36 @@ namespace Hooop.Services.Categories
         public async Task<CategoryResponse.GetDetail> GetDetailAsync(CategoryRequest.GetDetail request)
         {
             CategoryResponse.GetDetail response = new();
-            response.Category = await _categories.Select(x => new CategoryDTO.Detail
+            response.Category = _categories.Select(x => new CategoryDTO.Detail
             {
                 Id = x.Id,
                 Name = x.Name,
                 FeatureImage = x.FeatureImage,
                 Description = x.Description,
-            }).SingleOrDefaultAsync(x => x.Id == request.CategoryId);
+            }).SingleOrDefault(x => x.Id == request.CategoryId);
             return response;
         }
 
         public async Task<CategoryResponse.GetIndex> GetIndexAsync(CategoryRequest.GetIndex request)
         {
             CategoryResponse.GetIndex response = new();
-            response.Categories = await _categories.Select(x => new CategoryDTO.Index
+            response.Categories = _categories.Select(x => new CategoryDTO.Index
             {
                 Id = x.Id,
                 Name = x.Name,
                 FeatureImage = x.FeatureImage,
-            }).ToListAsync();
+            }).ToList();
             return response;
         }
 
         public async Task<CategoryResponse.GetList> GetListAsync()
         {
             CategoryResponse.GetList response = new();
-            response.CategoryList = await _categories.Select(x => new CategoryDTO.List
+            response.CategoryList = _categories.Select(x => new CategoryDTO.List
             {
                 Id = x.Id,
                 Name = x.Name,
-            }).ToListAsync();
+            }).ToList();
 
             return response;
         }

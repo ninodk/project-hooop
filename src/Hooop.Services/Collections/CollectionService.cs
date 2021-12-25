@@ -61,7 +61,7 @@ namespace Hooop.Services.Collections
         {
             Console.WriteLine("4e " + request.CollectionId);
             CollectionResponse.GetDetail response = new();
-            response.Collection = await _collections.Select(x => new CollectionDTO.Detail
+            response.Collection = _collections.Select(x => new CollectionDTO.Detail
             {
                 Id = x.Id,
                 Name = x.Name,
@@ -71,14 +71,14 @@ namespace Hooop.Services.Collections
                 BannerImage = x.BannerImage,
                 ExternalLink = x.ExternalLink,
                 Username = x.User.GetUsername(),
-            }).SingleOrDefaultAsync(x => x.Id == request.CollectionId);
+            }).SingleOrDefault(x => x.Id == request.CollectionId);
             return response;
         }
 
         public async Task<CollectionResponse.GetIndex> GetIndexAsync(CollectionRequest.GetIndex request)
         {
             CollectionResponse.GetIndex response = new();
-            response.Collections = await _collections.Select(x => new CollectionDTO.Index
+            response.Collections = _collections.Select(x => new CollectionDTO.Index
             {
                 Id = x.Id,
                 Name = x.Name,
@@ -87,18 +87,18 @@ namespace Hooop.Services.Collections
                 FeatureImage = x.FeatureImage,
                 BannerImage = x.BannerImage,
                 Username = x.User.GetUsername(),
-            }).ToListAsync();
+            }).ToList();
             return response;
         }
 
         public async Task<CollectionResponse.GetList> GetListAsync()
         {
             CollectionResponse.GetList response = new();
-            response.CollectionList = await _collections.Select(x => new CollectionDTO.List
+            response.CollectionList = _collections.Select(x => new CollectionDTO.List
             {
                 Id = x.Id,
                 Name = x.Name,
-            }).ToListAsync();
+            }).ToList();
 
             return response;
         }

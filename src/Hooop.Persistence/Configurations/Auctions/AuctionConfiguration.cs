@@ -28,7 +28,6 @@ namespace Hooop.Persistence.Configurations.Auctions
             builder.Property(a => a.AuctionType).IsRequired();
             builder.Property(a => a.StartDate).IsRequired();
             builder.Property(a => a.EndDate).IsRequired();
-            builder.HasMany(a => a.Bids).WithOne(b => b.Auction);
         }
     }
 }

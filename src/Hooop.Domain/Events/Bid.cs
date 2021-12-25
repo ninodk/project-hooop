@@ -1,5 +1,4 @@
 ﻿using Ardalis.GuardClauses;
-using Hooop.Domain.Auctions;
 using Hooop.Domain.Common;
 using Hooop.Domain.Gallery;
 using Hooop.Domain.Users;
@@ -16,8 +15,8 @@ namespace Hooop.Domain.Events
         /*
         public User User { get; set; }
         
-        */
         public Auction Auction { get; set; }
+        */
         public Money Amount { get; set; }
 
         public Bid()
@@ -29,13 +28,6 @@ namespace Hooop.Domain.Events
             : base(eventType, from, artwork)
         {
             Amount = Guard.Against.Null(amount, nameof(amount));
-        }
-
-        public Bid(EventType eventType, User from, Artwork artwork, Money amount, Auction auction)
-            : base(eventType, from, artwork)
-        {
-            Amount = Guard.Against.Null(amount, nameof(amount));
-            Auction = Guard.Against.Null(auction, nameof(auction));
         }
     }
 }
