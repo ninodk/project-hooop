@@ -58,15 +58,19 @@ namespace Hooop.Services.Auction
         public async Task<AuctionResponse.Edit> EditAsync(AuctionRequest.Edit request)
         {
             AuctionResponse.Edit response = new();
-            var auction = await GetAuctionById(request.AuctionId).SingleOrDefaultAsync();
+            var auction = await GetAuctionById(request.AuctionId)
+                //.Select(x => new Domain.Auctions.Auction(x.Id, x.Price, x.AuctionType, x.AuctionStatus, x.StartDate, x.EndDate, x.Artwork))
+                .SingleOrDefaultAsync();
             var bid = await _bids.SingleOrDefaultAsync(b => b.Id == request.Auction.NewBidId);
 
             if (bid is not null)
             {
                 auction.Price = new Money((decimal)request.Auction.Price);
                 //auction.AuctionStatus = (AuctionStatus)request.Auction.AuctionStatus;
+                auction.AddBid(bid);
 
-                _dbContext.Entry(auction).State = EntityState.Modified;
+                _auctions.Update(auction);
+                //_dbContext.Entry(auction).State = EntityState.Modified;
                 await _dbContext.SaveChangesAsync();
                 response.AuctionId = auction.Id;
             }
