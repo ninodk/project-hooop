@@ -90,7 +90,6 @@ namespace Hooop.Server
             services.AddScoped<ICategoryService, CategoryService>();
             services.AddScoped<ICollectionService, CollectionService>();
             services.AddScoped<IPropertyService, PropertyService>();
-            services.AddScoped<IUserService, FakeUserService>();
             services.AddScoped<IStorageService, BlobStorageService>();
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<HoopDataInitializer>();
