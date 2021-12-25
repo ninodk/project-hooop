@@ -1,7 +1,9 @@
-﻿using Hooop.Shared.Artwork;
+﻿using Hooop.Domain.Gallery;
+using Hooop.Shared.Artwork;
 using Hooop.Shared.Property;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace Hooop.Server.Controllers
@@ -22,6 +24,11 @@ namespace Hooop.Server.Controllers
         public Task<ArtworkResponse.GetIndex> GetIndexAsync([FromQuery] ArtworkRequest.GetIndex request)
         {
             return artworkService.GetIndexAsync(request);
+        }
+        [HttpGet("app")]
+        public List<Artwork> GetIndexAppAsync([FromQuery] ArtworkRequest.GetIndex request)
+        {
+            return artworkService.GetIndexAppAsync(request);
         }
 
         [HttpGet("latest")]

@@ -8,6 +8,7 @@ using Hooop.Shared.Artwork;
 using Hooop.Shared.Auction;
 using Microsoft.EntityFrameworkCore;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -148,6 +149,11 @@ namespace Hooop.Services
 
 
             return response;
+        }
+
+        public List<Artwork> GetIndexAppAsync(ArtworkRequest.GetIndex request)
+        {
+            return _artworks.ToList();
         }
         private IQueryable<Artwork> GetArtworkById(int artworkId) => _artworks.AsNoTracking().Where(p => p.Id == artworkId);
 

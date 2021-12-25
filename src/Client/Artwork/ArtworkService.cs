@@ -69,5 +69,10 @@ namespace Hooop.Client.Artwork
             var response = await publicClient.Client.PutAsJsonAsync($"{endpoint}/uitgelicht", artworkId);
             return await response.Content.ReadFromJsonAsync<ArtworkResponse.GetUitgelicht>();
         }
+
+        public List<Hooop.Domain.Gallery.Artwork> GetIndexAppAsync(ArtworkRequest.GetIndex request)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
