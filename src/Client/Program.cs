@@ -18,8 +18,7 @@ using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Net.Http;
 using System.Threading.Tasks;
-using Hooop.Services.Users;
-using Hooop.Client.Infrastructure;
+
 
 namespace Hooop.Client
 {
@@ -52,10 +51,8 @@ namespace Hooop.Client
             builder.Services.AddScoped<ICollectionService, CollectionService>();
             builder.Services.AddScoped<IPropertyService, PropertyService>();
             builder.Services.AddScoped<IUserService, UserService>();
-            builder.Services.AddScoped<IUserService, FakeUserService>();
             builder.Services.AddHttpClient<StorageService>();
 
-            //builder.Services.AddScoped<IUserService, UserService>();
             await builder.Build().RunAsync();
         }
     }
