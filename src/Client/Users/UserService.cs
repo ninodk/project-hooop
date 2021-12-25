@@ -28,6 +28,13 @@ namespace Hooop.Client.Users
             //publicClient
             throw new System.NotImplementedException();
         }
+        /*
+        public async Task<UserResponse.GetRoleByUserId> GetRoleAsync(UserRequest.GetRoleByUserId request)
+        {
+            var response = await authenticatedClient.GetFromJsonAsync<UserResponse.GetRoleByUserId>($"users/{request.UserId}/roles");
+            return response;
+        }
+        */
         public async Task<UserResponse.Create> CreateAsync(UserRequest.Create request)
         {
             //publicClient?

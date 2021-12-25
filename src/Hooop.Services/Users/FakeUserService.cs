@@ -55,5 +55,11 @@ namespace Hooop.Services.Users
         {
             throw new NotImplementedException();
         }
+        /*
+        public Task<UserResponse.GetRoleByUserId> GetRoleAsync(UserRequest.GetRoleByUserId request)
+        {
+            throw new NotImplementedException();
+        }
+        */
     }
 }

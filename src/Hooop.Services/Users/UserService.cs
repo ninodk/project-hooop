@@ -20,16 +20,31 @@ namespace Hooop.Services.Users
         {
             UserResponse.GetIndex response = new();
             var users = await _managementApiClient.Users.GetAllAsync(new GetUsersRequest(), new PaginationInfo());
+            
             response.Users = users.Select(x => new UserDTO.Index
             {
+                UserId = x.UserId,
+                Picture = x.Picture,
                 Email = x.Email,
                 FirstName = x.FirstName,
                 LastName = x.LastName,
                 Username = x.UserName,
-                //Status = (x.Blocked ?? false).ToString(),
+                Status = (x.Blocked ?? false).ToString(),
             }).ToList();
+
+            
             return response;
         }
+        /*
+        public async Task<UserResponse.GetRoleByUserId> GetRoleAsync(UserRequest.GetRoleByUserId request)
+        {
+            UserResponse.GetRoleByUserId response = new();
+            var role = await _managementApiClient.Users.GetRolesAsync(request.UserId, new PaginationInfo());
+            response.Role = role.ToString();
+            
+            return response;
+        }
+        */
         public Task<UserResponse.GetDetail> GetDetailAsync(UserRequest.GetDetail request)
         {
             throw new NotImplementedException();
@@ -47,6 +62,6 @@ namespace Hooop.Services.Users
             throw new NotImplementedException();
         }
 
-
+        
     }
 }

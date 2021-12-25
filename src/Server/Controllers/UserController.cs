@@ -20,6 +20,13 @@ namespace Hooop.Server.Controllers
         {
             return userService.GetIndexAsync(request);
         }
+        /*
+        [HttpGet]
+        public Task<UserResponse.GetRoleByUserId> GetRoleAsync([FromQuery] UserRequest.GetRoleByUserId request)
+        {
+            return userService.GetRoleAsync(request);
+        }
+        */
 
     }
 }

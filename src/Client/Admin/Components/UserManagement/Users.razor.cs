@@ -11,6 +11,7 @@ namespace Hooop.Client.Admin.Components.UserManagement
     {
         [Inject] public IUserService UserService { get; set; }
         private List<UserDTO.Index> users;
+        private string role;
         protected override async Task OnInitializedAsync()
         {
             await GetUsersAsync();
@@ -21,6 +22,18 @@ namespace Hooop.Client.Admin.Components.UserManagement
             var response = await UserService.GetIndexAsync(request);
             users = response.Users;
         }
+        /*
+        private async Task GetRoleAsync(string userId)
+        {
+            UserRequest.GetRoleByUserId request = new()
+            {
+                UserId = userId,
+            };
+            var response = await UserService.GetRoleAsync(request);
+            role = response.Role;
+
+        }
+        */
         private void BlockUser()
         {
 
