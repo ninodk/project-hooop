@@ -34,7 +34,7 @@ namespace Hooop.Client.Categories
 
         public async Task<CategoryResponse.Edit> EditAsync(CategoryRequest.Edit request)
         {
-            var response = await client.PutAsJsonAsync($"{endpoint}", request);
+            var response = await authenticatedClient.PutAsJsonAsync($"{endpoint}", request);
             return await response.Content.ReadFromJsonAsync<CategoryResponse.Edit>();
         }
 
@@ -58,7 +58,7 @@ namespace Hooop.Client.Categories
 
         public async Task<CategoryResponse.Edit> EditImageAsync(CategoryRequest.Edit request)
         {
-            var response = await client.PutAsJsonAsync($"{endpoint}", request);
+            var response = await authenticatedClient.PutAsJsonAsync($"{endpoint}", request);
             return await response.Content.ReadFromJsonAsync<CategoryResponse.Edit>();
         }
     }
