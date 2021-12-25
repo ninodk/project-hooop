@@ -9,7 +9,7 @@
             <img src="/images/edit.png" />
         </button>
         <button @onclick="NavigateToCreateArtwork" class="rounded-full px-3 py-2 ml-1 bg-yellow-800 text-white hover:bg-yellow-900">Item toevoegen</button>
-        
+
     </div>
 </AuthorizeView>
 @if (IsRequestingDelete)
@@ -51,24 +51,12 @@
     </div>
 }
 <div class="flex flex-col items-center">
-    @if (collection?.BannerImage is null)
-    {
-        <div class="shadow-lg bg-yellow-900 w-full h-60 mb-3">
-            <img class="object-cover w-full h-60" src="/images/bannerImage.jpg" />
-            <div class="h-auto grid place-items-center">
-                <img class="object-cover transform -translate-y-1/2 rounded-full shadow-lg antialiased w-28 h-28" src="/images/logoImage.jpg" />
-            </div>
+    <div class="shadow-lg w-full h-60 mb-3">
+        <img class="object-cover w-full h-60" src="@collection?.BannerImage" />
+        <div class="h-auto grid place-items-center">
+            <img class="object-cover transform -translate-y-1/2 rounded-full shadow-lg antialiased w-28 h-28" src="@collection?.LogoImage" />
         </div>
-    }
-    else
-    {
-        <div class="shadow-lg w-full h-60 mb-3">
-            <img class="object-cover w-full h-60" src="@collection?.BannerImage" />
-            <div class="h-auto grid place-items-center">
-                <img class="object-cover transform -translate-y-1/2 rounded-full shadow-lg antialiased w-28 h-28" src="@collection?.LogoImage" />
-            </div>
-        </div>
-    }
+    </div>
 
     <div class="pt-5 pb-3 text-3xl text-black font-semibold">@collection?.Name</div>
     <div class="flex flex-row rounded-lg border-solid border-2 py-6 px-3">

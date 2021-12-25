@@ -19,10 +19,16 @@
                                         <span class="text-gray-500 font-normal">PNG, JPG, JPEG, SVG of 3D Model. Max 100MB</span>
                                     </div>
                                     <label class="h-24 w-24 items-center px-4 py-6 border-dashed border-2 border-gray-400 rounded-full ">
-                                        <InputFile @bind-Value="collection.LogoImage" class="hidden"></InputFile>
+                                        <InputFile OnChange="@LoadImage" class="hidden" accept="image/*"></InputFile>
                                         <i value="image" name="image" class="fas fa-cloud-upload-alt fa-3x">
                                             <img class="pb-2" src="/images/gallery.png" alt="picture icon" />
                                         </i>
+                                        @if (logoImage is not null)
+                                        {
+                                            <span class="file-name">
+                                                @logoImage.Name | @logoImage.ContentType
+                                            </span>
+                                        }
                                     </label>
                                 </div>
                                 <div class="w-full my-2">

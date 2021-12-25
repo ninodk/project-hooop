@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 
 namespace Hooop.Shared.Collections
 {
@@ -15,6 +16,9 @@ namespace Hooop.Shared.Collections
         public class Create
         {
             public int CollectionId { get; set; }
+            public Uri UploadUriLogo { get; set; }
+            public Uri UploadUriBanner { get; set; }
+            public Uri UploadUriFeature { get; set; }
         }
         public class GetList
         {

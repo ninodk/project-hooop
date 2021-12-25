@@ -38,7 +38,6 @@ namespace Hooop.Shared.Collections
             public string FeatureImage { get; set; }
             public string BannerImage { get; set; }
             public string Username { get; set; }
-
             public class Validator : AbstractValidator<Create>
             {
                 public Validator()

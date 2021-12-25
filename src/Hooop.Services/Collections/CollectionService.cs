@@ -3,6 +3,7 @@ using Hooop.Domain.Gallery;
 using Hooop.Domain.Users;
 using Hooop.Persistence;
 using Hooop.Persistence.Data;
+using Hooop.Services.Common;
 using Hooop.Shared.Collections;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -15,11 +16,12 @@ namespace Hooop.Services.Collections
 {
     public class CollectionService : ICollectionService
     {
-
-        public CollectionService(ArtworkDbContext dbContext)
+        private readonly IStorageService storageService;
+        public CollectionService(ArtworkDbContext dbContext, IStorageService storageService)
         {
             _dbContext = dbContext;
             _collections = dbContext.Collections;
+            this.storageService = storageService;
         }
 
         private readonly ArtworkDbContext _dbContext;
@@ -42,12 +44,24 @@ namespace Hooop.Services.Collections
                 new DateTime(2000, 5, 3),
                 UserStatus.Active
                 );
-
-            var collection = _collections.Add(new Collection(model.Name, model.Description, model.LogoImage, model.FeatureImage, model.BannerImage, model.ExternalLink, user));
-
+            var imageFilename = Guid.NewGuid().ToString();
+            var LogoImagePath = $"{storageService.StorageBaseUri}{imageFilename}";
+            //var BannerImagePath = $"{storageService.StorageBaseUri}{Guid.NewGuid()}";
+            //var FeatureImagePath = $"{storageService.StorageBaseUri}{Guid.NewGuid()}";
+            var collection = _collections.Add(new Collection(
+                model.Name, 
+                model.Description,
+                LogoImagePath,
+                model.FeatureImage,
+                model.BannerImage, 
+                model.ExternalLink, 
+                user
+                ));
+            var uploadUriLogo = storageService.CreateUploadUri(imageFilename);
             await _dbContext.SaveChangesAsync();
 
             response.CollectionId = collection.Entity.Id;
+            response.UploadUriLogo = uploadUriLogo; 
             return response;
         }
 
