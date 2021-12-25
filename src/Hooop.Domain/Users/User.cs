@@ -14,10 +14,10 @@ namespace Hooop.Domain.Users
 {
     public class User : Entity
     {
-       // public List<Artwork> Artworks = new();
-       // public List<Collection> Collections = new();
-       // private readonly List<Event> _events = new();
-       // public IReadOnlyList<Event> Events => _events.AsReadOnly();
+        // public List<Artwork> Artworks = new();
+        // public List<Collection> Collections = new();
+        private readonly List<Event> _events = new();
+        public IReadOnlyList<Event> events => _events.AsReadOnly();
 
         public Username Name { get; private set; }
         public Address Address { get; set; }
@@ -46,10 +46,10 @@ namespace Hooop.Domain.Users
            // _events.Add(order);
             return order;
         }
-        public Event PlaceBid(Artwork artwork, Money amount)
+        public Event PlaceBid(Artwork artwork, Money amount, Auction auction)
         {
-            var bid = new Bid(EventType.Bid, this, artwork, amount);
-           // _events.Add(bid);
+            var bid = new Bid(EventType.Bid, this, artwork, amount, auction);
+            _events.Add(bid);
             return bid;
         }
         public string GetUsername()
