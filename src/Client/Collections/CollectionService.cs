@@ -26,10 +26,9 @@ namespace Hooop.Client.Collections
             return await response.Content.ReadFromJsonAsync<CollectionResponse.Create>();
         }
 
-        public Task DeleteAsync(CollectionRequest.Delete request)
+        public async Task DeleteAsync(CollectionRequest.Delete request)
         {
-            //authenticatedClient
-            throw new NotImplementedException();
+            await authenticatedClient.DeleteAsync($"{endpoint}/{request.CollectionId}");
         }
 
         public async Task<CollectionResponse.Edit> EditAsync(CollectionRequest.Edit request)

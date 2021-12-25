@@ -2,6 +2,7 @@
 using Hooop.Domain.Gallery;
 using Hooop.Domain.Users;
 using Hooop.Persistence;
+using Hooop.Persistence.Data;
 using Hooop.Shared.Collections;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -50,9 +51,10 @@ namespace Hooop.Services.Collections
             return response;
         }
 
-        public Task DeleteAsync(CollectionRequest.Delete request)
+        public async Task DeleteAsync(CollectionRequest.Delete request)
         {
-            throw new NotImplementedException();
+            _collections.RemoveIf(c => c.Id == request.CollectionId);
+            await _dbContext.SaveChangesAsync();
         }
 
         public async Task<CollectionResponse.Edit> EditAsync(CollectionRequest.Edit request)
