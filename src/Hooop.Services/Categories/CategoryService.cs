@@ -60,6 +60,21 @@ namespace Hooop.Services.Categories
             category.Name = model.Name;
             category.Description = model.Description;
 
+            _dbContext.Entry(category).State = EntityState.Modified;
+            await _dbContext.SaveChangesAsync();
+
+            response.CategoryId = category.Id;
+
+            return response;
+        }
+
+        public async Task<CategoryResponse.Edit> EditImageAsync(CategoryRequest.Edit request)
+        {
+            CategoryResponse.Edit response = new();
+            var category = _categories.SingleOrDefault(x => x.Id == request.CategoryId);
+
+            var model = request.Category;
+
             var imageFilename = Guid.NewGuid().ToString();
             var imagePath = $"{storageService.StorageBaseUri}{imageFilename}";
 

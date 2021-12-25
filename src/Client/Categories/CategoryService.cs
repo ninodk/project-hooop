@@ -51,5 +51,11 @@ namespace Hooop.Client.Categories
             var response = await client.GetFromJsonAsync<CategoryResponse.GetList>($"{endpoint}/list");
             return response;
         }
+
+        public async Task<CategoryResponse.Edit> EditImageAsync(CategoryRequest.Edit request)
+        {
+            var response = await client.PutAsJsonAsync($"{endpoint}", request);
+            return await response.Content.ReadFromJsonAsync<CategoryResponse.Edit>();
+        }
     }
 }

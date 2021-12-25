@@ -22,7 +22,6 @@ namespace Hooop.Client.Categories
         protected override async Task OnInitializedAsync()
         {
             CategoryDTO.Detail category = new();
-            Console.WriteLine("ID: " + CategoryId);
             var response = await CategoryService.GetDetailAsync(new CategoryRequest.GetDetail
             {
                 CategoryId = CategoryId
@@ -47,17 +46,25 @@ namespace Hooop.Client.Categories
             };
 
             var response = await CategoryService.EditAsync(request);
-            await StorageService.UploadImageAsync(response.UploadUri, image);
 
             await OnCategoryChanged.InvokeAsync();
             
             Sidepanel.Close();
         }
 
-        private void LoadImage(InputFileChangeEventArgs args)
+        private async Task LoadImageAsync(InputFileChangeEventArgs args)
         {
             image = args.File;
             model.FeatureImage = image.Name;
+
+            CategoryRequest.Edit request = new()
+            {
+                CategoryId = CategoryId,
+                Category = model
+            };
+
+            var response = await CategoryService.EditImageAsync(request);
+            await StorageService.UploadImageAsync(response.UploadUri, image);
         }
     }
 }
