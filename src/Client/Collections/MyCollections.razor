@@ -28,11 +28,14 @@ else
             </div>
         </div>
     </div>
-    <div class="flex flex-row justify-center">
-        @foreach (var collection in collections)
-        {
-            <CollectionListItem collection="collection" />
-        }
+    <div class="place-content-center">
+        <div class="grid grid-cols-4">
+            @foreach (var collection in collections)
+            {
+                <CollectionListItem collection="collection" />
+
+            }
+        </div>
     </div>
 }
 
