@@ -32,10 +32,10 @@ namespace Hooop.Client.Collections
             throw new NotImplementedException();
         }
 
-        public Task<CollectionResponse.Edit> EditAsync(CollectionRequest.Edit request)
+        public async Task<CollectionResponse.Edit> EditAsync(CollectionRequest.Edit request)
         {
-            //authenticatedClient
-            throw new NotImplementedException();
+            var response = await authenticatedClient.PutAsJsonAsync(endpoint, request);
+            return await response.Content.ReadFromJsonAsync<CollectionResponse.Edit>();
         }
 
         public async Task<CollectionResponse.GetDetail> GetDetailAsync(CollectionRequest.GetDetail request)

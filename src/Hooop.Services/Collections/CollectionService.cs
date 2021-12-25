@@ -24,6 +24,9 @@ namespace Hooop.Services.Collections
         private readonly ArtworkDbContext _dbContext;
         private readonly DbSet<Collection> _collections;
 
+        private IQueryable<Collection> GetCollectionById(int id) => _collections
+            .AsNoTracking()
+            .Where(c => c.Id == id);
         public async Task<CollectionResponse.Create> CreateAsync(CollectionRequest.Create request)
         {
 
@@ -52,9 +55,26 @@ namespace Hooop.Services.Collections
             throw new NotImplementedException();
         }
 
-        public Task<CollectionResponse.Edit> EditAsync(CollectionRequest.Edit request)
+        public async Task<CollectionResponse.Edit> EditAsync(CollectionRequest.Edit request)
         {
-            throw new NotImplementedException();
+            CollectionResponse.Edit response = new();
+            var collection = await GetCollectionById(request.CollectionId).SingleOrDefaultAsync();
+            if(collection is not null)
+            {
+                var model = request.Collection;
+                collection.Name = model.Name;
+                collection.Description = model.Description;
+                collection.LogoImage = model.LogoImage;
+                collection.FeatureImage = model.FeatureImage;
+                collection.ExternalLink = model.ExternalLink;
+                collection.BannerImage = model.BannerImage;
+                //user wordt niet aangepast
+                _dbContext.Entry(collection).State = EntityState.Modified;
+                await _dbContext.SaveChangesAsync();
+                response.CollectionId = collection.Id;
+            }
+
+            return response;
         }
 
         public async Task<CollectionResponse.GetDetail> GetDetailAsync(CollectionRequest.GetDetail request)
