@@ -1,6 +1,7 @@
 ﻿using Append.Blazor.Sidepanel;
 using Hooop.Shared.Categories;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Forms;
 using System.Threading.Tasks;
 
 namespace Hooop.Client.Categories
@@ -13,10 +14,11 @@ namespace Hooop.Client.Categories
         [Inject] public ICategoryService CategoryService { get; set; }
         [Inject] public NavigationManager NavigationManager { get; set; }
         [Inject] public ISidepanelService Sidepanel { get; set; }
+        private IBrowserFile image;
 
         protected override async Task OnInitializedAsync()
         {
-            CategoryDTO.Detail category;
+            CategoryDTO.Detail category = new();
             var response = await CategoryService.GetDetailAsync(new CategoryRequest.GetDetail
             {
                 CategoryId = CategoryId
@@ -40,6 +42,12 @@ namespace Hooop.Client.Categories
             await OnCategoryChanged.InvokeAsync();
             
             Sidepanel.Close();
+        }
+
+        private void LoadImage(InputFileChangeEventArgs args)
+        {
+            image = args.File;
+            model.FeatureImage = image.Name;
         }
     }
 }
