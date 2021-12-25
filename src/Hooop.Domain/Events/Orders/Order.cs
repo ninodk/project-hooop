@@ -38,5 +38,9 @@ namespace Hooop.Domain.Events.Orders
 
         }
 
+        public void AddOrderline(OrderLine orderLine)
+        {
+            _orderlines.Add(orderLine);
+        }
     }
 }

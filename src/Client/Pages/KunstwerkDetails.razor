@@ -1,8 +1,4 @@
 ﻿@page "/kunstwerken/{id:int}"
-@using Hooop.Shared.Artwork
-@using Hooop.Shared.Property
-@inject IArtworkService ArtService
-
 
 @if (artwork is null)
 {
@@ -10,22 +6,19 @@
 }
 else
 {
-<div class="flex flex-wrap">
+    <div class="flex flex-wrap z-0">
 
-    <div class="p-4 md:w-1/2">
-        <div class="p-2">
-            <h4 class="text-xl"> (@artwork.CategoryNaam)</h4>
-            @if (artwork.CollectieId is not null)
-            {
-                <a href="collections/@artwork.CollectieId" class="text-2xl">Collectie: @artwork.CollectieName</a>
-            }
-            <h3 class="text-2xl">@artwork.Name</h3>
-            <div class="inline-flex items-center">
+        <div class="p-4 md:w-1/2">
+            <div class="p-2">
+                <h4 class="text-xl"> (Kunstwerk categorie)</h4>
+                <h3 class="text-2xl">Collectie: </h3>
+                <a href="collections/@artwork.CollectieId">@artwork.CollectieName</a>
+                <h3 class="text-2xl">@artwork.Name</h3>
                 <h5 class="text-lg">
                     Eigendom van
-                    <a class="inline-flex">
+                    <a class="inline-flex items-center">
                         Kunstenaar
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
                         </svg>
                     </a>
@@ -51,39 +44,109 @@ else
             </div>
 
 
-            @if (artwork.AuctionType.Equals("FixedPrice"))
-            {
-                <div class="p-2">
-                    <!-- bg-secondary -->
-                    <p>Huidige prijs</p>
-                    <h3 class="text-2xl"> @artwork.Price.ToString("C")</h3>
-                    <div class="flex">
-                        <button @onclick="AddToCart" class="inline-flex bg-yellow-900 text-white py-1 px-2 m-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
-                            </svg>
-                            KOOP NU
-                        </button>
+                @if (artwork.AuctionType.Equals("FixedPrice"))
+                {
+                    <div class="p-2">
+                        <!-- bg-secondary -->
+                        <div class="flex inline-flex items-center">
+                            <p>Prijs </p>
+                            <h3 class="text-2xl"> @artwork.Price.ToString("C")</h3>
+                        </div>
+                        <div class="flex">
+                            <button @onclick="Buying" class="inline-flex bg-yellow-900 text-white py-1 px-2 m-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                                </svg>
+                                KOOP NU
+                            </button>
+                        </div>
                         <div class="buttons">
 
                             @*   <AccessControl />*@
                         </div>
                     </div>
+                }
+                else if (artwork.AuctionType.Equals("TimedAuction"))
+                {
+                    <div class="p-2">
+                        <!-- bg-secondary -->
+                        <p>Huidige prijs <h3 class="text-2xl">@artwork.Price.ToString("C")</h3></p>
+                        <div class="flex">
+                            <div class="pb-2">
+                                <input @bind="bod.Amount" class="appearance-none border-b-2 rounded py-2 px-3 text-grey-darker w-full" type="number" placeholder="0,00" min="0">
+                            </div>
+                            <button @onclick="Bidding" class="inline-flex text-yellow-900 border border-yellow-900 py-1 px-2 m-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                                </svg>
+                                Nieuw Bod
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="p-4 md:w-1/2">
+            <div class="border-solid border rounded-md p-2">
+                <div class="inline-flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+                    </svg>
+                    <h5 class="text-lg">Biedingen</h5>
                 </div>
             }
             else if (artwork.AuctionType.Equals("TimedAuction"))
             {
                 <div class="p-2">
                     <!-- bg-secondary -->
-                    <p>Huidige prijs</p>
-                    <h3 class="text-2xl"> @artwork.Price.ToString("C")</h3>
-                    <div class="flex">
-                        <button class="inline-flex text-yellow-900 border border-yellow-900 py-1 px-2 m-2">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
-                            </svg>
-                            Nieuw Bod
-                        </button>
+                    <table class="table-auto">
+                        <thead>
+                            <tr>
+                                <th class="py-1 px-2">Prijs</th>
+                                <th class="py-1 px-2">Datum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var bid in bids)
+                            {
+                                <tr>
+                                    <td class="py-1 px-2">@bid.Amount.ToString("C")</td>
+                                    <td class="py-1 px-2">@bid.Datum.ToString("dd MMMM yyyy")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4 md:w-1/2">
+            <div class="border-solid border rounded-md p-2">
+
+                <div class="flex flex-col relative" x-data={show:false}>
+                    <button @click="show=!show" class="inline-flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+                        </svg>
+                        <h5 class="text-lg">Beschrijving</h5>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-1 absolute right-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+
+                    <div x-show="show" class="p-2">
+                        <!-- bg-secondary -->
+                        <h5 class="text-lg">
+                            Ontworpen door
+                            <a class="inline-flex items-center">
+                                Kunstenaar
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                                </svg>
+                            </a>
+                        </h5>
+                        <p>@artwork.Description</p>
                     </div>
                 </div>
             }
@@ -143,25 +206,43 @@ else
                     </div>
                 </div>
             </div>
+        </AuthorizeView> -->
+
+    </div>
+
+    @if (isBidding)
+    {
+        <div class="centered">
+            <div class="block bg-white p-4 rounded-lg border-2 border-yellow-900 shadow-lg">
+                <h3 class="font-bold mb-2">BOD BEVESTIGING</h3>
+                <p>Gelieve de <a class="font-bold">algemene voorwaarden(link toevoegen)</a> te lezen voordat u een bod plaatst.</p>
+                <div class="grid grid-cols-2 gap-4 mt-4">
+                    <button @onclick="CancelBidding" class="bg-red-600 text-white py-1 px-2 m-2 rounded-lg">
+                        Annuleren
+                    </button>
+                    <button @onclick="bodClicked" class="bg-yellow-900 text-white py-1 px-2 m-2 rounded-lg">
+                        BEVESTIGEN
+                    </button>
+                </div>
+            </div>
         </div>
     }
 
-    @code {
-public ArtworkDTO.Detail artwork;
-    public List<PropertyDTO.Index> properties;
-    [Parameter] public int id { get; set; }
-
-    protected override async Task OnInitializedAsync()
+    @if (isBuying)
     {
-        ArtworkRequest.GetDetail request = new() { ArtworkId = id };
-        var response = await ArtService.GetDetailAsync(request);
-        artwork = response.Artwork;
-
-        PropertyRequest.GetIndex propRequest = new() { ArtworkId = artwork.Id };
-        var propResponse = await PropertyService.GetIndexAsync(propRequest);
-
-        properties = propResponse.Properties;
-
+        <div class="centered">
+            <div class="block bg-white p-4 rounded-lg border-2 border-yellow-900 shadow-lg">
+                <h3 class="font-bold mb-2">AANKOOP BEVESTIGING</h3>
+                <p>Gelieve de <a class="font-bold">algemene voorwaarden(link toevoegen)</a> te lezen voordat u een aankoop doet.</p>
+                <div class="grid grid-cols-2 gap-4 mt-4">
+                    <button @onclick="CancelBuying" class="bg-red-600 text-white py-1 px-2 m-2 rounded-lg">
+                        Annuleren
+                    </button>
+                    <button @onclick="koopNuClicked" class="bg-yellow-900 text-white py-1 px-2 m-2 rounded-lg">
+                        BEVESTIGEN
+                    </button>
+                </div>
+            </div>
+        </div>
     }
-
-    }
+}
