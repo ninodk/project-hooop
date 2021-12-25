@@ -29,7 +29,7 @@ namespace Hooop.Server.Controllers
         }
 
         [HttpGet("{CategoryId}")]
-        public Task<CategoryResponse.GetDetail> GetCategoryDetailAsync([FromQuery] CategoryRequest.GetDetail request)
+        public Task<CategoryResponse.GetDetail> GetCategoryDetailAsync([FromRoute] CategoryRequest.GetDetail request)
         {
             return categoryService.GetDetailAsync(request);
         }

@@ -28,9 +28,10 @@ namespace Hooop.Client.Categories
             throw new NotImplementedException();
         }
 
-        public Task<CategoryResponse.Edit> EditAsync(CategoryRequest.Edit request)
+        public async Task<CategoryResponse.Edit> EditAsync(CategoryRequest.Edit request)
         {
-            throw new NotImplementedException();
+            var response = await client.PutAsJsonAsync($"{endpoint}", request);
+            return await response.Content.ReadFromJsonAsync<CategoryResponse.Edit>();
         }
 
         public async Task<CategoryResponse.GetDetail> GetDetailAsync(CategoryRequest.GetDetail request)

@@ -5,10 +5,11 @@
     <div class="field my-2">
         <label class="label">Naam</label>
         <div class="control">
-            <InputText class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" @bind-Value="model.Name" />
+            <InputText class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" @bind-Value="model.Name"/>
         </div>
     </div>
     <div class="field">
+        
     <div class="file has-name is-boxed is-fullwidth">
         <label class="file-label">
             <InputFile class="file-input" OnChange="@LoadImage" accept="image/*"/>

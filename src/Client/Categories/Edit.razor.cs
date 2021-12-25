@@ -2,6 +2,7 @@
 using Hooop.Shared.Categories;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
+using System;
 using System.Threading.Tasks;
 
 namespace Hooop.Client.Categories
@@ -19,17 +20,21 @@ namespace Hooop.Client.Categories
         protected override async Task OnInitializedAsync()
         {
             CategoryDTO.Detail category = new();
+            Console.WriteLine("ID: " + CategoryId);
             var response = await CategoryService.GetDetailAsync(new CategoryRequest.GetDetail
             {
                 CategoryId = CategoryId
             });
             category = response.Category;
+
+            
             model = new CategoryDTO.Mutate
             {
                 Name = category.Name,
                 FeatureImage = category.FeatureImage,
                 Description = category.Description,
             };
+            
         }
         private async Task EditCategoryAsync()
         {

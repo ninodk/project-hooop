@@ -50,9 +50,22 @@ namespace Hooop.Services.Categories
             throw new NotImplementedException();
         }
 
-        public Task<CategoryResponse.Edit> EditAsync(CategoryRequest.Edit request)
+        public async Task<CategoryResponse.Edit> EditAsync(CategoryRequest.Edit request)
         {
-            throw new NotImplementedException();
+            CategoryResponse.Edit response = new();
+            var category =  _categories.SingleOrDefault(x => x.Id == request.CategoryId);
+
+            var model = request.Category;
+
+            // You could use a Product.Edit method here.
+            category.Name = model.Name;
+            category.Description = model.Description;
+            category.FeatureImage = model.FeatureImage;
+
+            response.CategoryId = category.Id;
+            _dbContext.Entry(category).State = EntityState.Modified;
+            await _dbContext.SaveChangesAsync();
+            return response;
         }
 
         public async Task<CategoryResponse.GetDetail> GetDetailAsync(CategoryRequest.GetDetail request)
