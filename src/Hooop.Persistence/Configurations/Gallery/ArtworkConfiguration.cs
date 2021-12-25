@@ -1,4 +1,5 @@
-﻿using Hooop.Domain.Gallery;
+﻿using Hooop.Domain.Auctions;
+using Hooop.Domain.Gallery;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
@@ -19,9 +20,9 @@ namespace Hooop.Persistence.Configurations.Gallery
             builder.Property(p => p.Description).HasMaxLength(250).IsRequired();
             builder.Property(p => p.Marketstatus).IsRequired();
             builder.HasOne(p => p.Category).WithMany().IsRequired();
-           // builder.HasOne(p => p.Auction).WithOne();
-          //  builder.HasOne(p => p.User).WithMany(p=>p.Artworks);
-          //  builder.HasMany(p => p.Properties).WithMany(p=>p.n).IsRequired();
+            builder.HasOne(p => p.Auction).WithOne(a => a.Artwork).HasForeignKey<Auction>(s => s.ArtworkId);
+            //  builder.HasOne(p => p.User).WithMany(p=>p.Artworks);                                                                                      
+            //  builder.HasMany(p => p.Properties).WithMany(p=>p.n).IsRequired();
 
         }
     }

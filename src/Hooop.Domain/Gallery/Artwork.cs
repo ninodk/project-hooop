@@ -58,8 +58,19 @@ namespace Hooop.Domain.Gallery
             Category = category;
             Marketstatus = marketstatus;
             Collectie = collection;
-            Auction = new Auction(auction.Price, auction.AuctionType, auction.AuctionStatus, auction.StartDate, auction.EndDate);
+            Auction = new Auction(auction.Price, auction.AuctionType, auction.AuctionStatus, auction.StartDate, auction.EndDate, this);
             ImageUrl = imageUrl;
+        }
+
+        public Artwork(string name, string description, int id, Category category, Auction auction, Marketstatus marketstatus, Collection collection)
+        {
+            Name = name;
+            Description = description;
+            Id = id;
+            Category = category;
+            Marketstatus = marketstatus;
+            Collectie = collection;
+            Auction = auction;
         }
     }
 }

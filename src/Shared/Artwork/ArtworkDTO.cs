@@ -9,7 +9,6 @@ namespace Hooop.Shared.Artwork
 {
     public static class ArtworkDTO
     {
-        public static AuctionDTO Auction;
         public class Index
         {
             public int Id { get; set; }
@@ -39,7 +38,7 @@ namespace Hooop.Shared.Artwork
             public DateTime Startdatum { get; set; }
             public DateTime Einddatum { get; set; }
             public double prijs { get; set; }
-            public string auctionStatus { get; set; }
+            public int auctionStatus { get; set; }
             public int auctionType { get; set; }
             public int CollectionId { get; set; }
             public int CategoryId { get; set; }
@@ -89,6 +88,8 @@ namespace Hooop.Shared.Artwork
             public string AuctionType { get; set; }
             public int AuctionId { get; set; }
             public string CollectieName { get; set; }
+            public int AuctionStatus { get; set; }
+
         }
     }
 }

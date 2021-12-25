@@ -1,5 +1,7 @@
 using Append.Blazor.Sidepanel;
 using Hooop.Client.Artwork;
+using Hooop.Client.Auction;
+using Hooop.Client.Bid;
 using Hooop.Client.Categories;
 using Hooop.Client.Collections;
 using Hooop.Client.Infrastructure;
@@ -7,8 +9,11 @@ using Hooop.Client.Ordering;
 using Hooop.Client.Users;
 //using Hooop.Services.Users;
 using Hooop.Shared.Artwork;
+using Hooop.Shared.Auction;
+using Hooop.Shared.Bid;
 using Hooop.Shared.Categories;
 using Hooop.Shared.Collections;
+using Hooop.Shared.Order;
 using Hooop.Shared.Property;
 using Hooop.Shared.User;
 using Microsoft.AspNetCore.Components.WebAssembly.Authentication;
@@ -52,6 +57,9 @@ namespace Hooop.Client
             builder.Services.AddScoped<IPropertyService, PropertyService>();
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddHttpClient<StorageService>();
+            builder.Services.AddScoped<IBidService, BidService>();
+            builder.Services.AddScoped<IAuctionService, AuctionService>();
+            builder.Services.AddScoped<IOrderService, OrderService>();
 
             await builder.Build().RunAsync();
         }
