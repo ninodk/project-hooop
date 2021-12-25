@@ -43,6 +43,7 @@ namespace Hooop.Client.Pages
         private OrderDTO.Create order = new();
         private bool isBuying;
         private bool isBidding;
+        public List<PropertyDTO.Index> properties;
 
         protected override async Task OnInitializedAsync()
         {
@@ -53,6 +54,10 @@ namespace Hooop.Client.Pages
             BidRequest.GetIndex requestBids = new() { ArtworkId = id };
             var responseBids = await BidService.GetIndexAsync(requestBids);
             bids = responseBids.Bids;
+
+            PropertyRequest.GetIndex propRequest = new() { ArtworkId = artwork.Id };
+            var propResponse = await PropertyService.GetIndexAsync(propRequest);
+            properties = propResponse.Properties;
         }
 
         private async void koopNuClicked()
