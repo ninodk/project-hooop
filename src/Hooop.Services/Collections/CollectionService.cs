@@ -44,24 +44,36 @@ namespace Hooop.Services.Collections
                 new DateTime(2000, 5, 3),
                 UserStatus.Active
                 );
-            var imageFilename = Guid.NewGuid().ToString();
-            var LogoImagePath = $"{storageService.StorageBaseUri}{imageFilename}";
-            //var BannerImagePath = $"{storageService.StorageBaseUri}{Guid.NewGuid()}";
-            //var FeatureImagePath = $"{storageService.StorageBaseUri}{Guid.NewGuid()}";
+            var logoFilename = Guid.NewGuid().ToString();
+            var logoImagePath = $"{storageService.StorageBaseUri}{logoFilename}";
+
+            var featureFilename = Guid.NewGuid().ToString();
+            var featureImagePath = $"{storageService.StorageBaseUri}{featureFilename}";
+
+            var bannerFilename = Guid.NewGuid().ToString();
+            var bannerImagePath = $"{storageService.StorageBaseUri}{bannerFilename}";
+
             var collection = _collections.Add(new Collection(
                 model.Name, 
                 model.Description,
-                LogoImagePath,
-                model.FeatureImage,
-                model.BannerImage, 
+                logoImagePath,
+                featureImagePath,
+                bannerImagePath, 
                 model.ExternalLink, 
                 user
                 ));
-            var uploadUriLogo = storageService.CreateUploadUri(imageFilename);
+
             await _dbContext.SaveChangesAsync();
 
+            var uploadUriLogo = storageService.CreateUploadUri(logoFilename);
+            var uploadUriFeatue = storageService.CreateUploadUri(featureFilename);
+            var uploadUriBanner = storageService.CreateUploadUri(bannerFilename);
+
             response.CollectionId = collection.Entity.Id;
-            response.UploadUriLogo = uploadUriLogo; 
+
+            response.UploadUriLogo = uploadUriLogo;
+            response.UploadUriFeature = uploadUriFeatue;
+            response.UploadUriBanner = uploadUriBanner;
             return response;
         }
 
