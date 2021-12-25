@@ -151,7 +151,7 @@ namespace Hooop.Services
             return response;
         }
 
-        public List<Artwork> GetIndexAppAsync(ArtworkRequest.GetIndex request)
+        public List<Artwork> GetIndexAppAsync()
         {
             return _artworks.ToList();
         }

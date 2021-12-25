@@ -26,9 +26,9 @@ namespace Hooop.Server.Controllers
             return artworkService.GetIndexAsync(request);
         }
         [HttpGet("app")]
-        public List<Artwork> GetIndexAppAsync([FromQuery] ArtworkRequest.GetIndex request)
+        public List<Artwork> GetIndexAppAsync()
         {
-            return artworkService.GetIndexAppAsync(request);
+            return artworkService.GetIndexAppAsync();
         }
 
         [HttpGet("latest")]
