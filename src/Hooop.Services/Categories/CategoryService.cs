@@ -57,14 +57,22 @@ namespace Hooop.Services.Categories
 
             var model = request.Category;
 
-            // You could use a Product.Edit method here.
             category.Name = model.Name;
             category.Description = model.Description;
-            category.FeatureImage = model.FeatureImage;
 
-            response.CategoryId = category.Id;
+            var imageFilename = Guid.NewGuid().ToString();
+            var imagePath = $"{storageService.StorageBaseUri}{imageFilename}";
+
+            category.FeatureImage = imagePath;
+
+            var uploadUri = storageService.CreateUploadUri(imageFilename);
+
             _dbContext.Entry(category).State = EntityState.Modified;
             await _dbContext.SaveChangesAsync();
+
+            response.CategoryId = category.Id;
+            response.UploadUri = uploadUri;
+
             return response;
         }
 
