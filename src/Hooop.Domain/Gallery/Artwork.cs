@@ -29,7 +29,7 @@ namespace Hooop.Domain.Gallery
         public string ImageUrl { get; set; }
 
 
-        private Artwork()
+        public Artwork()
         {
 
         }

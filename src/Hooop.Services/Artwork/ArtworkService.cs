@@ -134,10 +134,53 @@ namespace Hooop.Services
         public async Task<ArtworkResponse.GetIndex> GetIndexAsync(ArtworkRequest.GetIndex request)
         {
             ArtworkResponse.GetIndex response = new();
-            var query = _artworks.AsQueryable().AsNoTracking();
+            //var query = _artworks.ForEachAsync(x => new ();
+            //.AsQueryable().AsNoTracking();
+
+            IQueryable<Artwork> query = _artworks.Select(x => new Artwork
+            {
+                Id = x.Id,
+                Auction = x.Auction,
+                Category = x.Category,
+                Collectie = x.Collectie,
+                Description = x.Description,
+                ImageUrl = x.ImageUrl,
+                Marketstatus = x.Marketstatus,
+                Name = x.Name
+            }).AsQueryable().AsNoTracking();
 
             if (!string.IsNullOrWhiteSpace(request.SearchName))
                 query = query.Where(x => x.Name.Contains(request.SearchName));
+
+            switch (request.Status)
+            {
+                case "Active":
+                    query = query.Where(x => x.Auction.AuctionStatus.Equals(AuctionStatus.Active));
+                    break;
+                case "NotActive":
+                    query = query.Where(x => x.Auction.AuctionStatus.Equals(AuctionStatus.NotActive));
+                    break;
+                case "FixedPrice":
+                    query = query.Where(x => x.Auction.AuctionType.Equals(AuctionType.FixedPrice));
+                    break;
+                case "TimedAuction":
+                    query = query.Where(x => x.Auction.AuctionType.Equals(AuctionType.TimedAuction));
+                    break;
+            }
+
+            if (!string.IsNullOrWhiteSpace(request.Category))
+                query = query.Where(x => x.Category.Name.Equals(request.Category, StringComparison.OrdinalIgnoreCase));
+
+            if (request.MinimumPrice is not null)
+                query = query.Where(x => x.Auction.Price.Value >= request.MinimumPrice);
+            if (request.MaximumPrice is not null)
+                query = query.Where(x => x.Auction.Price.Value <= request.MaximumPrice);
+
+            if (request.Collection > 0)
+                query = query.Where(x => x.Collectie.Id.Equals(request.Collection));
+
+            //if (request.Category is not null)
+            //    query = query.Where(x => x.Category.Id.Equals(request.Category));
 
             response.TotalAmount = query.Count();
 
@@ -152,9 +195,6 @@ namespace Hooop.Services
                 Price = (double)x.Auction.Price.Value,
                 ImageUrl = x.ImageUrl
             }).ToListAsync();
-
-
-
 
             return response;
         }
