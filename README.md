@@ -2,15 +2,36 @@
 
 ## Used Technology
 > Fill in this information e.g. SQL Server, SQL Lite, NuGet pacetc.
-- Database:
-- NuGet packages:
- - ...
- - ...
- - ...
+- Database: MySQL
+ - 
 
 ## How to run
-> Fill in this information
-Instructions how to run the project (don't forget the DB Connection etc.)
+### Login
+> Login: 
+example@hooopgallery.be
+P@ssword1111
+
+## Features en schermen
+### Homepagina
+
+### Ontdek
+Hier wordt er een overzicht getoond met alle kunstwerken
+
+### Creëer
+Hier kan er een kunstwerk worden toegevoegd
+
+### Over
+Hier staat er meer informatie op van HOOOP
+
+### Inloggen
+Hier kan je inloggen voor sommige functionaliteiten te gebruiken.
+
+
+
+
+
+
+
 
 ## Members
 > Fill in this information
