@@ -30,12 +30,16 @@
                     @foreach (var artwork in artworks)
                     {
                         <div class="bg-white shadow-md border border-gray-200 rounded-lg">
-                            <img src="@artwork.ImageUrl" alt="@artwork.Name">
-                            <h2 class="m-2 font-bold">
-                                <a href="kunstwerken/@artwork.Id">@artwork.Name</a>
-                            </h2>
-                            <h3 class="m-2">Kunstenaar</h3>
-                            <h3 class="m-2 text-right">@artwork.Price.ToString("C")</h3>
+                            <div>
+                                <img class="object-cover h-60 w-full" src="@artwork.ImageUrl" alt="@artwork.Name">
+                            </div>
+                            <div>
+                                <h2 class="m-2 font-bold">
+                                    <a href="kunstwerken/@artwork.Id">@artwork.Name</a>
+                                </h2>
+                                <h3 class="m-2">Kunstenaar</h3>
+                                <h3 class="m-2 text-right">@artwork.Price.ToString("C")</h3>
+                            </div>
                         </div>
                     }
                 </div>
