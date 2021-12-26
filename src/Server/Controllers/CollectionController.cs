@@ -1,4 +1,5 @@
 ﻿using Hooop.Shared.Collections;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Threading.Tasks;
@@ -29,18 +30,21 @@ namespace Hooop.Server.Controllers
         }
 
         [HttpDelete("{CollectionId}")]
+        [Authorize]
         public Task DeleteAsync([FromRoute] CollectionRequest.Delete request)
         {
             return collectionService.DeleteAsync(request);
         }
 
         [HttpPost]
+        [Authorize]
         public Task<CollectionResponse.Create> CreateAsync([FromBody] CollectionRequest.Create request)
         {
             return collectionService.CreateAsync(request);
         }
 
         [HttpPut]
+        [Authorize]
         public Task<CollectionResponse.Edit> EditAsync([FromBody] CollectionRequest.Edit request)
         {
             Console.WriteLine("testjeeeeuh");

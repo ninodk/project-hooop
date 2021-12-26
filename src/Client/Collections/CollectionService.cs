@@ -1,5 +1,6 @@
 ﻿using Hooop.Client.Infrastructure;
 using Hooop.Shared.Collections;
+using Microsoft.AspNetCore.Components.WebAssembly.Authentication;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,19 +23,45 @@ namespace Hooop.Client.Collections
 
         public async Task<CollectionResponse.Create> CreateAsync(CollectionRequest.Create request)
         {
-            var response = await authenticatedClient.PostAsJsonAsync(endpoint, request);
-            return await response.Content.ReadFromJsonAsync<CollectionResponse.Create>();
+            try
+            {
+                var response = await authenticatedClient.PostAsJsonAsync(endpoint, request);
+                return await response.Content.ReadFromJsonAsync<CollectionResponse.Create>();
+            }
+            catch (AccessTokenNotAvailableException ex)
+            {
+                ex.Redirect();
+                throw;
+            }
+            
         }
 
         public async Task DeleteAsync(CollectionRequest.Delete request)
         {
-            await authenticatedClient.DeleteAsync($"{endpoint}/{request.CollectionId}");
+            try
+            {
+                await authenticatedClient.DeleteAsync($"{endpoint}/{request.CollectionId}");
+            }
+            catch(AccessTokenNotAvailableException ex)
+            {
+                ex.Redirect();
+                throw;
+            }
+            
         }
 
         public async Task<CollectionResponse.Edit> EditAsync(CollectionRequest.Edit request)
         {
-            var response = await authenticatedClient.PutAsJsonAsync($"{endpoint}", request);
-            return await response.Content.ReadFromJsonAsync<CollectionResponse.Edit>();
+            try
+            {
+                var response = await authenticatedClient.PutAsJsonAsync($"{endpoint}", request);
+                return await response.Content.ReadFromJsonAsync<CollectionResponse.Edit>();
+            }
+            catch(AccessTokenNotAvailableException ex)
+            {
+                ex.Redirect();
+                throw;
+            }
         }
 
         public async Task<CollectionResponse.GetDetail> GetDetailAsync(CollectionRequest.GetDetail request)
@@ -47,6 +74,7 @@ namespace Hooop.Client.Collections
         {
             var response = await publicClient.Client.GetFromJsonAsync<CollectionResponse.GetIndex>($"{endpoint}");
             return response;
+
         }
 
         public async Task<CollectionResponse.GetList> GetListAsync()
