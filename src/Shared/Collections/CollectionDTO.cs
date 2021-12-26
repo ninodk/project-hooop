@@ -38,13 +38,17 @@ namespace Hooop.Shared.Collections
             public string FeatureImage { get; set; }
             public string BannerImage { get; set; }
             public string Username { get; set; }
-
             public class Validator : AbstractValidator<Create>
             {
                 public Validator()
                 {
                     RuleFor(x => x.Name).NotEmpty().Length(1, 250);
                     RuleFor(x => x.Description).NotEmpty().Length(1, 250);
+                    RuleFor(x => x.ExternalLink).NotEmpty().Length(1, 250);
+                    RuleFor(x => x.LogoImage).NotEmpty().Length(1, 250);
+                    RuleFor(x => x.FeatureImage).NotEmpty().Length(1, 250);
+                    RuleFor(x => x.BannerImage).NotEmpty().Length(1, 250);
+                    //RuleFor(x => x.Username).NotEmpty().Length(1, 250);
                 }
             }
         }

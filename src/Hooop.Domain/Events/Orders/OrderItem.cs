@@ -19,7 +19,7 @@ namespace Hooop.Domain.Events.Orders
         {
             Artwork = Guard.Against.Null(artwork, nameof(artwork));
             Quantity = Guard.Against.Negative(quantity, nameof(quantity));
-            Price = Artwork.Auction.Price;
+            Price = 500;
         }
 
         protected override IEnumerable<object> GetEqualityComponents()

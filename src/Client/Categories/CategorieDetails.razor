@@ -1,0 +1,57 @@
+﻿@page "/categories/{Id:int}"
+@if(category is not null)
+{
+<div class="flex flex-col items-center">
+   <div class="h-auto grid place-items-center">
+      <img class="object-cover transform -translate-y-1/2 rounded-full shadow-lg antialiased w-40 h-40 mt-32" src="@category.FeatureImage" />
+   </div>
+   <div class="pt-2 pb-1 text-3xl text-black font-semibold">@category.Name</div>
+   <div class="w-1/2 font-light text-lg text-center">@category.Description</div>
+   <div class="flex flex-row rounded-lg border-solid border-2 py-1 px-3">
+      @if(artworks?.Any() != true)
+      {
+      <div class="px-3">
+         <h3>0 kunstwerk(en) in deze categorie</h3>
+      </div>
+      } else
+      {
+      <div class="px-3">
+         <h3>@artworks.Count() kunstwerken in deze categorie</h3>
+      </div>
+      }
+   </div>
+   <div class="px-3">
+         <a href="Kunstwerken">Ontdek alle kunstwerken</a>
+      </div>
+</div>
+@if(artworks is not null)
+{
+<div class="grid grid-cols-1 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+   @foreach (var artwork in artworks)
+   {
+   <a href="kunstwerken/@artwork.Id">
+      <div class="m-2 bg-white shadow-md border border-gray-100-200 rounded-xl h-96 max-h-96 max-w-xs">
+         <div class="flex place-content-center max-w-xs">
+            <span class="w-max absolute bg-gray-600 rounded-b-lg px-3 py-1 text-sm font-semibold text-white mb-2">@artwork.Price.ToString("C")</span>
+         </div>
+         <div class="w-full h-max">
+            <img class="object-cover rounded-t-lg w-80 h-80" src="@artwork.ImageUrl" alt="@artwork.Name" />
+         </div>
+         <div class="flex flex-auto h-16">
+            <img src="https://via.placeholder.com/1/" alt="Foto Jean-Marie" class="object-center object-fill border my-2 mx-2 rounded-full h-12 w-12" />
+            <div class="w-max">
+               <p class="text-gray-600 text-lg font-bold w-max">@artwork.Name</p>
+               <p class="font-normal text-base text-yellow-800 w-max">Jean-Marie Waelkens</p>
+            </div>
+         </div>
+      </div>
+   </a>
+   }
+</div>
+}
+} else
+{
+<p>Deze categorie bestaat niet.</p>
+}
+@code {
+}

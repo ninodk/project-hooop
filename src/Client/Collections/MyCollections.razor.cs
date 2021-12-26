@@ -18,6 +18,7 @@ namespace Hooop.Client.Collections
             CollectionRequest.GetIndex request = new();
             var response = await CollectionService.GetIndexAsync(request);
             collections = response.Collections;
+            await OnChangeCallback.InvokeAsync();
             
         }
         private void AddButtonPressed()

@@ -37,6 +37,9 @@ namespace Hooop.Domain.Events.Orders
             DeliveryOption = deliveryOption;
 
         }
-
+        public void AddOrderline(OrderLine orderLine)
+        {
+            _orderlines.Add(orderLine);
+        }
     }
 }

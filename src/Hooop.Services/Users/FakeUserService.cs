@@ -27,7 +27,7 @@ namespace Hooop.Services.Users
             UserResponse.GetIndex response = new();
             response.Users = users.Select(x => new UserDTO.Index
             {
-                UserId = x.Id,
+                UserId = x.Id.ToString(),
                 Email = x.Email,
                 FirstName = x.Name.Firstname,
                 LastName = x.Name.Lastname,
@@ -55,5 +55,11 @@ namespace Hooop.Services.Users
         {
             throw new NotImplementedException();
         }
+        /*
+        public Task<UserResponse.GetRoleByUserId> GetRoleAsync(UserRequest.GetRoleByUserId request)
+        {
+            throw new NotImplementedException();
+        }
+        */
     }
 }

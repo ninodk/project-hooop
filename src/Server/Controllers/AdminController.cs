@@ -1,12 +1,13 @@
 ﻿using Hooop.Shared.Categories;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 
 namespace Hooop.Server.Controllers
 {
-    [Route("api/[controller]")]
     [ApiController]
+    [Route("api/[controller]")]
     public class AdminController : ControllerBase
     {
         private readonly ICategoryService categoryService;
@@ -17,9 +18,9 @@ namespace Hooop.Server.Controllers
         }
 
         [HttpGet]
-        public Task<CategoryResponse.GetIndex> GetCategoryIndexAsync([FromQuery] CategoryRequest.GetIndex request)
+        public async Task<CategoryResponse.GetIndex> GetCategoryIndexAsync([FromQuery] CategoryRequest.GetIndex request)
         {
-            return categoryService.GetIndexAsync(request);
+            return await categoryService.GetIndexAsync(request);
         }
 
         [HttpGet("list")]
@@ -29,16 +30,18 @@ namespace Hooop.Server.Controllers
         }
 
         [HttpGet("{CategoryId}")]
-        public Task<CategoryResponse.GetDetail> GetCategoryDetailAsync([FromQuery] CategoryRequest.GetDetail request)
+        public Task<CategoryResponse.GetDetail> GetCategoryDetailAsync([FromRoute] CategoryRequest.GetDetail request)
         {
             return categoryService.GetDetailAsync(request);
         }
         [HttpPost]
+        [Authorize(Roles = "Administrator")]
         public Task<CategoryResponse.Create> CreateCategoryAsync([FromBody] CategoryRequest.Create request)
         {
             return categoryService.CreateAsync(request);
         }
         [HttpPut]
+        [Authorize(Roles = "Administrator")]
         public Task<CategoryResponse.Edit> EditCategoryAsync([FromBody] CategoryRequest.Edit request)
         {
             return categoryService.EditAsync(request);

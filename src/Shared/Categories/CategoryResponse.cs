@@ -19,6 +19,7 @@ namespace Hooop.Shared.Categories
         public class Create
         {
             public int CategoryId { get; set; }
+            public Uri UploadUri { get; set; }
         }
         public class GetList
         {
@@ -27,6 +28,7 @@ namespace Hooop.Shared.Categories
         public class Edit
         {
             public int CategoryId { get; set; }
+            public Uri UploadUri { get; set; }
         }
         public class Delete {}
 

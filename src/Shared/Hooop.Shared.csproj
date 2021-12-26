@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net5.0</TargetFramework>
+    <TargetFramework>net6.0</TargetFramework>
   </PropertyGroup>
 
   <ItemGroup>
@@ -11,10 +11,13 @@
     <None Remove="Bogus" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Bogus" Version="33.1.1" />
-    <PackageReference Include="FluentValidation" Version="10.3.4" />
+    <PackageReference Include="Bogus" Version="34.0.1" />
+    <PackageReference Include="FluentValidation" Version="10.3.6" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Hooop.Domain\Hooop.Domain.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Mail\Helpers\" />
   </ItemGroup>
 </Project>

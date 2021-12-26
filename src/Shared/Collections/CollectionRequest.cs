@@ -24,6 +24,9 @@
         {
             public int CollectionId { get; set; }
             public CollectionDTO.Create Collection { get; set; }
+            public bool LogoImageChanged { get; set; }
+            public bool FeatureImageChanged { get; set; }
+            public bool BannerImageChanged { get; set; }
         }
         public class Delete
         {

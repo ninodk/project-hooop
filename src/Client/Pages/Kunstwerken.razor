@@ -4,6 +4,7 @@
 <div class="md:grid md:grid-cols-3 md:gap-4 lg:grid-cols-5 mt-2">
     <div class="hidden md:block">
         <FiltersKunstwerken Filter="filter" />
+        <Pager Filter="filter" TotalAmount="totalFilteredAmount"/>
     </div>
     <div class="md:col-span-2 lg:col-span-4">
         @if (artworks is null)
@@ -14,7 +15,7 @@
         {
             <div>
                 <div class="p-2">
-                    @if (artworks.Count() == 1)
+                    @if (artworks.Count() == 1 && totalFilteredAmount == 1)
                     {
 
                         <p>@artworks.Count() resultaat</p>
@@ -29,12 +30,16 @@
                     @foreach (var artwork in artworks)
                     {
                         <div class="bg-white shadow-md border border-gray-200 rounded-lg">
-                            <img src="/images/tourtafel.jpg" alt="@artwork.Name">
-                            <h2 class="m-2 font-bold">
-                                <a href="kunstwerken/@artwork.Id">@artwork.Name</a>
-                            </h2>
-                            <h3 class="m-2">Kunstenaar</h3>
-                            <h3 class="m-2 text-right">@artwork.Price.ToString("C")</h3>
+                            <div>
+                                <img class="object-cover h-60 w-full" src="@artwork.ImageUrl" alt="@artwork.Name">
+                            </div>
+                            <div>
+                                <h2 class="m-2 font-bold">
+                                    <a href="kunstwerken/@artwork.Id">@artwork.Name</a>
+                                </h2>
+                                <h3 class="m-2">Kunstenaar</h3>
+                                <h3 class="m-2 text-right">@artwork.Price.ToString("C")</h3>
+                            </div>
                         </div>
                     }
                 </div>

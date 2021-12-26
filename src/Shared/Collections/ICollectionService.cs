@@ -15,6 +15,11 @@ namespace Hooop.Shared.Collections
         Task<CollectionResponse.Create> CreateAsync(CollectionRequest.Create request);
         Task<CollectionResponse.GetList> GetListAsync();
         Task<CollectionResponse.Edit> EditAsync(CollectionRequest.Edit request);
+        /*
+        Task<CollectionResponse.Edit> EditLogoImgAsync(CollectionRequest.Edit request);
+        Task<CollectionResponse.Edit> EditFeatureImgAsync(CollectionRequest.Edit request);
+        Task<CollectionResponse.Edit> EditBannerImgAsync(CollectionRequest.Edit request);
+        */
         Task DeleteAsync(CollectionRequest.Delete request);
     }
 }

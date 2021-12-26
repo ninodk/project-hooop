@@ -9,7 +9,7 @@
                     <span class="text-gray-500 font-normal">PNG, JPG, JPEG, SVG of 3D Model. Max 100MB</span>
                 </div>
                 <label class="h-24 w-24 items-center px-4 py-6 border-dashed border-2 border-gray-400 rounded-full ">
-                    <InputFile @bind-Value="collectionmodel.LogoImage" class="hidden"></InputFile>
+                    <InputFile OnChange="@LoadLogoImage" class="hidden" accept="image/*"/>
                     <i value="image" name="image" class="fas fa-cloud-upload-alt fa-3x">
                         <img class="pb-2" src="/images/gallery.png" alt="picture icon" />
                     </i>
@@ -18,26 +18,28 @@
             <div class="w-full my-2">
                 <label class="text-lg font-medium">Uitgelichte foto</label>
                 <span class="block text-gray-500 font-normal">Deze afbeelding zal gebruikt worden om uw collectie op de homepagina uit te lichten. </span>
-                <div class="border-gray-400 border my-3 p-8 rounded-md">
+                <label class="border-gray-400 border-dashed my-3 p-8 rounded-md w-full">
                     <div class="flex flex-col items-center">
+                        <InputFile OnChange="@LoadFeatureImage" class="hidden" accept="image/*"/>
                         <i class="fa fa-cloud-upload fa-3x text-gray-200 pb-3">
                             <img class="h-16 w-16" src="/images/gallery.png" alt="picture icon" />
                         </i>
-                        <InputFile @bind-Value="collectionmodel.FeatureImage" class="text-yellow-900 font-normal" />
+                        
                     </div>
-                </div>
+                </label>
             </div>
             <div class="w-full my-2">
                 <label class="text-lg font-medium">Omslagfoto</label>
                 <span class="block text-gray-500 font-normal">Deze afbeelding verschijnt bovenaan de pagina van uw collectie. </span>
-                <div class="border-gray-400 border my-3 p-8 rounded-md">
+                <label class="border-gray-400 border-dashed my-3 p-8 rounded-md w-full">
                     <div class="flex flex-col items-center">
+                        <InputFile OnChange="@LoadBannerImage" class="hidden" accept="image/*"/>
                         <i class="fa fa-cloud-upload fa-3x text-gray-200 pb-3">
                             <img class="h-16 w-16" src="/images/gallery.png" alt="picture icon" />
                         </i>
-                        <InputFile @bind-Value="collectionmodel.FeatureImage" class="text-yellow-900 font-normal" />
+                        
                     </div>
-                </div>
+                </label>
             </div>
             <div class="w-full my-2">
                 <label class="text-lg font-medium">Naam</label>

@@ -16,6 +16,14 @@ namespace Hooop.Shared.User
         {
             public UserDTO.Detail User { get; set; }
         }
+        public class GetRoleByUserId
+        {
+            public string Role { get; set; }
+        }
+        public class GetUsersByRole
+        {
+            public List<UserDTO.Index> Users { get; set; } = new();
+        }
         public class Create
         {
             public string Auth0UserId { get; set; }

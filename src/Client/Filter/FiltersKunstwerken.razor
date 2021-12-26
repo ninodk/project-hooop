@@ -1,5 +1,7 @@
 ﻿@using Hooop.Shared.Artwork
+@using Hooop.Shared.Categories
 @inject ICollectionService CollectionService
+@inject ICategoryService CategoryService
 
 <h2 class="text-lg font-bold p-2">FILTER</h2>
 
@@ -67,12 +69,16 @@
 
         <div x-show="show" class="p-2 border border-gray-100">
             <select @bind="Filter.Category" class="border-b-2 rounded p-2 text-grey-darker block w-full">
-                <option value="">Selecteer</option>
-                <option value="sculptuur">Sculptuur</option>
-                <option value="schilderij">Schilderij</option>
-                <option value="digitaal">Digitale Kunst</option>
-                <option value="straatkunst">Straatkunst</option>
-                <option value="restauratie">Restauratie</option>
+
+                <option value="0">Selecteer</option>
+                @if (categories is not null)
+                {
+
+                    @foreach (var category in categories)
+                    {
+                        <option value="@category?.Id">@category?.Name</option>
+                    }
+                }
             </select>
         </div>
     </div>
@@ -87,6 +93,8 @@
 
         <div x-show="show" class="p-2 border border-gray-100">
             <select @bind="Filter.Collection" class="border-b-2 rounded p-2 text-grey-darker block w-full">
+                
+                <option value="0">Selecteer</option>
                 @if (collections is not null)
                 {
 

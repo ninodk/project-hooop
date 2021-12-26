@@ -5,6 +5,9 @@ using Hooop.Services;
 using Hooop.Shared.Artwork;
 using Hooop.Shared.Categories;
 using Hooop.Shared.Collections;
+using Hooop.Shared.Bid;
+using Hooop.Shared.Auction;
+using Hooop.Shared.Order;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.EntityFrameworkCore;
@@ -16,10 +19,17 @@ using System;
 using Stripe;
 using Hooop.Services.Collections;
 using Hooop.Services.Categories;
+using Hooop.Services.Bid;
+using Hooop.Services.Auction;
+using Hooop.Services.Order;
 using Hooop.Services.Property;
 using Hooop.Shared.Property;
 using Hooop.Shared.User;
 using Hooop.Services.Users;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Hooop.Services.Common;
+using MailKit;
+using Microsoft.Extensions.Azure;
 
 namespace Hooop.Server
 {
@@ -58,19 +68,70 @@ namespace Hooop.Server
             });
 
             services.AddControllersWithViews().AddFluentValidation(fv => fv.RegisterValidatorsFromAssemblyContaining<ArtworkDTO.Create.Validator>());
-            services.AddControllersWithViews();
-            services.AddRazorPages();
+            services.AddControllersWithViews().AddFluentValidation(fv => fv.RegisterValidatorsFromAssemblyContaining<BidDTO.Create.Validator>());
+            services.AddControllersWithViews().AddFluentValidation(fv => fv.RegisterValidatorsFromAssemblyContaining<CollectionDTO.Create.Validator>());
+            //services.AddControllersWithViews();
+
             services.AddSwaggerGen(c =>
             {
                 c.CustomSchemaIds(x => $"{x.DeclaringType.Name}.{x.Name}");
                 c.SwaggerDoc("v1", new OpenApiInfo { Title = "Api", Version = "v1" });
+                c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+                {
+                    Name = "Authorization",
+                    Type = SecuritySchemeType.ApiKey,
+                    Scheme = "Bearer",
+                    BearerFormat = "JWT",
+                    In = ParameterLocation.Header,
+                    Description = "JWT Authorization header using the Bearer scheme, make sure to input 'Bearer TOKEN'"
+
+                });
+                c.AddSecurityRequirement(new OpenApiSecurityRequirement
+                {
+                    {
+                        new OpenApiSecurityScheme
+                        {
+                            Reference = new OpenApiReference
+                            {
+                                Type = ReferenceType.SecurityScheme,
+                                Id = "Bearer"
+                            }
+                        },
+                        Array.Empty<string>()
+                    }
+                });
             });
+            services.AddAuthentication(options =>
+            {
+                options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+            }).AddJwtBearer(options =>
+            {
+                options.Authority = Configuration["Auth0:Authority"];
+                options.Audience = Configuration["Auth0:ApiIdentifier"];
+            });
+            services.AddAuth0AuthenticationClient(config =>
+            {
+                config.Domain = Configuration["Auth0:Authority"];
+                config.ClientId = Configuration["Auth0:ClientId"];
+                config.ClientSecret = Configuration["Auth0:ClientSecret"];
+            });
+            services.AddAuth0ManagementClient().AddManagementAccessToken();
+
             services.AddRazorPages();
             services.AddScoped<IArtworkService, ArtworkService>();
             services.AddScoped<ICategoryService, CategoryService>();
             services.AddScoped<ICollectionService, CollectionService>();
             services.AddScoped<IPropertyService, PropertyService>();
-            services.AddScoped<IUserService, FakeUserService>();
+            services.AddScoped<IStorageService, BlobStorageService>();
+            services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IBidService, BidService>();
+            services.AddScoped<IAuctionService, AuctionService>();
+            services.AddScoped<IOrderService, Services.Order.OrderService>();
+            //mail
+            services.Configure<AppSettings>(Configuration.GetSection("AppSettings"));
+            services.AddScoped<IEmailService, EmailService>();
+
             services.AddScoped<HoopDataInitializer>();
             services.AddCors(options => options.AddPolicy("AllowAllOrigins", builder => builder.AllowAnyOrigin()));
         }
@@ -101,12 +162,13 @@ namespace Hooop.Server
             init.SeedData();
 
             app.UseHttpsRedirection();
-            app.UseRouting();
-            //app.UseAuthorization();
             app.UseBlazorFrameworkFiles();
             app.UseStaticFiles();
 
+            app.UseRouting();
 
+            app.UseAuthentication();
+            app.UseAuthorization();
 
             app.UseEndpoints(endpoints =>
             {

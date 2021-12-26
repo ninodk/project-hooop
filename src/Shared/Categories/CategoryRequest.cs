@@ -25,6 +25,7 @@ namespace Hooop.Shared.Categories
         {
             public int CategoryId { get; set; }
             public CategoryDTO.Mutate Category { get; set; }
+            public Boolean ImageChanged { get; set; }
         }
         public class Delete
         {

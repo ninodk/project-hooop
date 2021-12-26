@@ -10,6 +10,7 @@ namespace Hooop.Client.Users.Components
         [Parameter] public int UserId { get; set; }
         [Parameter] public EventCallback OnUserChanged { get; set; }
         [Inject] public IUserService UserService { get; set; }
+
         
         protected override async Task OnInitializedAsync()
         {
