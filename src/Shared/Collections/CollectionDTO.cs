@@ -44,6 +44,11 @@ namespace Hooop.Shared.Collections
                 {
                     RuleFor(x => x.Name).NotEmpty().Length(1, 250);
                     RuleFor(x => x.Description).NotEmpty().Length(1, 250);
+                    RuleFor(x => x.ExternalLink).NotEmpty().Length(1, 250);
+                    RuleFor(x => x.LogoImage).NotEmpty().Length(1, 250);
+                    RuleFor(x => x.FeatureImage).NotEmpty().Length(1, 250);
+                    RuleFor(x => x.BannerImage).NotEmpty().Length(1, 250);
+                    //RuleFor(x => x.Username).NotEmpty().Length(1, 250);
                 }
             }
         }

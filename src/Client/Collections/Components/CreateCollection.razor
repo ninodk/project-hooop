@@ -7,7 +7,7 @@
                 <div class="">
                     <EditForm Model="@collection" OnValidSubmit="@CreateCollectionAsync">
                         <FluentValidationValidator />
-                        <ValidationSummary />
+                        @*<ValidationSummary />*@
                         <div class="min-w-full min-h-full">
                             <div class="flex flex-col items-center text-gray-600">
                                 <div class="w-full my-2">
@@ -20,6 +20,7 @@
                                     </div>
                                     <label class="h-24 w-24 items-center px-4 py-6 border-dashed border-2 border-gray-400 rounded-full ">
                                         <InputFile OnChange="@LoadLogoImage" class="hidden" accept="image/*"></InputFile>
+                                        
                                         <i value="image" name="image" class="fas fa-cloud-upload-alt fa-3x">
                                             @if(logoImage is not null)
                                             {
@@ -38,6 +39,7 @@
                                             </span>
                                         }
                                     </label>
+                                    <ValidationMessage For="@(() => collection.LogoImage)" />
                                 </div>
                                 <div class="w-full my-2">
                                     <label class="text-lg font-medium">Uitgelichte foto</label>
@@ -48,6 +50,7 @@
                                                 <img class="h-24 w-24" src="/images/gallery.png" alt="picture icon" />
                                             </i>
                                             <InputFile OnChange="@LoadFeatureImage" class="hidden" accept="image/*"></InputFile>
+                                            <ValidationMessage For="@(() => collection.FeatureImage)" />
                                         </div>
                                     </label>
                                 </div>
@@ -60,6 +63,7 @@
                                                 <img class="h-24 w-24" src="/images/gallery.png" alt="picture icon" />
                                             </i>
                                             <InputFile OnChange="@LoadBannerImage" class="hidden" accept="image/*" ></InputFile>
+                                            <ValidationMessage For="@(() => collection.BannerImage)" />
                                         </div>
                                     </label>
                                 </div>
@@ -67,18 +71,21 @@
                                     <label class="text-lg font-medium">Naam</label>
                                     <div class="control">
                                         <InputText @bind-Value="collection.Name" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="Voorbeeld: Mona Lisa" />
+                                        <ValidationMessage For="@(() => collection.Name)" />
                                     </div>
                                 </div>
                                 <div class="w-full my-2">
                                     <label class="text-lg font-medium">Beschrijving</label>
                                     <div class="control">
                                         <InputTextArea @bind-Value="collection.Description" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="" />
+                                        <ValidationMessage For="@(() => collection.Description)" />
                                     </div>
                                 </div>
                                 <div class="w-full my-2">
                                     <label class="text-lg font-medium">Links</label>
                                     <div class="control">
                                         <InputText @bind-Value="collection.ExternalLink" class="appearance-none border rounded w-full py-2 px-3 text-grey-darker" placeholder="https://example.com" />
+                                        <ValidationMessage For="@(() => collection.ExternalLink)" />
                                     </div>
                                 </div>
                                 @*

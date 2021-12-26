@@ -69,6 +69,7 @@ namespace Hooop.Server
 
             services.AddControllersWithViews().AddFluentValidation(fv => fv.RegisterValidatorsFromAssemblyContaining<ArtworkDTO.Create.Validator>());
             services.AddControllersWithViews().AddFluentValidation(fv => fv.RegisterValidatorsFromAssemblyContaining<BidDTO.Create.Validator>());
+            services.AddControllersWithViews().AddFluentValidation(fv => fv.RegisterValidatorsFromAssemblyContaining<CollectionDTO.Create.Validator>());
             //services.AddControllersWithViews();
 
             services.AddSwaggerGen(c =>
