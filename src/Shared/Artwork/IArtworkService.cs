@@ -9,7 +9,7 @@ namespace Hooop.Shared.Artwork
     public interface IArtworkService
     {
         Task<ArtworkResponse.GetIndex> GetIndexAsync(ArtworkRequest.GetIndex request);
-        List<Hooop.Domain.Gallery.Artwork> GetIndexAppAsync();
+        List<ArtworkDTO.IndexApp> GetIndexAppAsync();
         Task<ArtworkResponse.GetUitgelicht> GetUitgelichtAsync();
         Task<ArtworkResponse.GetIndex> GetLatestAsync();
         Task<ArtworkResponse.GetDetail> GetDetailAsync(ArtworkRequest.GetDetail request);

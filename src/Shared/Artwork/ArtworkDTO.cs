@@ -17,7 +17,20 @@ namespace Hooop.Shared.Artwork
             public string ImageUrl { get; set; }
         }
 
-        public class Detail : Index
+        public class IndexApp
+        {
+            public int Id { get; set; }
+            public string Name { get; set; }
+            public string Description { get; set; }
+            public DateTime BeginDatum { get; set; }
+            public DateTime EindDatum { get; set; }
+            public double Price { get; set; }
+            public string ImageUrl { get; set; }
+            public string CollectieName { get; set; }
+            public string CategoryNaam { get; set; }
+        }
+
+            public class Detail : Index
         {
             public AuctionDTO.Detail Auction { get; set; }
             public string Description { get; set; }

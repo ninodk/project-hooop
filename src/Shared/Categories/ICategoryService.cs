@@ -11,7 +11,6 @@ namespace Hooop.Shared.Categories
         Task<CategoryResponse.GetDetail> GetDetailAsync(CategoryRequest.GetDetail request);
         Task<CategoryResponse.Create> CreateAsync(CategoryRequest.Create request);
         Task<CategoryResponse.Edit> EditAsync(CategoryRequest.Edit request);
-        Task<CategoryResponse.Edit> EditImageAsync(CategoryRequest.Edit request);
         Task<CategoryResponse.GetList> GetListAsync();
         Task DeleteAsync(CategoryRequest.Delete request);
 
