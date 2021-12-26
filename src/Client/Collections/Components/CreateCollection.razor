@@ -22,15 +22,7 @@
                                         <InputFile OnChange="@LoadLogoImage" class="hidden" accept="image/*"></InputFile>
                                         
                                         <i value="image" name="image" class="fas fa-cloud-upload-alt fa-3x">
-                                            @if(logoImage is not null)
-                                            {
-                                                <img class="pb-2" src="@logoImage" alt="picture icon" />
-                                            }
-                                            else
-                                            {
-                                                <img class="pb-2" src="/images/gallery.png" alt="picture icon" />
-                                            }
-                                            
+                                            <img class="pb-2" src="/images/gallery.png" alt="picture icon" />
                                         </i>
                                         @if (logoImage is not null)
                                         {
