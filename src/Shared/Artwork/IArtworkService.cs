@@ -17,7 +17,7 @@ namespace Hooop.Shared.Artwork
         Task<ArtworkResponse.Create> CreateAsync(ArtworkRequest.Create request);
         Task<ArtworkResponse.Edit> EditAsync(ArtworkRequest.Edit request);
         Task<ArtworkResponse.GetUitgelicht> EditUitgelichtAsync(int artworkId);
-
+        Task<ArtworkResponse.GetIndex> GetIndexByCategoryAsync(int id);
         public void SendRegisteredArtworkEmail(string email, string origin, int artworkId, string artworkName);
         public void SendeditedArtworkEmail(string email, string origin, int artworkId, string artworkName);
 

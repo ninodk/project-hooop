@@ -73,5 +73,11 @@ namespace Hooop.Server.Controllers
             return artworkService.EditUitgelichtAsync(artworkId);
         }
 
+        [HttpGet("category/{artworkId}")]
+        public Task<ArtworkResponse.GetIndex> GetIndexByCategoryAsync([FromRoute] int artworkId)
+        {
+            return artworkService.GetIndexByCategoryAsync(artworkId);
+        }
+
     }
 }
