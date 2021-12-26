@@ -89,5 +89,11 @@ namespace Hooop.Client.Artwork
         {
             throw new NotImplementedException();
         }
+
+        public async Task<ArtworkResponse.GetIndex> GetIndexByCategoryAsync(int id)
+        {
+            var response = await publicClient.Client.GetFromJsonAsync<ArtworkResponse.GetIndex>($"{endpoint}/category/{id}");
+            return response;
+        }
     }
 }
