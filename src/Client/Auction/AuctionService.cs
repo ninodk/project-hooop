@@ -1,5 +1,7 @@
 ﻿using Hooop.Client.Extensions;
+using Hooop.Client.Infrastructure;
 using Hooop.Shared.Auction;
+using Microsoft.AspNetCore.Components.WebAssembly.Authentication;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,27 +12,45 @@ namespace Hooop.Client.Auction
 {
     public class AuctionService : IAuctionService
     {
-        private readonly HttpClient client;
+        private readonly HttpClient authenticatedClient;
+        private readonly PublicClient publicClient;
         private const string endpoint = "api/auction";
-        public AuctionService(HttpClient client)
+        public AuctionService(HttpClient authenticatedClient, PublicClient publicClient)
         {
-            this.client = client;
+            this.authenticatedClient = authenticatedClient;
+            this.publicClient = publicClient;
         }
         public async Task<AuctionResponse.GetIndex> GetIndexAsync(AuctionRequest.GetIndex request)
         {
             var queryParameters = request.GetQueryString();
-            var response = await client.GetFromJsonAsync<AuctionResponse.GetIndex>($"{endpoint}?{queryParameters}");
+            var response = await publicClient.Client.GetFromJsonAsync<AuctionResponse.GetIndex>($"{endpoint}?{queryParameters}");
             return response;
         }
         public async Task<AuctionResponse.GetDetail> GetDetailAsync(AuctionRequest.GetDetail request)
         {
-            var response = await client.GetFromJsonAsync<AuctionResponse.GetDetail>($"{endpoint}/{request.AuctionId}");
-            return response;
+            try
+            {
+                var response = await authenticatedClient.GetFromJsonAsync<AuctionResponse.GetDetail>($"{endpoint}/{request.AuctionId}");
+                return response;
+            }
+            catch (AccessTokenNotAvailableException ex)
+            {
+                ex.Redirect();
+                throw;
+            }
         }
         public async Task<AuctionResponse.Edit> EditAsync(AuctionRequest.Edit request)
         {
-            var response = await client.PutAsJsonAsync(endpoint, request);
-            return await response.Content.ReadFromJsonAsync<AuctionResponse.Edit>();
+            try
+            {
+                var response = await authenticatedClient.PutAsJsonAsync(endpoint, request);
+                return await response.Content.ReadFromJsonAsync<AuctionResponse.Edit>();
+            }
+            catch (AccessTokenNotAvailableException ex)
+            {
+                ex.Redirect();
+                throw;
+            }
         }
     }
 }
