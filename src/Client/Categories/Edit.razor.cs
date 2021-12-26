@@ -18,6 +18,7 @@ namespace Hooop.Client.Categories
         [Inject] public ISidepanelService Sidepanel { get; set; }
         [Inject] public StorageService StorageService { get; set; }
         private IBrowserFile image;
+        private Boolean imageChanged;
 
         protected override async Task OnInitializedAsync()
         {
@@ -42,29 +43,27 @@ namespace Hooop.Client.Categories
             CategoryRequest.Edit request = new()
             {
                 CategoryId = CategoryId,
-                Category = model
+                Category = model,
+                ImageChanged = imageChanged,
             };
 
             var response = await CategoryService.EditAsync(request);
+
+            if (imageChanged)
+            {
+                await StorageService.UploadImageAsync(response.UploadUri, image);
+            }
 
             await OnCategoryChanged.InvokeAsync();
             
             Sidepanel.Close();
         }
 
-        private async Task LoadImageAsync(InputFileChangeEventArgs args)
+        private void LoadImage(InputFileChangeEventArgs args)
         {
+            imageChanged = true;
             image = args.File;
             model.FeatureImage = image.Name;
-
-            CategoryRequest.Edit request = new()
-            {
-                CategoryId = CategoryId,
-                Category = model
-            };
-
-            var response = await CategoryService.EditImageAsync(request);
-            await StorageService.UploadImageAsync(response.UploadUri, image);
         }
     }
 }
