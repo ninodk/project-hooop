@@ -18,9 +18,9 @@ namespace Hooop.Server.Controllers
         }
 
         [HttpGet]
-        public Task<CategoryResponse.GetIndex> GetCategoryIndexAsync([FromQuery] CategoryRequest.GetIndex request)
+        public async Task<CategoryResponse.GetIndex> GetCategoryIndexAsync([FromQuery] CategoryRequest.GetIndex request)
         {
-            return categoryService.GetIndexAsync(request);
+            return await categoryService.GetIndexAsync(request);
         }
 
         [HttpGet("list")]

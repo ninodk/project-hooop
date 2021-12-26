@@ -168,8 +168,8 @@ namespace Hooop.Services
                     break;
             }
 
-            if (!string.IsNullOrWhiteSpace(request.Category))
-                query = query.Where(x => x.Category.Name.Equals(request.Category, StringComparison.OrdinalIgnoreCase));
+            //if (!string.IsNullOrWhiteSpace(request.Category))
+            //    query = query.Where(x => x.Category.Name.Equals(request.Category, StringComparison.OrdinalIgnoreCase));
 
             if (request.MinimumPrice is not null)
                 query = query.Where(x => x.Auction.Price.Value >= request.MinimumPrice);
@@ -179,8 +179,8 @@ namespace Hooop.Services
             if (request.Collection > 0)
                 query = query.Where(x => x.Collectie.Id.Equals(request.Collection));
 
-            //if (request.Category is not null)
-            //    query = query.Where(x => x.Category.Id.Equals(request.Category));
+            if (request.Category > 0)
+                query = query.Where(x => x.Category.Id.Equals(request.Category));
 
             response.TotalAmount = query.Count();
 

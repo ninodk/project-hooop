@@ -12,7 +12,7 @@ namespace Hooop.Client.Filter
         private int amount = 12;
         private string searchName;
         private string status;
-        private string category;
+        private int category;
         private decimal? minimumPrice;
         private decimal? maximumPrice;
         private int collection;
@@ -43,7 +43,7 @@ namespace Hooop.Client.Filter
             }
         }
 
-        public string Category
+        public int Category
         {
             get => category;
             set

@@ -13,7 +13,7 @@ namespace Hooop.Shared.Artwork
             public int ArtworkId { get; set; }
             public string SearchName { get; set; }
             public string Status { get; set; }
-            public string Category { get; set; }
+            public int? Category { get; set; }
             public int? Collection { get; set; }
             public decimal? MinimumPrice { get; set; }
             public decimal? MaximumPrice { get; set; }
