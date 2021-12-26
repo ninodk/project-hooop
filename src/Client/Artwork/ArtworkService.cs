@@ -1,6 +1,7 @@
 ﻿using Hooop.Client.Extensions;
 using Hooop.Client.Infrastructure;
 using Hooop.Shared.Artwork;
+using Microsoft.AspNetCore.Components.WebAssembly.Authentication;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -24,8 +25,16 @@ namespace Hooop.Client.Artwork
 
         public async Task<ArtworkResponse.Create> CreateAsync(ArtworkRequest.Create request)
         {
-            var response = await authenticatedClient.PostAsJsonAsync(endpoint, request);
-            return await response.Content.ReadFromJsonAsync<ArtworkResponse.Create>();
+            try
+            {
+                var response = await authenticatedClient.PostAsJsonAsync(endpoint, request);
+                return await response.Content.ReadFromJsonAsync<ArtworkResponse.Create>();
+            }
+            catch (AccessTokenNotAvailableException ex)
+            {
+                ex.Redirect();
+                throw;
+            }
         }
 
         public Task DeleteAsync(ArtworkRequest.Delete request)
@@ -35,23 +44,28 @@ namespace Hooop.Client.Artwork
 
         public async Task<ArtworkResponse.Edit> EditAsync(ArtworkRequest.Edit request)
         {
-            var response = await authenticatedClient.PutAsJsonAsync(endpoint, request);
-            return await response.Content.ReadFromJsonAsync<ArtworkResponse.Edit>();
+            try
+            {
+                var response = await authenticatedClient.PutAsJsonAsync(endpoint, request);
+                return await response.Content.ReadFromJsonAsync<ArtworkResponse.Edit>();
+            }
+            catch (AccessTokenNotAvailableException ex)
+            {
+                ex.Redirect();
+                throw;
+            }
         }
-
         public async Task<ArtworkResponse.GetDetail> GetDetailAsync(ArtworkRequest.GetDetail request)
         {
             var response = await publicClient.Client.GetFromJsonAsync<ArtworkResponse.GetDetail>($"{endpoint}/{request.ArtworkId}");
             return response;
         }
-
         public async Task<ArtworkResponse.GetIndex> GetIndexAsync(ArtworkRequest.GetIndex request)
         {
             var queryParameters = request.GetQueryString();
             var response = await publicClient.Client.GetFromJsonAsync<ArtworkResponse.GetIndex>($"{endpoint}?{queryParameters}");
             return response;
         }
-
         public async Task<ArtworkResponse.GetIndex> GetLatestAsync()
         {
             var response = await publicClient.Client.GetFromJsonAsync<ArtworkResponse.GetIndex>($"{endpoint}/latest");
@@ -66,8 +80,17 @@ namespace Hooop.Client.Artwork
 
         public async Task<ArtworkResponse.GetUitgelicht> EditUitgelichtAsync(int artworkId)
         {
-            var response = await publicClient.Client.PutAsJsonAsync($"{endpoint}/uitgelicht", artworkId);
-            return await response.Content.ReadFromJsonAsync<ArtworkResponse.GetUitgelicht>();
+            try
+            {
+                var response = await publicClient.Client.PutAsJsonAsync($"{endpoint}/uitgelicht", artworkId);
+                return await response.Content.ReadFromJsonAsync<ArtworkResponse.GetUitgelicht>();
+            }
+            catch (AccessTokenNotAvailableException ex)
+            {
+                ex.Redirect();
+                throw;
+            }
+            
         }
 
         public List<ArtworkDTO.IndexApp> GetIndexAppAsync()

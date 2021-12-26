@@ -44,18 +44,21 @@ namespace Hooop.Server.Controllers
         }
 
         [HttpDelete("{ArtworkId}")]
+        [Authorize(Roles = "Administrator")]
         public Task DeleteAsync([FromRoute] ArtworkRequest.Delete request)
         {
             return artworkService.DeleteAsync(request);
         }
 
         [HttpPost]
+        [Authorize(Roles = "Administrator,Artist")]
         public Task<ArtworkResponse.Create> CreateAsync([FromBody] ArtworkRequest.Create request)
         {
             return artworkService.CreateAsync(request);
         }
 
         [HttpPut]
+        [Authorize(Roles = "Administrator,Artist")]
         public Task<ArtworkResponse.Edit> EditAsync([FromBody] ArtworkRequest.Edit request)
         {
             return artworkService.EditAsync(request);
@@ -68,6 +71,7 @@ namespace Hooop.Server.Controllers
         }
 
         [HttpPut("uitgelicht")]
+        [Authorize(Roles = "Administrator")]
         public Task<ArtworkResponse.GetUitgelicht> EditUitgelichtAsync([FromBody] int artworkId)
         {
             return artworkService.EditUitgelichtAsync(artworkId);

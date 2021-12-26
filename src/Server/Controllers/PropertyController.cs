@@ -1,4 +1,5 @@
 ﻿using Hooop.Shared.Property;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
@@ -19,6 +20,7 @@ namespace Hooop.Server.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Administrator,Artist")]
         public Task<PropertyResponse.Create> CreateProperty([FromBody] PropertyRequest.Create request)
         {
             return propertyService.CreateAsync(request);

@@ -1,5 +1,6 @@
 ﻿using Hooop.Client.Infrastructure;
 using Hooop.Shared.Property;
+using Microsoft.AspNetCore.Components.WebAssembly.Authentication;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,11 +20,18 @@ namespace Hooop.Client.Artwork
             this.authenticatedClient = client;
             this.publicClient = publicClient;
         }
-
         public async Task<PropertyResponse.Create> CreateAsync(PropertyRequest.Create request)
         {
-            var response = await authenticatedClient.PostAsJsonAsync(endpoint, request);
-            return await response.Content.ReadFromJsonAsync<PropertyResponse.Create>();
+            try
+            {
+                var response = await authenticatedClient.PostAsJsonAsync(endpoint, request);
+                return await response.Content.ReadFromJsonAsync<PropertyResponse.Create>();
+            }
+            catch (AccessTokenNotAvailableException ex)
+            {
+                ex.Redirect();
+                throw;
+            }
         }
 
         public Task DeleteAsync(PropertyRequest.Delete request)

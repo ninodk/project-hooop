@@ -35,11 +35,13 @@ namespace Hooop.Server.Controllers
             return categoryService.GetDetailAsync(request);
         }
         [HttpPost]
+        [Authorize(Roles = "Administrator")]
         public Task<CategoryResponse.Create> CreateCategoryAsync([FromBody] CategoryRequest.Create request)
         {
             return categoryService.CreateAsync(request);
         }
         [HttpPut]
+        [Authorize(Roles = "Administrator")]
         public Task<CategoryResponse.Edit> EditCategoryAsync([FromBody] CategoryRequest.Edit request)
         {
             return categoryService.EditAsync(request);

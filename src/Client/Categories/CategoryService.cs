@@ -1,5 +1,6 @@
 ﻿using Hooop.Client.Infrastructure;
 using Hooop.Shared.Categories;
+using Microsoft.AspNetCore.Components.WebAssembly.Authentication;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,20 +23,37 @@ namespace Hooop.Client.Categories
 
         public async Task<CategoryResponse.Create> CreateAsync(CategoryRequest.Create request)
         {
-            var response = await authenticatedClient.PostAsJsonAsync(endpoint, request);
-            return await response.Content.ReadFromJsonAsync<CategoryResponse.Create>();
+            try
+            {
+                var response = await authenticatedClient.PostAsJsonAsync(endpoint, request);
+                return await response.Content.ReadFromJsonAsync<CategoryResponse.Create>();
+            }
+            catch (AccessTokenNotAvailableException ex)
+            {
+                ex.Redirect();
+                throw;
+            }
         }
 
         public Task DeleteAsync(CategoryRequest.Delete request)
         {
+
             //authenticatedClient
             throw new NotImplementedException();
         }
 
         public async Task<CategoryResponse.Edit> EditAsync(CategoryRequest.Edit request)
         {
-            var response = await authenticatedClient.PutAsJsonAsync($"{endpoint}", request);
-            return await response.Content.ReadFromJsonAsync<CategoryResponse.Edit>();
+            try
+            {
+                var response = await authenticatedClient.PutAsJsonAsync($"{endpoint}", request);
+                return await response.Content.ReadFromJsonAsync<CategoryResponse.Edit>();
+            }
+            catch (AccessTokenNotAvailableException ex)
+            {
+                ex.Redirect();
+                throw;
+            }
         }
 
         public async Task<CategoryResponse.GetDetail> GetDetailAsync(CategoryRequest.GetDetail request)
