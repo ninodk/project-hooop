@@ -62,7 +62,7 @@ namespace Hooop.Services
 
             response.ArtworkId = artwork.Entity.Id;
             response.UploadUri = uploadUri;
-            SendRegisteredArtworkEmail(artwork.Entity.Collectie.User.Email,"", artwork.Entity.Id, artwork.Entity.Name);
+            SendRegisteredArtworkEmail(_appSettings.EmailFrom,"", artwork.Entity.Id, artwork.Entity.Name);
             return response;
 
         }
@@ -259,13 +259,13 @@ namespace Hooop.Services
         public void SendRegisteredArtworkEmail(string email, string origin, int artworkId, string artworkName)
         {
             string message;
-            message = $"<p>U hebt een nieuwe artwork aangemaakt met de naam {artworkName}.</p>";
+            message = $"<p>Een nieuwe artwork IS aangemaakt met de naam {artworkName}.</p>";
 
             _emailService.Send(
             to: email,
             subject: $"Nieuwe artwork {artworkId} op Hooop.eu",
             html: $@"<h4>Info:</h4>
-                         <p>Beste gebruiker,</p>
+                         <p>Beste admin,</p>
                          {message}"
             );
         }
