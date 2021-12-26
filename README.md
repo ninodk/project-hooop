@@ -24,13 +24,13 @@ Hier kan er een kunstwerk worden toegevoegd
 Hier staat er meer informatie op van HOOOP
 
 ### Inloggen
-Hier kan je inloggen voor sommige functionaliteiten te gebruiken.
+Hier kan je inloggen voor sommige functionaliteiten te gebruiken. 
 
 
 
 
 
-
+ 
 
 
 ## Members
