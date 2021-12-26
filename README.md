@@ -14,9 +14,9 @@ Instructions how to run the project (don't forget the DB Connection etc.)
 
 ## Members
 > Fill in this information
-- Groupmember 1 : {{GitHub Username}} - {{Lastname}} - {{Firstname}} 
-- Groupmember 2 : {{GitHub Username}} - {{Lastname}} - {{Firstname}}
-- Groupmember 3 : {{GitHub Username}} - {{Lastname}} - {{Firstname}}
-- Groupmember 4 : {{GitHub Username}} - {{Lastname}} - {{Firstname}}
-- Groupmember 5 : {{GitHub Username}} - {{Lastname}} - {{Firstname}}
-- Groupmember 6 : {{GitHub Username}} - {{Lastname}} - {{Firstname}}
+- Groupmember 1 : {{JohnCheeKinChow}} - {{Chow}} - {{Chee Kin John}} 
+- Groupmember 2 : {{dorotheeeveraert}} - {{Everaert}} - {{Dorothee}}
+- Groupmember 3 : {{ninodk}} - {{De Kerpel}} - {{Nino}}
+- Groupmember 4 : {{HeyeRuben}} - {{Heye}} - {{Ruben}}
+- Groupmember 5 : {{MatheusOliveira98}} - {{Oliveira}} - {{Mattheus}}
+- Groupmember 6 : {{samya}} - {{Agnaou}} - {{Samy}}
