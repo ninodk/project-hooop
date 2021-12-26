@@ -9,7 +9,7 @@ namespace Hooop.Client.Filter
     {
         public event Action OnKunstwerkFilterChanged;
         private int page;
-        private int amount = 20;
+        private int amount = 12;
         private string searchName;
         private string status;
         private string category;
@@ -25,6 +25,8 @@ namespace Hooop.Client.Filter
             set
             {
                 searchName = value;
+                page = 0;
+
                 NotifyStateChanged();
             }
         }
@@ -35,6 +37,8 @@ namespace Hooop.Client.Filter
             set
             {
                 status = value;
+                page = 0;
+
                 NotifyStateChanged();
             }
         }
@@ -45,6 +49,8 @@ namespace Hooop.Client.Filter
             set
             {
                 category = value;
+                page = 0;
+
                 NotifyStateChanged();
             }
         }
@@ -55,6 +61,8 @@ namespace Hooop.Client.Filter
             set
             {
                 minimumPrice = value;
+                page = 0;
+
                 NotifyStateChanged();
             }
         }
@@ -65,6 +73,8 @@ namespace Hooop.Client.Filter
             set
             {
                 maximumPrice = value;
+                page = 0;
+
                 NotifyStateChanged();
             }
         }
@@ -95,6 +105,7 @@ namespace Hooop.Client.Filter
             set
             {
                 collection = value;
+                page = 0;
                 NotifyStateChanged();
             }
         }

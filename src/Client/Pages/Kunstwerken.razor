@@ -4,6 +4,7 @@
 <div class="md:grid md:grid-cols-3 md:gap-4 lg:grid-cols-5 mt-2">
     <div class="hidden md:block">
         <FiltersKunstwerken Filter="filter" />
+        <Pager Filter="filter" TotalAmount="totalFilteredAmount"/>
     </div>
     <div class="md:col-span-2 lg:col-span-4">
         @if (artworks is null)
@@ -14,7 +15,7 @@
         {
             <div>
                 <div class="p-2">
-                    @if (artworks.Count() == 1)
+                    @if (artworks.Count() == 1 && totalFilteredAmount == 1)
                     {
 
                         <p>@artworks.Count() resultaat</p>
