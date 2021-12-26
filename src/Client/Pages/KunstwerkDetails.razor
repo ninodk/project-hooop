@@ -87,40 +87,39 @@ else
         </div>
     </div>
 
-    <div class="p-4 md:w-1/2">
-        <div class="border-solid border rounded-md p-2">
-            <div class="inline-flex items-center">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
-                </svg>
-                <h5 class="text-lg">Biedingen</h5>
-            </div>
-        }
-        else if (artwork.AuctionType.Equals("TimedAuction"))
-        {
-            <div class="p-2">
-                <!-- bg-secondary -->
-                <table class="table-auto">
-                    <thead>
-                        <tr>
-                            <th class="py-1 px-2">Prijs</th>
-                            <th class="py-1 px-2">Datum</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var bid in bids)
-                        {
-                            <tr>
-                                <td class="py-1 px-2">@bid.Amount.ToString("C")</td>
-                                <td class="py-1 px-2">@bid.Datum.ToString("dd MMMM yyyy")</td>
-                            </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-        }
-        </div>
-    </div>
+	if (artwork.AuctionType.Equals("TimedAuction"))
+	{
+		<div class="p-4 md:w-1/2">
+			<div class="border-solid border rounded-md p-2">
+				<div class="inline-flex items-center">
+					<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+					</svg>
+					<h5 class="text-lg">Biedingen</h5>
+				</div>
+				<div class="p-2">
+					<!-- bg-secondary -->
+			        <table class="table-auto">
+						<thead>
+							<tr>
+								<th class="py-1 px-2">Prijs</th>
+								<th class="py-1 px-2">Datum</th>
+							</tr>
+						</thead>
+						<tbody>
+							@foreach (var bid in bids)
+							{
+								<tr>
+									<td class="py-1 px-2">@bid.Amount.ToString("C")</td>
+									<td class="py-1 px-2">@bid.Datum.ToString("dd MMMM yyyy")</td>
+								</tr>
+							}
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	}
 
     <div class="p-4 md:w-1/2">
         <div class="border-solid border rounded-md p-2">
