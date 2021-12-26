@@ -43,6 +43,7 @@ namespace Hooop.Server.Controllers
         [HttpPut]
         public Task<CollectionResponse.Edit> EditAsync([FromBody] CollectionRequest.Edit request)
         {
+            Console.WriteLine("testjeeeeuh");
             return collectionService.EditAsync(request);
         }
 

@@ -86,24 +86,104 @@ namespace Hooop.Services.Collections
         public async Task<CollectionResponse.Edit> EditAsync(CollectionRequest.Edit request)
         {
             CollectionResponse.Edit response = new();
-            var collection = await GetCollectionById(request.CollectionId).SingleOrDefaultAsync();
-            if(collection is not null)
-            {
-                var model = request.Collection;
-                collection.Name = model.Name;
-                collection.Description = model.Description;
-                collection.LogoImage = model.LogoImage;
-                collection.FeatureImage = model.FeatureImage;
-                collection.ExternalLink = model.ExternalLink;
-                collection.BannerImage = model.BannerImage;
-                //user wordt niet aangepast
-                _dbContext.Entry(collection).State = EntityState.Modified;
-                await _dbContext.SaveChangesAsync();
-                response.CollectionId = collection.Id;
-            }
+            var collection = _collections.SingleOrDefault(x => x.Id == request.CollectionId);
 
+            var model = request.Collection;
+
+            collection.Name = model.Name;
+            collection.Description = model.Description;
+            collection.ExternalLink = model.ExternalLink;
+
+            if (request.LogoImageChanged)
+            {
+                var imageFilename = Guid.NewGuid().ToString();
+                var imagePath = $"{storageService.StorageBaseUri}{imageFilename}";
+                collection.LogoImage = imagePath;
+                var uploadUri = storageService.CreateUploadUri(imageFilename);
+                response.UploadUriLogo = uploadUri;
+            }
+            if (request.FeatureImageChanged)
+            {
+                var imageFilename = Guid.NewGuid().ToString();
+                var imagePath = $"{storageService.StorageBaseUri}{imageFilename}";
+                collection.FeatureImage = imagePath;
+                var uploadUri = storageService.CreateUploadUri(imageFilename);
+                response.UploadUriFeature = uploadUri;
+            }
+            if (request.BannerImageChanged)
+            {
+                var imageFilename = Guid.NewGuid().ToString();
+                var imagePath = $"{storageService.StorageBaseUri}{imageFilename}";
+                collection.BannerImage = imagePath;
+                var uploadUri = storageService.CreateUploadUri(imageFilename);
+                response.UploadUriBanner = uploadUri;
+            }
+            //user wordt niet aangepast
+            _dbContext.Entry(collection).State = EntityState.Modified;
+            await _dbContext.SaveChangesAsync();
+
+            response.CollectionId = collection.Id;
+            
             return response;
         }
+        /*
+        public async Task<CollectionResponse.Edit> EditLogoImgAsync(CollectionRequest.Edit request)
+        {
+            CollectionResponse.Edit response = new();
+            var collection = _collections.SingleOrDefault(c => c.Id == request.CollectionId);
+            var imageFilename = Guid.NewGuid().ToString();
+            var imagePath = $"{storageService.StorageBaseUri}{imageFilename}";
+            Console.WriteLine("<-----------------" +imagePath.ToString());
+            collection.LogoImage = imagePath;
+
+            var uploadUri = storageService.CreateUploadUri(imageFilename);
+
+            _dbContext.Entry(collection).State = EntityState.Modified;
+            await _dbContext.SaveChangesAsync();
+
+            response.CollectionId = collection.Id;
+            response.UploadUriLogo = uploadUri;
+            return response;
+        }
+
+        public async Task<CollectionResponse.Edit> EditFeatureImgAsync(CollectionRequest.Edit request)
+        {
+            CollectionResponse.Edit response = new();
+            var collection = _collections.SingleOrDefault(c => c.Id == request.CollectionId);
+            var imageFilename = Guid.NewGuid().ToString();
+            var imagePath = $"{storageService.StorageBaseUri}{imageFilename}";
+
+            collection.FeatureImage = imagePath;
+
+            var uploadUri = storageService.CreateUploadUri(imageFilename);
+
+            _dbContext.Entry(collection).State = EntityState.Modified;
+            await _dbContext.SaveChangesAsync();
+
+            response.CollectionId = collection.Id;
+            response.UploadUriFeature = uploadUri;
+            return response;
+        }
+
+        public async Task<CollectionResponse.Edit> EditBannerImgAsync(CollectionRequest.Edit request)
+        {
+            CollectionResponse.Edit response = new();
+            var collection = _collections.SingleOrDefault(c => c.Id == request.CollectionId);
+            var imageFilename = Guid.NewGuid().ToString();
+            var imagePath = $"{storageService.StorageBaseUri}{imageFilename}";
+
+            collection.BannerImage = imagePath;
+
+            var uploadUri = storageService.CreateUploadUri(imageFilename);
+
+            _dbContext.Entry(collection).State = EntityState.Modified;
+            await _dbContext.SaveChangesAsync();
+
+            response.CollectionId = collection.Id;
+            response.UploadUriBanner = uploadUri;
+            return response;
+        }
+        */
 
         public async Task<CollectionResponse.GetDetail> GetDetailAsync(CollectionRequest.GetDetail request)
         {

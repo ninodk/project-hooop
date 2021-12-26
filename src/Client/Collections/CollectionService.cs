@@ -33,7 +33,7 @@ namespace Hooop.Client.Collections
 
         public async Task<CollectionResponse.Edit> EditAsync(CollectionRequest.Edit request)
         {
-            var response = await authenticatedClient.PutAsJsonAsync(endpoint, request);
+            var response = await authenticatedClient.PutAsJsonAsync($"{endpoint}", request);
             return await response.Content.ReadFromJsonAsync<CollectionResponse.Edit>();
         }
 
@@ -54,5 +54,25 @@ namespace Hooop.Client.Collections
             var response = await publicClient.Client.GetFromJsonAsync<CollectionResponse.GetList>($"{endpoint}/list");
             return response;
         }
+        /*
+        public async Task<CollectionResponse.Edit> EditLogoImgAsync(CollectionRequest.Edit request)
+        {
+            Console.WriteLine("Testje ---------");
+            var response = await authenticatedClient.PutAsJsonAsync(endpoint, request);
+            return await response.Content.ReadFromJsonAsync<CollectionResponse.Edit>();
+        }
+
+        public async Task<CollectionResponse.Edit> EditFeatureImgAsync(CollectionRequest.Edit request)
+        {
+            var response = await authenticatedClient.PutAsJsonAsync(endpoint, request);
+            return await response.Content.ReadFromJsonAsync<CollectionResponse.Edit>();
+        }
+
+        public async Task<CollectionResponse.Edit> EditBannerImgAsync(CollectionRequest.Edit request)
+        {
+            var response = await authenticatedClient.PutAsJsonAsync(endpoint, request);
+            return await response.Content.ReadFromJsonAsync<CollectionResponse.Edit>();
+        }
+        */
     }
 }

@@ -139,6 +139,21 @@ namespace Hooop.Shared.Collections
             collections.Remove(c);
         }
 
+        public Task<CollectionResponse.Edit> EditLogoImgAsync(CollectionRequest.Edit request)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<CollectionResponse.Edit> EditFeatureImgAsync(CollectionRequest.Edit request)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<CollectionResponse.Edit> EditBannerImgAsync(CollectionRequest.Edit request)
+        {
+            throw new NotImplementedException();
+        }
+
         /*
 public Task<CollectionDTO.Detail> GetDetailAsync(int collectionID)
 {
