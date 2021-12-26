@@ -18,7 +18,7 @@ namespace Hooop.Shared.Artwork
             public decimal? MinimumPrice { get; set; }
             public decimal? MaximumPrice { get; set; }
             public int Page { get; set; }
-            public int Amount { get; set; } = 20;
+            public int Amount { get; set; } = 12;
 
         }
 

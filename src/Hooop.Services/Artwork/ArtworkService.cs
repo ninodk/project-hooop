@@ -184,10 +184,10 @@ namespace Hooop.Services
 
             response.TotalAmount = query.Count();
 
-            query = query.Take(request.Amount);
             query = query.Skip(request.Amount * request.Page);
+            query = query.Take(request.Amount);
 
-            query.OrderBy(x => x.Name);
+            query = query.OrderBy(x => x.Auction.EndDate);
             response.Artworks = await query.Select(x => new ArtworkDTO.Index
             {
                 Id = x.Id,
