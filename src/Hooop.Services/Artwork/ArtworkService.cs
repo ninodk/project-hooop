@@ -151,9 +151,21 @@ namespace Hooop.Services
             return response;
         }
 
-        public List<Artwork> GetIndexAppAsync()
+        public List<ArtworkDTO.IndexApp> GetIndexAppAsync()
         {
-            return _artworks.ToList();
+            List<ArtworkDTO.IndexApp> response = _artworks.Select(x => new ArtworkDTO.IndexApp
+            {
+                Id = x.Id,
+                Name = x.Name,
+                Description = x.Description,
+                BeginDatum = x.Auction.StartDate,
+                EindDatum = x.Auction.EndDate,
+                Price = (double)x.Auction.Price.Value,
+                ImageUrl = x.ImageUrl,
+                CollectieName = x.Collectie.Name,
+                CategoryNaam = x.Category.Name
+            }).ToList();
+            return response;
         }
         private IQueryable<Artwork> GetArtworkById(int artworkId) => _artworks.AsNoTracking().Where(p => p.Id == artworkId);
 

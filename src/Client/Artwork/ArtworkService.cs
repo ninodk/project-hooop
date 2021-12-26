@@ -70,7 +70,7 @@ namespace Hooop.Client.Artwork
             return await response.Content.ReadFromJsonAsync<ArtworkResponse.GetUitgelicht>();
         }
 
-        public List<Hooop.Domain.Gallery.Artwork> GetIndexAppAsync()
+        public List<ArtworkDTO.IndexApp> GetIndexAppAsync()
         {
             throw new NotImplementedException();
         }
