@@ -29,9 +29,9 @@ namespace Hooop.Client.Collections.Components
             await StorageService.UploadImageAsync(response.UploadUriLogo, logoImage);
             await StorageService.UploadImageAsync(response.UploadUriFeature, featureImage);
             await StorageService.UploadImageAsync(response.UploadUriBanner, bannerImage);
-            //await OnClickCallback.InvokeAsync();
+            await OnClickCallback.InvokeAsync();
 
-            NavigationManager.NavigateTo($"collections/{response.CollectionId}");
+            //NavigationManager.NavigateTo($"collections/{response.CollectionId}");
         }
         private void LoadLogoImage(InputFileChangeEventArgs args)
         {

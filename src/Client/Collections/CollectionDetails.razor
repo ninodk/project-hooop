@@ -1,6 +1,6 @@
 ﻿@page "/collections/{Id:int}"
 
-<AuthorizeView Roles="@Roles.Administrator">
+<AuthorizeView Roles="Administrator,Artist">
     <div class="flex flex-row-reverse py-2">
         <button @onclick="RequestDelete" class="w-10 h-10 rounded-full px-2 py-2 ml-1 bg-red-500 hover:bg-red-600">
             <img src="/images/delete.png" />

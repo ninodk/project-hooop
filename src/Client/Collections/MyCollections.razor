@@ -1,5 +1,5 @@
 ﻿@page "/collections"
-
+@attribute [Authorize]
 @code {
 
 }
@@ -18,7 +18,7 @@ else
         </div>
         <div class="px-4 py-2">
             <div class="shadow-lg rounded-lg px-4 py-2 bg-yellow-900 text-white">
-                <AuthorizeView Roles="@Roles.Administrator">
+                <AuthorizeView Roles="Administrator,Artist">
                     <button @onclick="AddButtonPressed">Toevoegen</button>
                     @if (IsRequestingAdd)
                     {
