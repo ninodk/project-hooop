@@ -118,5 +118,11 @@ namespace Hooop.Client.Artwork
             var response = await publicClient.Client.GetFromJsonAsync<ArtworkResponse.GetIndex>($"{endpoint}/category/{id}");
             return response;
         }
+
+        public async Task<ArtworkResponse.GetIndex> GetIndexByCollectieAsync(int id)
+        {
+            var response = await publicClient.Client.GetFromJsonAsync<ArtworkResponse.GetIndex>($"{endpoint}/collectie/{id}");
+            return response;
+        }
     }
 }

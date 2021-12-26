@@ -154,6 +154,7 @@ namespace Hooop.Shared.Collections
             throw new NotImplementedException();
         }
 
+
         /*
 public Task<CollectionDTO.Detail> GetDetailAsync(int collectionID)
 {

@@ -338,5 +338,20 @@ namespace Hooop.Services
 
             return response; ;
         }
+
+        public async Task<ArtworkResponse.GetIndex> GetIndexByCollectieAsync(int id)
+        {
+            ArtworkResponse.GetIndex response = new();
+
+            response.Artworks = await _artworks.AsNoTracking().Where(x => x.Collectie.Id == id).Select(x => new ArtworkDTO.Index
+            {
+                Id = x.Id,
+                Name = x.Name,
+                Price = (double)x.Auction.Price.Value,
+                ImageUrl = x.ImageUrl
+            }).ToListAsync();
+
+            return response;
+        }
     }
 }
