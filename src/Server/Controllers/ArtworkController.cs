@@ -72,5 +72,6 @@ namespace Hooop.Server.Controllers
         {
             return artworkService.EditUitgelichtAsync(artworkId);
         }
+
     }
 }

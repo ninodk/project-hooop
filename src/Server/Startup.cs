@@ -28,6 +28,7 @@ using Hooop.Shared.User;
 using Hooop.Services.Users;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Hooop.Services.Common;
+using MailKit;
 using Microsoft.Extensions.Azure;
 
 namespace Hooop.Server
@@ -102,6 +103,10 @@ namespace Hooop.Server
             services.AddScoped<IBidService, BidService>();
             services.AddScoped<IAuctionService, AuctionService>();
             services.AddScoped<IOrderService, Services.Order.OrderService>();
+            //mail
+            services.Configure<AppSettings>(Configuration.GetSection("AppSettings"));
+            services.AddScoped<IEmailService, EmailService>();
+
             services.AddScoped<HoopDataInitializer>();
             services.AddCors(options => options.AddPolicy("AllowAllOrigins", builder => builder.AllowAnyOrigin()));
         }

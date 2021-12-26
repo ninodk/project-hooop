@@ -13,19 +13,27 @@ using Hooop.Domain.Events.Orders;
 using Hooop.Domain.Users;
 using Hooop.Domain.Auctions;
 using Hooop.Domain.Gallery;
-namespace Hooop.Services.Order
+ using Hooop.Services.Common;
+ using Microsoft.Extensions.Options;
+
+ namespace Hooop.Services.Order
 {
     public class OrderService : IOrderService
     {
-        public OrderService(ArtworkDbContext dbContext)
+        public OrderService(ArtworkDbContext dbContext, IOptions<AppSettings> appSettings,
+            IEmailService emailService)
         {
             _dbContext = dbContext;
             _artworks = dbContext.Artworks;
             _orders = dbContext.Orders;
+            _appSettings = appSettings.Value;
+            _emailService = emailService;
         }
         private readonly ArtworkDbContext _dbContext;
         private readonly DbSet<Domain.Events.Orders.Order> _orders;
         private readonly DbSet<Artwork> _artworks;
+        private readonly AppSettings _appSettings;
+        private readonly IEmailService _emailService;
         public async Task<OrderResponse.Create> CreateAsync(OrderRequest.Create request)
         {
             OrderResponse.Create response = new();
@@ -53,6 +61,8 @@ namespace Hooop.Services.Order
             }
             await _dbContext.SaveChangesAsync();
             response.Id = newOrder.Entity.Id;
+            SendPurchaseEmail(user.Email, "", artwork.Id, artwork.Name);
+            SendPurchaseEmail(_appSettings.EmailFrom, "", artwork.Id, artwork.Name);
             return response;
         }
 
@@ -141,5 +151,36 @@ namespace Hooop.Services.Order
             return response;
         }
         private IQueryable<Domain.Events.Orders.Order> GetOrderById(int orderId) => _orders.AsNoTracking().Where(p => p.Id == orderId);
+
+        public void SendPurchaseEmail(string email, string origin, int artworkId, string artworkName)
+        {
+            string message;
+            if(!string.IsNullOrEmpty(origin))
+                message = $@"<p>Uw order {artworkName} is met succes geregistreerd, u kan uw <a href=""{origin}/"">aankoop voltooien</a>.</p>";
+            else
+                message = $"<p>Uw bestelling {artworkName} is met succes afgerond.</p>";
+
+            _emailService.Send(
+            to: email,
+            subject: $"Order {artworkId} op Hooop.eu",
+            html: $@"<h4>Order/Bestelling afronden</h4>
+                         <p>Beste gebruiker,</p>
+                         {message}"
+            );
+        }
+
+        public void SendAdminPurchaseEmail(string email, string origin, int artworkId, string artworkName, string userName)
+        {
+            string message;
+            message = $"<p>Er is een nieuwe bestelling geplaatst voor {userName} voor {artworkName} met ID {artworkId}.</p>";
+
+            _emailService.Send(
+            to: email,
+            subject: $"Nieuwe order {artworkId} op Hooop.eu",
+            html: $@"<h4>Info:</h4>
+                         <p>Beste admin,</p>
+                         {message}"
+            );
+        }
     }
 }

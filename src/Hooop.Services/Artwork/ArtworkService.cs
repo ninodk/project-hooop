@@ -11,12 +11,14 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Options;
 
 namespace Hooop.Services
 {
     public class ArtworkService : IArtworkService
     {
-        public ArtworkService(ArtworkDbContext dbContext, IStorageService storageService)
+        public ArtworkService(ArtworkDbContext dbContext, IStorageService storageService, IOptions<AppSettings> appSettings,
+            IEmailService emailService)
         {
             _dbContext = dbContext;
             _artworks = dbContext.Artworks;
@@ -25,6 +27,8 @@ namespace Hooop.Services
             _uitgelicht = dbContext.Uitgelicht;
             this.storageService = storageService;
             _bids = dbContext.Bids;
+            _appSettings = appSettings.Value;
+            _emailService = emailService;
         }
 
         private readonly ArtworkDbContext _dbContext;
@@ -33,7 +37,9 @@ namespace Hooop.Services
         private readonly DbSet<Collection> _collections;
         private readonly DbSet<Uitgelicht> _uitgelicht;
         private readonly IStorageService storageService;
+        private readonly IEmailService _emailService;
         private readonly DbSet<Domain.Events.Bid> _bids;
+        private readonly AppSettings _appSettings;
 
         public async Task<ArtworkResponse.Create> CreateAsync(ArtworkRequest.Create request)
         {
@@ -56,6 +62,7 @@ namespace Hooop.Services
 
             response.ArtworkId = artwork.Entity.Id;
             response.UploadUri = uploadUri;
+            SendRegisteredArtworkEmail(artwork.Entity.Collectie.User.Email,"", artwork.Entity.Id, artwork.Entity.Name);
             return response;
 
         }
@@ -83,9 +90,10 @@ namespace Hooop.Services
 
                 _dbContext.Entry(artwork).State = EntityState.Modified;
                 await _dbContext.SaveChangesAsync();
+
                 response.ArtworkId = artwork.Id;
             }
-
+            
             return response;
         }
 
@@ -231,6 +239,37 @@ namespace Hooop.Services
                 await _dbContext.SaveChangesAsync();
             }
             return response;
+        }
+
+
+
+
+        public void SendRegisteredArtworkEmail(string email, string origin, int artworkId, string artworkName)
+        {
+            string message;
+            message = $"<p>U hebt een nieuwe artwork aangemaakt met de naam {artworkName}.</p>";
+
+            _emailService.Send(
+            to: email,
+            subject: $"Nieuwe artwork {artworkId} op Hooop.eu",
+            html: $@"<h4>Info:</h4>
+                         <p>Beste gebruiker,</p>
+                         {message}"
+            );
+        }
+
+        public void SendeditedArtworkEmail(string email, string origin, int artworkId, string artworkName)
+        {
+            string message;
+            message = $"<p>U hebt onlangs artwork {artworkName} aangepast.</p>";
+
+            _emailService.Send(
+            to: email,
+            subject: $"Wijziging aan artwork {artworkId} op Hooop.eu",
+            html: $@"<h4>Info:</h4>
+                         <p>Beste gebruiker,</p>
+                         {message}"
+            );
         }
     }
 }

@@ -32,5 +32,15 @@ namespace Hooop.Client.Ordering
             var response = await client.GetFromJsonAsync<OrderResponse.GetIndex>($"{endpoint}?{queryParameters}");
             return response;
         }
+
+        public void SendPurchaseEmail(string email, string origin, int artworkId, string artworkName)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void SendAdminPurchaseEmail(string email, string origin, int artworkId, string artworkName, string userName)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

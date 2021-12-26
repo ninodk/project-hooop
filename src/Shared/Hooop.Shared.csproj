@@ -17,4 +17,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Hooop.Domain\Hooop.Domain.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Mail\Helpers\" />
+  </ItemGroup>
 </Project>

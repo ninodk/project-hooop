@@ -74,5 +74,20 @@ namespace Hooop.Client.Artwork
         {
             throw new NotImplementedException();
         }
+
+        public void SendPurchaseEmail(string email, string origin)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void SendRegisteredArtworkEmail(string email, string origin, int artworkId, string artworkName)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void SendeditedArtworkEmail(string email, string origin, int artworkId, string artworkName)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
