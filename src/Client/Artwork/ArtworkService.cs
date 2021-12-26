@@ -82,7 +82,7 @@ namespace Hooop.Client.Artwork
         {
             try
             {
-                var response = await publicClient.Client.PutAsJsonAsync($"{endpoint}/uitgelicht", artworkId);
+                var response = await authenticatedClient.PutAsJsonAsync($"{endpoint}/uitgelicht", artworkId);
                 return await response.Content.ReadFromJsonAsync<ArtworkResponse.GetUitgelicht>();
             }
             catch (AccessTokenNotAvailableException ex)
