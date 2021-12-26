@@ -39,7 +39,7 @@ using Hooop.Domain.Gallery;
             OrderResponse.Create response = new();
             var model = request.Order;
             var artwork = await _artworks.SingleOrDefaultAsync(a => a.Id == request.Order.Artwork.Id);
-            //var auction = new Auction(new Money((decimal)model.Artwork.Price), AuctionType.TimedAuction, AuctionStatus.Active, model.Artwork.BeginDatum, model.Artwork.EindDatum);
+            var auction = new Domain.Auctions.Auction(500, AuctionType.TimedAuction, AuctionStatus.Active, model.Artwork.BeginDatum, model.Artwork.EindDatum);
             var user = new Administrator(
                 new Username("Matheus", "Oliveira"),
                 new Address("Affligem", "Langestraat 123", "1790", "Vlaams-Brabant", "Belgium"),
