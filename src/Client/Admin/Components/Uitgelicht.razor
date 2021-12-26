@@ -2,7 +2,7 @@
 <div class="max-w-screen m-2 mb-10">
 @if(artwork is not null)
 {
-  <div class="max-w-xs m-2 flex place-content-center">
+  <div class="m-2 flex place-content-center">
     <div class="max-w-xs m-2 flex place-content-center">
       <span class="w-max">Huidig uitgelicht kunstwerk</span>
     </div>
@@ -11,8 +11,8 @@
   <div class="flex place-content-center max-w-xs">
     <span class="w-max absolute bg-gray-600 rounded-b-lg px-3 py-1 text-sm font-semibold text-white mb-2">@artwork.Price.ToString("C")</span>
   </div>
-  <div class="w-full h-max">
-    <img class="object-cover rounded-t-lg w-80 h-80" src="@artwork.ImageUrl" alt="@artwork.Name" />
+  <div class="w-full h-max  w-80 h-80">
+    <img class="object-cover rounded-t-lg w-full h-80" src="@artwork.ImageUrl" alt="@artwork.Name" />
   </div>
   <div class="flex flex-auto h-16">
     <img src="https://via.placeholder.com/1/" alt="Foto Jean-Marie" class="object-center object-fill border my-2 mx-2 rounded-full h-12 w-12" />
@@ -55,8 +55,8 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
                     @foreach (var artwork in artworks)
                     {
-                        <div @onclick="(() => ChangeUitgelicht(artwork.Id))" class="bg-white shadow-md border border-gray-200 rounded-lg">
-                            <img src="@artwork.ImageUrl" alt="@artwork.Name">
+                        <div @onclick="(() => ChangeUitgelicht(artwork.Id))" class="cursor-pointer bg-white shadow-md border border-gray-200 rounded-lg">
+                            <img src="@artwork.ImageUrl" alt="@artwork.Name" class="object-contain w-full h-48">
                             <h2 class="m-2 font-bold">
                                 <a>@artwork.Name</a>
                             </h2>
